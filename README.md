@@ -21,6 +21,8 @@ stations (1.0 is a perfect total).
 
 | Region | Date | Main result |
 |--------|------|-------------|
+| [Twin Cities, MN-WI](twincities-20261130/) | 2026-11-30 | 15 counties, 15% sample, NHTS 2022, with outside traffic, the truck model and signal delay. sim/obs 0.882, CV 0.303, 138 count stations; knobs 1.15. ([report](https://jalal1.github.io/TAREEK-Examples/twincities-20261130/report.html)) |
+| [Madison, WI](madison-20261130/) | 2026-11-30 | Dane County, 25% sample, NHTS 2022, with outside traffic, the truck model and signal delay. sim/obs 0.930, CV 0.309, 53 count stations; knobs 1.15. ([report](https://jalal1.github.io/TAREEK-Examples/madison-20261130/report.html)) |
 | [Los Angeles, CA](losangeles-20261006/) | 2026-10-06 | 2 counties (Los Angeles, Orange), 10% sample, 1.70 million agents. sim/obs 0.935, CV 0.491, 35 count stations. Edge stations are too low. ([report](https://jalal1.github.io/TAREEK-Examples/losangeles-20261006/report.html)) |
 | [New York, NY-NJ](newyork-20261006/) | 2026-10-06 | 10 counties, 10% sample, 1.65 million agents. sim/obs 0.827, CV 0.807, 46 count stations. Congested (15% stuck); PATH is missing. ([report](https://jalal1.github.io/TAREEK-Examples/newyork-20261006/report.html)) |
 | [Chicago, IL](chicago-20261003/) | 2026-10-03 | 3 counties (Cook, DuPage, Lake), 20% sample, 1.79 million agents. sim/obs 0.887, CV 0.549, 42 count stations. The afternoon peak is low. ([report](https://jalal1.github.io/TAREEK-Examples/chicago-20261003/report.html)) |
@@ -30,7 +32,8 @@ stations (1.0 is a perfect total).
 | [Birmingham, AL](birmingham-20260928/) | 2026-09-28 | 2 counties (Jefferson, Shelby), 25% sample, NHTS 2022. sim/obs 0.912, CV 0.717, 53 count stations. ([report](https://jalal1.github.io/TAREEK-Examples/birmingham-20260928/report.html)) |
 | [Madison, WI](madison-20260928/) | 2026-09-28 | Dane County, 25% sample, NHTS 2022. sim/obs 0.813, CV 0.148, only 10 count stations. ([report](https://jalal1.github.io/TAREEK-Examples/madison-20260928/report.html)) |
 
-All runs use 10 MATSim iterations, the Hermes mobsim, person-first demand and freight.
+All runs use 10 MATSim iterations, the Hermes mobsim, person-first demand and freight. The runs of 2026-11-30 also have the outside traffic stream, the truck model
+(boundary, through and internal trucks) and signal delay.
 The README of each example gives the settings and the full results.
 
 ## How to open a report

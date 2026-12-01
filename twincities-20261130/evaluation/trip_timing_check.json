@@ -1,0 +1,13 @@
+{
+  "source": "it0_plans",
+  "persons": 563574,
+  "planned_trips": 1448373,
+  "planned_activities": 2011947,
+  "legs_without_time": 0,
+  "schedule_checked": 837189,
+  "schedule_off": 0,
+  "schedule_max_diff_s": 20.0,
+  "tolerance_s": 60,
+  "it0_activities_executed": 1989012,
+  "last_iteration": 10
+}
