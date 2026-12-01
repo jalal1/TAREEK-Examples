@@ -21,6 +21,8 @@ stations (1.0 is a perfect total).
 
 | Region | Date | Main result |
 |--------|------|-------------|
+| [Madison, WI](madison-20261201/) | 2026-12-01 | Dane County, 25% sample, NHTS 2022, the shared parameter set, MATSim 2026. sim/obs 1.003, CV 0.305, 53 count stations; knobs 1.15. ([report](https://jalal1.github.io/TAREEK-Examples/madison-20261201/report.html)) |
+| [Birmingham, AL](birmingham-20261201/) | 2026-12-01 | 2 counties (Jefferson, Shelby), 25% sample, NHTS 2022, the shared parameter set, MATSim 2026. sim/obs 0.984, CV 0.700, 58 count stations; knobs 1.15. ([report](https://jalal1.github.io/TAREEK-Examples/birmingham-20261201/report.html)) |
 | [Twin Cities, MN-WI](twincities-20261130/) | 2026-11-30 | 15 counties, 15% sample, NHTS 2022, with outside traffic, the truck model and signal delay. sim/obs 0.882, CV 0.303, 138 count stations; knobs 1.15. ([report](https://jalal1.github.io/TAREEK-Examples/twincities-20261130/report.html)) |
 | [Madison, WI](madison-20261130/) | 2026-11-30 | Dane County, 25% sample, NHTS 2022, with outside traffic, the truck model and signal delay. sim/obs 0.930, CV 0.309, 53 count stations; knobs 1.15. ([report](https://jalal1.github.io/TAREEK-Examples/madison-20261130/report.html)) |
 | [Los Angeles, CA](losangeles-20261006/) | 2026-10-06 | 2 counties (Los Angeles, Orange), 10% sample, 1.70 million agents. sim/obs 0.935, CV 0.491, 35 count stations. Edge stations are too low. ([report](https://jalal1.github.io/TAREEK-Examples/losangeles-20261006/report.html)) |
