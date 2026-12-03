@@ -1,0 +1,1013 @@
+{
+  "experiment_id": "atl_std_12_10iter",
+  "created_at": "2026-12-02T04:09:00.527815",
+  "population": {
+    "_comment": "Population counts from census home location data (home_locs_dict). Summed from all census blocks within configured counties.",
+    "total_population": 3554087,
+    "total_population_comment": "Sum of total_employees + total_non_employees across all home blocks",
+    "total_employees": 1644251,
+    "total_employees_comment": "Sum of n_employees field from each home block (workers who commute)",
+    "total_non_employees": 1909836,
+    "total_non_employees_comment": "Sum of non_employees field from each home block (non-workers: retirees, students, etc.)"
+  },
+  "unscaled_trips": {
+    "_comment": "Total trips BEFORE applying scaling_factor. Represents full population trip demand.",
+    "work": 1314489,
+    "work_comment": "Unscaled work trips = total_employees (one work trip per employee)",
+    "nonwork": 1851620,
+    "nonwork_comment": "Sum of unscaled trips across all enabled nonwork purposes. Each purpose: non_employees * trip_rate from survey data"
+  },
+  "freight": {
+    "_comment": "Truck trips: boundary (E-I, I-E, E-E) and, with freight.model=trucks, internal (I-I). Full detail in freight_summary.json.",
+    "model": "trucks",
+    "n_trips": 55600,
+    "share_of_all_agents_pct": 14.91,
+    "trips_by_class": {
+      "external_to_internal": 16804,
+      "internal_to_external": 16650,
+      "through": 3526,
+      "internal": 18620
+    },
+    "demand_source": "hpms_stations+qrfm",
+    "demand_scale": null,
+    "crossing_factor": null,
+    "crossing_factor_comment": "trips = crossings / (1 + through_share); converts cordon crossings into trips",
+    "unscaled_trips": 463332,
+    "truck_share_pct": null,
+    "truck_share_source": null,
+    "truck_share_source_comment": "hpms_live | hpms_cache | national_table | config_pinned. A national_table result is a 1997 average, NOT a measurement for this region",
+    "vehicle_mix": {},
+    "n_cordons": null,
+    "cordons_by_compass": {},
+    "cordon_weighting": {},
+    "anchoring": {},
+    "tier1_passed": null,
+    "tier1_failures": []
+  },
+  "plans": {
+    "work": 95264,
+    "shopping": 68665,
+    "school": 62783,
+    "social": 46485,
+    "dining": 23136,
+    "other": 20860,
+    "freight": 55600,
+    "total": 317193,
+    "success_rate": 100.0,
+    "chain_retries": 18560,
+    "chain_retries_too_short": 16456,
+    "chain_retries_bad_structure": 0,
+    "chain_retries_missing_purpose": 0,
+    "chain_retries_missing_work": 0,
+    "chain_retries_has_work": 0,
+    "chain_retries_too_many_work": 2104,
+    "chain_attempts": 335761,
+    "poi_retries": 16411,
+    "time_retries": 5,
+    "schedules_built": 358541,
+    "schedules_trimmed": 1357,
+    "schedules_trimmed_pct": 0.38,
+    "schedules_over_budget_dropped": 5,
+    "schedules_over_budget_dropped_pct": 0.0,
+    "schedules_resampled": 41343,
+    "trim_excess_minutes_mean": 721.3,
+    "trim_excess_minutes_max": 3064.7,
+    "trim_minutes_applied_mean": 707.4
+  },
+  "plans_comment": {
+    "_comment": "Plan counts AFTER applying scaling_factor. plans = unscaled_trips * scaling_factor",
+    "work": "Number of work plans generated (employees * scaling_factor)",
+    "shopping": "Number of shopping plans (non_employees * shopping_trip_rate * scaling_factor)",
+    "school": "Number of school plans (non_employees * school_trip_rate * scaling_factor)",
+    "socialrecreation": "Number of social/recreation plans (non_employees * rate * scaling_factor)",
+    "dining": "Number of dining plans (non_employees * dining_trip_rate * scaling_factor)",
+    "other": "Number of other purpose plans (non_employees * other_trip_rate * scaling_factor)",
+    "freight": "Number of boundary freight (truck) plans, when freight.enabled. NOT included in total, which covers the passenger streams only",
+    "total": "Sum of all plan counts across all purposes (work + all nonwork)",
+    "success_rate": "Percentage of successfully generated plans: (total / (total + failed)) * 100",
+    "chain_retries": "Total retries due to invalid activity chains (sum of all reasons below)",
+    "chain_retries_too_short": "Retries due to chain having fewer than 3 activities",
+    "chain_retries_bad_structure": "Retries due to chain not starting/ending with Home",
+    "chain_retries_missing_purpose": "Retries due to chain missing target nonwork purpose",
+    "chain_retries_missing_work": "Retries due to chain missing Work activity (work plans)",
+    "chain_retries_has_work": "Retries due to chain containing Work (nonwork plans)",
+    "chain_retries_too_many_work": "Retries due to chain exceeding max Work activities",
+    "chain_attempts": "Total chain sampling attempts (retries + successes)",
+    "poi_retries": "Total retries due to POI selection failures (no suitable POI found nearby)",
+    "time_retries": "Total retries due to time constraint violations (activities overlapping or out of bounds)",
+    "schedules_built": "Schedule ATTEMPTS whose activity durations were all sampled successfully, and the denominator for the trim rates below. Counts attempts, not plans: _assign_times retries up to time_models.max_time_retries, so a plan that was dropped and resampled contributes more than once",
+    "schedules_trimmed": "Schedules that overran 24h and had activity durations compressed to fit",
+    "schedules_trimmed_pct": "schedules_trimmed as a percentage of schedules_built. A high rate means the 24-hour budget, not the survey, is setting activity durations",
+    "schedules_over_budget_dropped": "Schedules discarded because the overrun exceeded the total trimmable activity time (excess >= sum of durations)",
+    "schedules_over_budget_dropped_pct": "schedules_over_budget_dropped as a percentage of schedules_built. These are lost late-day plans, so a high rate biases demand away from evening and night",
+    "schedules_resampled": "Over-budget schedule attempts that were redrawn (new start and durations) instead of trimmed; duration_constraints.over_budget=\"resample\". Each one also counts in schedules_built",
+    "trim_excess_minutes_mean": "Mean minutes a trimmed schedule overran 24h by",
+    "trim_excess_minutes_max": "Largest single overrun in minutes (max across purposes, not a sum)",
+    "trim_minutes_applied_mean": "Mean minutes actually removed per trimmed schedule. Falls below trim_excess_minutes_mean when activities hit their min_minutes floors or post-trim jitter adds time back"
+  },
+  "parameters": {
+    "_comment": "Key simulation parameters from config file",
+    "scaling_factor": 0.12,
+    "scaling_factor_comment": "Fraction of full population to simulate. E.g., 0.1 means 10% sample. From config.plan_generation.scaling_factor",
+    "iterations": 10,
+    "iterations_comment": "Number of MATSim iterations for route/plan optimization. From config.matsim.configurable_params.lastIteration",
+    "flow_capacity_factor": 0.12,
+    "flow_capacity_factor_comment": "MATSim QSim flow capacity scaling. Should roughly match scaling_factor. Controls how many vehicles can pass a link per time unit.",
+    "storage_capacity_factor": 0.144,
+    "storage_capacity_factor_comment": "MATSim QSim storage capacity scaling. Should be >= flow_capacity_factor. Controls how many vehicles can be on a link simultaneously.",
+    "modes": {
+      "bus": {
+        "config_rate": 0.02,
+        "blend_weight": 0.5
+      },
+      "rail": {
+        "config_rate": 0.01,
+        "blend_weight": 0.5
+      }
+    },
+    "modes_comment": "Snapshot of config.modes.{bus,rail}.{config_rate,blend_weight} used for this run. Demand estimator reads this together with mode_choice.mode_distribution to back-calculate empirical chain_reduction for the next run."
+  },
+  "mode_choice": {
+    "_comment": "Mode-choice outputs aggregated across all purposes (trip-weighted). Used by the demand estimator to derive empirical chain_reduction.",
+    "total_mode_choices": 923101,
+    "mode_distribution": {
+      "car": 0.684471,
+      "bus": 0.008085,
+      "rail": 0.000335,
+      "walk": 0.014034,
+      "school_bus": 0.069505,
+      "ride": 0.22357
+    },
+    "mode_distribution_comment": "Share of legs assigned to each mode across all generated plans, weighted by purpose volume."
+  },
+  "data_quality": {
+    "_comment": "Metrics about input data quality and coverage",
+    "home_blocks": 25188,
+    "home_blocks_comment": "Number of census blocks in home_locs_dict (filtered by configured counties)",
+    "home_blocks_with_coords": 25188,
+    "home_blocks_with_coords_comment": "Census blocks that have valid lat/lon coordinates (should equal home_blocks)",
+    "total_pois": 27158,
+    "total_pois_comment": "Total POIs loaded from database and filtered to county bounding box + 5km buffer",
+    "poi_activity_types": 6,
+    "poi_activity_types_comment": "Number of distinct activity types in POI data (e.g., Shopping, School, Dining)"
+  },
+  "network": {
+    "_comment": "Road network statistics from network.xml",
+    "num_nodes": 252260,
+    "num_nodes_comment": "Number of network nodes (intersections). Parsed from <nodes> element in network.xml",
+    "num_links": 541225,
+    "num_links_comment": "Number of network links (road segments). Parsed from <links> element in network.xml",
+    "file_size_mb": 276.19,
+    "file_size_mb_comment": "Size of network.xml file in megabytes"
+  },
+  "plans_file_size_mb": 298.26,
+  "plans_file_size_mb_comment": "Size of plans.xml file in megabytes. Larger files = more agents simulated.",
+  "runtime": {
+    "_comment": "Execution time measurements in minutes",
+    "total_min": 143.14,
+    "total_min_comment": "Total experiment runtime from start to finish (includes all steps)",
+    "plans_min": 15.3,
+    "plans_min_comment": "Time spent generating activity plans (work + all nonwork purposes)",
+    "matsim_min": 101.82,
+    "matsim_min_comment": "Time spent running MATSim simulation (all iterations)",
+    "eval_min": 17.71,
+    "eval_min_comment": "Time spent on evaluation (comparing sim output to ground truth)"
+  },
+  "paths": {
+    "_comment": "Relative paths to experiment outputs (from experiment directory)",
+    "network": "network.xml",
+    "plans": "plans.xml",
+    "output": "output/",
+    "output_comment": "MATSim simulation output directory (contains ITERS/, linkstats, etc.)",
+    "evaluation": "evaluation/",
+    "evaluation_comment": "Evaluation results directory (comparison CSVs, plots, maps)"
+  },
+  "simulation_status": "completed",
+  "simulation_status_comment": "Final status: completed, failed, or skipped",
+  "generated_plans_modes": {
+    "_comment": "Generated-leg counts by mode, parsed from plans.xml. These are the demand-side shares produced by ModeChoiceModel BEFORE MATSim replanning. For realised post-simulation shares see matsim_output (output_legs_count, transit.pt_legs_total).",
+    "counts": {
+      "car": 1152639,
+      "walk": 12955,
+      "ride": 206378,
+      "pt": 7772,
+      "school_bus": 64160
+    },
+    "counts_comment": "Number of legs per mode summed across all generated plans",
+    "shares_pct": {
+      "car": 79.83,
+      "walk": 0.9,
+      "ride": 14.29,
+      "pt": 0.54,
+      "school_bus": 4.44
+    },
+    "shares_pct_comment": "Mode shares as percentages of total legs. Sums to ~100.",
+    "total_legs": 1443904,
+    "total_legs_comment": "Total legs across all generated plans (all purposes)"
+  },
+  "matsim_output": {
+    "_comment": "Statistics extracted from MATSim output files (scorestats.csv, traveldistancestats.csv, legHistogram.txt, etc.)",
+    "output_persons_count": 608577,
+    "output_persons_count_comment": "Number of persons (agents) in final output. From output_persons.csv.gz.",
+    "output_executed_plans_count": 608577,
+    "output_executed_plans_count_comment": "Number of executed plans (selected=\"yes\") in final iteration. This equals the number of persons - one executed plan per person.",
+    "output_total_plans_count": 2013363,
+    "output_total_plans_count_comment": "Total plans in output_plans.xml.gz including non-selected alternatives. MATSim keeps multiple plans per person for learning/replanning.",
+    "output_trips_count": 1431599,
+    "output_trips_count_comment": "Total trips completed in simulation. From output_trips.csv.gz.",
+    "output_legs_count": 1467937,
+    "output_legs_count_comment": "Total legs (mode segments) in simulation. From output_legs.csv.gz.",
+    "score_final_executed": 39.42,
+    "score_final_executed_comment": "Average executed plan score in final iteration. Higher = better agent utility.",
+    "score_final_best": 40.62,
+    "score_final_best_comment": "Average best plan score per agent in final iteration.",
+    "score_improvement": 77.08,
+    "score_improvement_comment": "Score improvement from iteration 0 to final iteration. Positive = agents found better routes.",
+    "avg_leg_distance_km": 14.24,
+    "avg_leg_distance_km_comment": "Average distance per leg (single mode segment) in kilometers.",
+    "avg_trip_distance_km": 14.61,
+    "avg_trip_distance_km_comment": "Average distance per trip (origin to destination) in kilometers.",
+    "avg_leg_duration_min": 38.28,
+    "avg_leg_duration_min_comment": "Average travel time per leg in minutes. From legdurations.txt.",
+    "total_person_km": 20917978,
+    "total_person_km_comment": "Total person-kilometers traveled by all agents. From pkm_modestats.csv.",
+    "total_person_hours_traveling": 931680,
+    "total_person_hours_traveling_comment": "Total person-hours spent traveling. From ph_modestats.csv. (Excludes wait time; sum of *_travel columns only.)",
+    "peak_departures_per_5min": 19954,
+    "peak_departures_per_5min_comment": "Maximum departures in any 5-minute interval. Indicates peak demand.",
+    "peak_hour": "16:00:00",
+    "peak_hour_comment": "Time of day with highest departure rate (HH:MM:SS format).",
+    "max_en_route": 77839,
+    "max_en_route_comment": "Maximum number of agents traveling simultaneously. Indicates network load.",
+    "leg_histogram_correction": null,
+    "leg_histogram_correction_comment": "Set only for MATSim 2025.0 runs: peak_departures_per_5min and max_en_route are divided by (iteration + 2) because MATSim 2025.0 counts each leg (iteration + 2) times in legHistogram.txt.",
+    "total_stuck_agents": 10409,
+    "total_stuck_agents_comment": "Count of stuckAndAbort events from the final-iteration events file (authoritative). Each event = one agent giving up on a leg. Counted on the simulated sample (multiply by 1/scaling_factor for population-equivalent). Should be near 0 for good simulations.",
+    "final_iteration": 10,
+    "final_iteration_comment": "Last completed iteration number. Should match config iterations setting.",
+    "transit": {
+      "submodes": {
+        "bus": {
+          "routes": 1690,
+          "departures": 8412,
+          "vehicles": 6915,
+          "legs": 13654
+        },
+        "tram": {
+          "routes": 3,
+          "departures": 118,
+          "vehicles": 118,
+          "legs": 23
+        },
+        "subway": {
+          "routes": 18,
+          "departures": 784,
+          "vehicles": 784,
+          "legs": 4492
+        }
+      },
+      "total_routes": 1711,
+      "total_departures": 9314,
+      "total_vehicles": 7817,
+      "pt_legs_total": 18169
+    },
+    "transit_comment": "Public-transit sub-mode breakdown. Per-submode counts of routes and departures (from transitSchedule.xml), vehicles (from transitVehicles.xml), and realised pt legs (from output_legs.csv.gz, grouped by vehicle_id suffix). MATSim collapses all transit to mode=\"pt\" in plans/legs, so the suffix is the only signal that distinguishes bus / rail / tram / subway / etc. submodes_with_supply_but_no_demand flags the canonical \"routes dropped during pt2matsim mapping\" regression \u2014 e.g. tram vehicles defined but zero tram legs."
+  },
+  "evaluation": {
+    "_comment": "Comparison of simulated traffic volumes vs ground truth traffic counts. Fields are ordered by how much they should influence a calibration decision: overall level first, then how the error splits across stations, then across the day, then the GEH pass rates, and only then the remaining station-hour metrics.",
+    "aggregate_sim_obs_ratio": 0.8809,
+    "aggregate_sim_obs_ratio_comment": "Total simulated / total observed across every station-hour. The single headline number: >1 means the model puts MORE traffic on the network than the sensors saw, <1 means less. Read it together with stations_over_simulated below \u2014 a ratio near 1.0 can also be over- and under-simulating stations cancelling each other out.",
+    "total_observed_volume": 4499539.0,
+    "total_simulated_volume": 3963612.5,
+    "interquartile_mean_ratio": 0.8084,
+    "interquartile_mean_ratio_comment": "Interquartile mean of per-station sim/obs total-volume ratios. Drops bottom & top 25% of stations and averages the middle 50%. Robust to boundary stations; 1.0 = perfect, <0.7 = under-simulation. Used as the primary signal for demand_estimator scaling-factor decisions.",
+    "stations_over_simulated": 23,
+    "stations_within_10pct": 11,
+    "stations_under_simulated": 60,
+    "stations_split_comment": "Count of stations whose daily total is >1.1x observed (over), within 0.9-1.1x (ok), and <0.9x (under). This is what tells \"the whole model is too high\" apart from \"a few corridors are wrong\". Adding demand when most stations already over-simulate makes the fit worse, not better.",
+    "station_ratio_cv": 1.5743,
+    "station_ratio_cv_comment": "Coefficient of variation (std/mean) of the per-station sim/obs ratios \u2014 the concentrated-vs-uniform test. Below ~0.35 every station is off by a similar factor, so a single global lever (scaling_factor) can correct the region. Above it the error sits on particular corridors and a global multiplier would drag the already-correct stations off target. demand_estimator refuses to change scaling_factor when this is high or absent.",
+    "ratio_night": 0.2775,
+    "ratio_morning": 0.8579,
+    "ratio_midday": 0.987,
+    "ratio_evening": 0.7958,
+    "time_block_comment": "Sim/obs ratio within each block: night 0-3, morning 4-9, midday 10-17, evening 18-23. A model can match the daily total while being badly wrong hour by hour. If midday is near 1.0 while the peaks are high and night is near zero, the problem is WHEN trips depart, not how many there are \u2014 a departure-time question, not a scaling_factor one.",
+    "hourly_ratio_spread": 0.8696,
+    "hourly_ratio_spread_comment": "Max minus min of the 24 hourly sim/obs ratios. Near 0 means the daily profile has the right shape and only its level is off; large means the shape itself is wrong.",
+    "worst_hour": 0,
+    "worst_hour_ratio": 0.2041,
+    "station_daily_geh_lt5_pct": 4.26,
+    "station_daily_geh_comment": "Percent of stations whose 24-hour TOTAL scores GEH < 5. Each station is tested against the threshold on its own, so this is a count of passing stations rather than an average. No mean or median GEH is reported at any level: GEH grows with volume, so averaging it across stations of different size measures station size as much as model error, and the result is not the GEH of any real count. Individual per-station GEH values are in the device reports and the hourly count_error_hXX.png maps.",
+    "num_devices": 61,
+    "num_devices_comment": "Number of ground truth traffic count devices successfully matched to network links",
+    "num_comparisons": 2256,
+    "num_comparisons_comment": "Total hourly comparison points (num_devices * hours with valid data)",
+    "geh_lt_5_pct": 16.84,
+    "geh_lt_5_pct_comment": "Percentage of hourly link counts with GEH < 5 \u2014 the industry-standard form of the convention, which is defined for one count over one period. Target >=85%.",
+    "correlation": 0.839,
+    "correlation_comment": "Pearson correlation coefficient between simulated and observed volumes, on station-hours. Aggregating to daily totals typically reads 0.04-0.05 higher, so state which one is being quoted.",
+    "mae": 780.53,
+    "mae_comment": "Mean Absolute Error in vehicles/hour. Average |simulated - observed| across all comparisons.",
+    "rmse": 1173.43,
+    "rmse_comment": "Root Mean Square Error in vehicles/hour. Penalizes large errors more than MAE. RMSE = sqrt(mean((simulated - observed)^2))",
+    "mean_pct_error": 8.67,
+    "mean_pct_error_comment": "Mean percentage error: mean((simulated - observed) / observed * 100). Negative = underestimating traffic, Positive = overestimating traffic. Sensitive to boundary stations with through-traffic from outside the modeled area; prefer interquartile_mean_ratio for calibration decisions.",
+    "median_station_ratio": 0.8095,
+    "median_station_ratio_comment": "Median of per-station sim/obs ratios. Companion to interquartile_mean_ratio.",
+    "pct_stations_below_10pct": 0.0,
+    "pct_stations_below_10pct_comment": "Percent of count stations whose simulated total is below 10% of observed. High values indicate boundary stations capturing through-traffic from outside the modeled region (cannot be fixed by raising demand).",
+    "num_stations_below_10pct": 0,
+    "station_ratio_p10": 0.4859,
+    "station_ratio_p90": 1.8292,
+    "station_ratio_p10_p90_comment": "10th and 90th percentile of per-station sim/obs ratios \u2014 the raw spread behind station_ratio_cv.",
+    "num_stations_with_ratio": 94,
+    "peak_hour_correlation": 0.795,
+    "peak_hour_correlation_comment": "Correlation restricted to peak hours (6-9, 15-18).",
+    "geh_valid_count": 2256,
+    "zero_observed_count": 0,
+    "num_directional_counts": 94,
+    "num_directional_counts_comment": "Count locations INCLUDING direction (one physical sensor reports each travel direction separately), so this is typically 2x num_devices.",
+    "station_daily_geh_lt10_pct": 6.38,
+    "stations_over_simulated_pct": 24.5,
+    "station_ratios": [
+      {
+        "device_id": "FHA_13_000009-p2_1",
+        "ratio": 0.1906,
+        "observed": 32059.0,
+        "simulated": 6110.0
+      },
+      {
+        "device_id": "FHA_13_000085_3",
+        "ratio": 0.194,
+        "observed": 12656.0,
+        "simulated": 2455.0
+      },
+      {
+        "device_id": "FHA_13_00R360-p2_1+FHA_13_00R361-p2_1",
+        "ratio": 0.2057,
+        "observed": 9576.0,
+        "simulated": 1970.0
+      },
+      {
+        "device_id": "FHA_13_000077-p2_3",
+        "ratio": 0.2196,
+        "observed": 22392.0,
+        "simulated": 4916.7
+      },
+      {
+        "device_id": "FHA_13_000091_5",
+        "ratio": 0.2558,
+        "observed": 17405.0,
+        "simulated": 4451.7
+      },
+      {
+        "device_id": "FHA_13_000085_7",
+        "ratio": 0.2886,
+        "observed": 11390.0,
+        "simulated": 3286.7
+      },
+      {
+        "device_id": "FHA_13_00R357-p2_1",
+        "ratio": 0.348,
+        "observed": 21873.0,
+        "simulated": 7610.8
+      },
+      {
+        "device_id": "FHA_13_000322-p2_5",
+        "ratio": 0.3595,
+        "observed": 33555.0,
+        "simulated": 12064.2
+      },
+      {
+        "device_id": "FHA_13_000091_1",
+        "ratio": 0.4086,
+        "observed": 16151.0,
+        "simulated": 6600.0
+      },
+      {
+        "device_id": "FHA_13_000199_7",
+        "ratio": 0.4859,
+        "observed": 61069.0,
+        "simulated": 29675.8
+      },
+      {
+        "device_id": "FHA_13_000269_7",
+        "ratio": 0.4878,
+        "observed": 9991.0,
+        "simulated": 4873.3
+      },
+      {
+        "device_id": "FHA_13_000315_3",
+        "ratio": 0.4924,
+        "observed": 102391.0,
+        "simulated": 50413.3
+      },
+      {
+        "device_id": "FHA_13_000093_7",
+        "ratio": 0.5195,
+        "observed": 15860.0,
+        "simulated": 8240.0
+      },
+      {
+        "device_id": "FHA_13_000093_3",
+        "ratio": 0.5374,
+        "observed": 14595.0,
+        "simulated": 7843.3
+      },
+      {
+        "device_id": "FHA_13_000211_7",
+        "ratio": 0.5587,
+        "observed": 6496.0,
+        "simulated": 3629.2
+      },
+      {
+        "device_id": "FHA_13_000049_5",
+        "ratio": 0.5746,
+        "observed": 9783.0,
+        "simulated": 5620.8
+      },
+      {
+        "device_id": "FHA_13_000082_5",
+        "ratio": 0.5863,
+        "observed": 8207.0,
+        "simulated": 4811.7
+      },
+      {
+        "device_id": "FHA_13_000231_3",
+        "ratio": 0.5865,
+        "observed": 10483.0,
+        "simulated": 6148.3
+      },
+      {
+        "device_id": "FHA_13_00R352_7",
+        "ratio": 0.5998,
+        "observed": 39639.0,
+        "simulated": 23774.2
+      },
+      {
+        "device_id": "FHA_13_000077_7",
+        "ratio": 0.6018,
+        "observed": 102329.0,
+        "simulated": 61585.0
+      },
+      {
+        "device_id": "FHA_13_000211_3",
+        "ratio": 0.6025,
+        "observed": 6427.0,
+        "simulated": 3872.5
+      },
+      {
+        "device_id": "FHA_13_000322_1",
+        "ratio": 0.6087,
+        "observed": 127245.0,
+        "simulated": 77450.0
+      },
+      {
+        "device_id": "FHA_13_000078_5",
+        "ratio": 0.6099,
+        "observed": 10344.0,
+        "simulated": 6309.2
+      },
+      {
+        "device_id": "FHA_13_000113_7",
+        "ratio": 0.6191,
+        "observed": 37863.0,
+        "simulated": 23442.5
+      },
+      {
+        "device_id": "FHA_13_000009_5",
+        "ratio": 0.6216,
+        "observed": 150449.0,
+        "simulated": 93522.5
+      },
+      {
+        "device_id": "FHA_13_000311_5",
+        "ratio": 0.6282,
+        "observed": 114723.0,
+        "simulated": 72066.7
+      },
+      {
+        "device_id": "FHA_13_000011_1",
+        "ratio": 0.6329,
+        "observed": 129833.0,
+        "simulated": 82177.5
+      },
+      {
+        "device_id": "FHA_13_000082_1",
+        "ratio": 0.6402,
+        "observed": 7910.0,
+        "simulated": 5064.2
+      },
+      {
+        "device_id": "FHA_13_000315_7",
+        "ratio": 0.6506,
+        "observed": 97583.0,
+        "simulated": 63487.5
+      },
+      {
+        "device_id": "FHA_13_000368_1",
+        "ratio": 0.6799,
+        "observed": 74964.0,
+        "simulated": 50970.8
+      },
+      {
+        "device_id": "FHA_13_000001_1",
+        "ratio": 0.6808,
+        "observed": 104553.0,
+        "simulated": 71180.0
+      },
+      {
+        "device_id": "FHA_13_000288_3",
+        "ratio": 0.6949,
+        "observed": 57670.0,
+        "simulated": 40074.2
+      },
+      {
+        "device_id": "FHA_13_000311_1",
+        "ratio": 0.6966,
+        "observed": 112785.0,
+        "simulated": 78563.3
+      },
+      {
+        "device_id": "FHA_13_000269_3",
+        "ratio": 0.6966,
+        "observed": 8099.0,
+        "simulated": 5641.7
+      },
+      {
+        "device_id": "FHA_13_000078_1",
+        "ratio": 0.6989,
+        "observed": 10594.0,
+        "simulated": 7404.2
+      },
+      {
+        "device_id": "FHA_13_000382_3",
+        "ratio": 0.7038,
+        "observed": 21559.0,
+        "simulated": 15173.3
+      },
+      {
+        "device_id": "FHA_13_000313_3",
+        "ratio": 0.7041,
+        "observed": 81883.0,
+        "simulated": 57655.8
+      },
+      {
+        "device_id": "FHA_13_000011_5",
+        "ratio": 0.7071,
+        "observed": 115993.0,
+        "simulated": 82022.5
+      },
+      {
+        "device_id": "FHA_13_000288_7",
+        "ratio": 0.7153,
+        "observed": 64082.0,
+        "simulated": 45840.0
+      },
+      {
+        "device_id": "FHA_13_000368_5",
+        "ratio": 0.7179,
+        "observed": 74987.0,
+        "simulated": 53830.8
+      },
+      {
+        "device_id": "FHA_13_000231_7",
+        "ratio": 0.7375,
+        "observed": 11330.0,
+        "simulated": 8355.8
+      },
+      {
+        "device_id": "FHA_13_000313_7",
+        "ratio": 0.7443,
+        "observed": 86875.0,
+        "simulated": 64663.3
+      },
+      {
+        "device_id": "FHA_13_000001_5",
+        "ratio": 0.745,
+        "observed": 103699.0,
+        "simulated": 77258.3
+      },
+      {
+        "device_id": "FHA_13_000199_3",
+        "ratio": 0.7599,
+        "observed": 55554.0,
+        "simulated": 42215.0
+      },
+      {
+        "device_id": "FHA_13_000130_5",
+        "ratio": 0.7616,
+        "observed": 150811.0,
+        "simulated": 114852.5
+      },
+      {
+        "device_id": "FHA_13_000382_7",
+        "ratio": 0.7698,
+        "observed": 21521.0,
+        "simulated": 16565.8
+      },
+      {
+        "device_id": "FHA_13_000308_5",
+        "ratio": 0.8093,
+        "observed": 96911.0,
+        "simulated": 78427.5
+      },
+      {
+        "device_id": "FHA_13_000109_1",
+        "ratio": 0.8095,
+        "observed": 87309.0,
+        "simulated": 70675.8
+      },
+      {
+        "device_id": "FHA_13_00R374_3",
+        "ratio": 0.8196,
+        "observed": 41367.0,
+        "simulated": 33902.5
+      },
+      {
+        "device_id": "FHA_13_000049_1",
+        "ratio": 0.8248,
+        "observed": 11223.0,
+        "simulated": 9256.7
+      },
+      {
+        "device_id": "FHA_13_000009_1",
+        "ratio": 0.8285,
+        "observed": 128233.0,
+        "simulated": 106242.5
+      },
+      {
+        "device_id": "FHA_13_000200_5",
+        "ratio": 0.8359,
+        "observed": 79264.0,
+        "simulated": 66260.0
+      },
+      {
+        "device_id": "FHA_13_000130_1",
+        "ratio": 0.8372,
+        "observed": 149861.0,
+        "simulated": 125463.3
+      },
+      {
+        "device_id": "FHA_13_000195_5",
+        "ratio": 0.8578,
+        "observed": 78174.0,
+        "simulated": 67057.5
+      },
+      {
+        "device_id": "FHA_13_000112_7",
+        "ratio": 0.859,
+        "observed": 54847.0,
+        "simulated": 47115.0
+      },
+      {
+        "device_id": "FHA_13_000195_1",
+        "ratio": 0.863,
+        "observed": 79418.0,
+        "simulated": 68541.7
+      },
+      {
+        "device_id": "FHA_13_000308_1",
+        "ratio": 0.8665,
+        "observed": 92356.0,
+        "simulated": 80028.3
+      },
+      {
+        "device_id": "FHA_13_000112_3",
+        "ratio": 0.8681,
+        "observed": 59981.0,
+        "simulated": 52071.7
+      },
+      {
+        "device_id": "FHA_13_000109_5",
+        "ratio": 0.8813,
+        "observed": 80774.0,
+        "simulated": 71188.3
+      },
+      {
+        "device_id": "FHA_13_000192_5",
+        "ratio": 0.8989,
+        "observed": 14553.0,
+        "simulated": 13081.7
+      },
+      {
+        "device_id": "FHA_13_000189_7",
+        "ratio": 0.922,
+        "observed": 16638.0,
+        "simulated": 15340.8
+      },
+      {
+        "device_id": "FHA_13_000113_3",
+        "ratio": 0.9307,
+        "observed": 32130.0,
+        "simulated": 29903.3
+      },
+      {
+        "device_id": "FHA_13_000345_3",
+        "ratio": 0.9478,
+        "observed": 20982.0,
+        "simulated": 19887.5
+      },
+      {
+        "device_id": "FHA_13_000004_1",
+        "ratio": 0.9521,
+        "observed": 83221.0,
+        "simulated": 79233.3
+      },
+      {
+        "device_id": "FHA_13_000077_3",
+        "ratio": 0.9952,
+        "observed": 74650.0,
+        "simulated": 74295.0
+      },
+      {
+        "device_id": "FHA_13_000230_3",
+        "ratio": 0.9966,
+        "observed": 28549.0,
+        "simulated": 28452.5
+      },
+      {
+        "device_id": "FHA_13_000216_1",
+        "ratio": 1.0135,
+        "observed": 39769.0,
+        "simulated": 40305.8
+      },
+      {
+        "device_id": "FHA_13_000216_5",
+        "ratio": 1.0316,
+        "observed": 41180.0,
+        "simulated": 42481.7
+      },
+      {
+        "device_id": "FHA_13_000189_3",
+        "ratio": 1.0352,
+        "observed": 11511.0,
+        "simulated": 11915.8
+      },
+      {
+        "device_id": "FHA_13_000004_5",
+        "ratio": 1.0379,
+        "observed": 86389.0,
+        "simulated": 89664.2
+      },
+      {
+        "device_id": "FHA_13_000230_7",
+        "ratio": 1.0733,
+        "observed": 27712.0,
+        "simulated": 29743.3
+      },
+      {
+        "device_id": "FHA_13_000322_5",
+        "ratio": 1.1061,
+        "observed": 83894.0,
+        "simulated": 92798.3
+      },
+      {
+        "device_id": "FHA_13_00R371-p2_1",
+        "ratio": 1.1442,
+        "observed": 43834.0,
+        "simulated": 50154.2
+      },
+      {
+        "device_id": "FHA_13_000192_1",
+        "ratio": 1.1591,
+        "observed": 13487.0,
+        "simulated": 15633.3
+      },
+      {
+        "device_id": "FHA_13_00R373-p2_3",
+        "ratio": 1.3192,
+        "observed": 31383.0,
+        "simulated": 41400.8
+      },
+      {
+        "device_id": "FHA_13_000200_1",
+        "ratio": 1.3784,
+        "observed": 72808.0,
+        "simulated": 100359.2
+      },
+      {
+        "device_id": "FHA_13_00R353_5",
+        "ratio": 1.4034,
+        "observed": 34444.0,
+        "simulated": 48337.5
+      },
+      {
+        "device_id": "FHA_13_00R372-p2_3",
+        "ratio": 1.4374,
+        "observed": 28802.0,
+        "simulated": 41400.8
+      },
+      {
+        "device_id": "FHA_13_00R377-p2_7",
+        "ratio": 1.4626,
+        "observed": 28806.0,
+        "simulated": 42131.7
+      },
+      {
+        "device_id": "FHA_13_00R350_1",
+        "ratio": 1.5017,
+        "observed": 19230.0,
+        "simulated": 28877.5
+      },
+      {
+        "device_id": "FHA_13_00R377_7",
+        "ratio": 1.7466,
+        "observed": 14403.0,
+        "simulated": 25155.8
+      },
+      {
+        "device_id": "FHA_13_000346-p4_7",
+        "ratio": 1.7769,
+        "observed": 7485.0,
+        "simulated": 13300.0
+      },
+      {
+        "device_id": "FHA_13_00R371_1",
+        "ratio": 1.8148,
+        "observed": 43834.0,
+        "simulated": 79550.8
+      },
+      {
+        "device_id": "FHA_13_00R376_3",
+        "ratio": 1.8292,
+        "observed": 20640.0,
+        "simulated": 37755.0
+      },
+      {
+        "device_id": "FHA_13_00R357_1",
+        "ratio": 1.8669,
+        "observed": 29165.0,
+        "simulated": 54449.2
+      },
+      {
+        "device_id": "FHA_13_00R373_3",
+        "ratio": 2.0626,
+        "observed": 23538.0,
+        "simulated": 48548.3
+      },
+      {
+        "device_id": "FHA_13_00R372_3",
+        "ratio": 2.0855,
+        "observed": 14400.0,
+        "simulated": 30031.7
+      },
+      {
+        "device_id": "FHA_13_00R378-p2_5",
+        "ratio": 2.2593,
+        "observed": 7643.0,
+        "simulated": 17267.5
+      },
+      {
+        "device_id": "FHA_13_00R360_1+FHA_13_00R361_1",
+        "ratio": 3.0131,
+        "observed": 9576.0,
+        "simulated": 28853.3
+      },
+      {
+        "device_id": "FHA_13_00R378_5",
+        "ratio": 3.1894,
+        "observed": 25475.0,
+        "simulated": 81250.0
+      },
+      {
+        "device_id": "FHA_13_000346-p3_7",
+        "ratio": 3.6356,
+        "observed": 5613.0,
+        "simulated": 20406.7
+      },
+      {
+        "device_id": "FHA_13_000346-p2_7",
+        "ratio": 3.7612,
+        "observed": 14968.0,
+        "simulated": 56297.5
+      },
+      {
+        "device_id": "FHA_13_000346_7",
+        "ratio": 5.7803,
+        "observed": 5613.0,
+        "simulated": 32445.0
+      },
+      {
+        "device_id": "FHA_13_00R380_1",
+        "ratio": 17.7208,
+        "observed": 6260.0,
+        "simulated": 110932.5
+      }
+    ],
+    "observed_night": 161706.0,
+    "simulated_night": 44874.2,
+    "observed_morning": 1194880.0,
+    "simulated_morning": 1025087.5,
+    "observed_midday": 2052754.0,
+    "simulated_midday": 2026078.3,
+    "observed_evening": 1090199.0,
+    "simulated_evening": 867572.5,
+    "mean_error": -237.55608200354607,
+    "pct_error_valid_count": 2256,
+    "experiment_name": "atl_std_12_10iter",
+    "total_devices_all_regions": 96,
+    "devices_in_network_area": 96,
+    "network_links": 541225,
+    "flow_capacity_factor": 0.12,
+    "storage_capacity_factor": 0.144,
+    "population_scaling_factor": 0.12,
+    "volume_scaling_applied": true,
+    "volume_scaling_multiplier": 8.333333333333334
+  },
+  "demand_validation": {
+    "_comment": "Generated demand vs the household travel survey(s). This validates DEMAND (how many trips, by what mode, how far, when); the evaluation section validates ASSIGNMENT of that demand onto the network. Count stations cannot measure demand: they sit on a few major links and mix demand with routing and capacity effects.",
+    "primary_survey": "nhts",
+    "primary_survey_comment": "The survey the verdict is drawn from. A metro-specific (local) household travel survey wins when one is loaded; otherwise the national NHTS is used. Where both exist, differences between them are a property of the metro, not a model error.",
+    "has_local_survey": false,
+    "surveys": {
+      "nhts": {
+        "label": "nhts 2022",
+        "is_local": false,
+        "survey_trips": 30462,
+        "trips_per_person_survey": 2.817,
+        "trips_per_person_simulated": 2.358,
+        "trips_per_person_ratio": 0.837,
+        "survey_days_per_person": 1.0,
+        "mode_share": {
+          "car": {
+            "survey_pct": 64.09,
+            "simulated_pct": 79.49,
+            "diff_pp": 15.4
+          },
+          "ride": {
+            "survey_pct": 23.28,
+            "simulated_pct": 14.42,
+            "diff_pp": -8.86
+          },
+          "walk": {
+            "survey_pct": 6.82,
+            "simulated_pct": 0.98,
+            "diff_pp": -5.84
+          },
+          "school_bus": {
+            "survey_pct": 2.92,
+            "simulated_pct": 4.48,
+            "diff_pp": 1.56
+          },
+          "pt": {
+            "survey_pct": 1.51,
+            "simulated_pct": 0.64,
+            "diff_pp": -0.87
+          },
+          "bike": {
+            "survey_pct": 0.99,
+            "simulated_pct": 0.0,
+            "diff_pp": -0.99
+          },
+          "other": {
+            "survey_pct": 0.4,
+            "simulated_pct": 0.0,
+            "diff_pp": -0.4
+          }
+        },
+        "survey_mean_km": 13.7,
+        "survey_median_km": 6.93,
+        "survey_p25_km": 2.83,
+        "survey_p75_km": 16.5,
+        "simulated_mean_km": 14.61,
+        "simulated_median_km": 9.23,
+        "simulated_p25_km": 3.98,
+        "simulated_p75_km": 19.94,
+        "mean_km_ratio": 1.066,
+        "median_km_ratio": 1.332,
+        "departure_blocks": [
+          {
+            "block": "night",
+            "hours": "0-3",
+            "survey_pct": 0.46,
+            "simulated_pct": 0.45,
+            "diff_pp": -0.01
+          },
+          {
+            "block": "morning",
+            "hours": "4-9",
+            "survey_pct": 24.45,
+            "simulated_pct": 28.85,
+            "diff_pp": 4.4
+          },
+          {
+            "block": "midday",
+            "hours": "10-17",
+            "survey_pct": 58.47,
+            "simulated_pct": 55.0,
+            "diff_pp": -3.47
+          },
+          {
+            "block": "evening",
+            "hours": "18-23",
+            "survey_pct": 16.61,
+            "simulated_pct": 15.71,
+            "diff_pp": -0.9
+          }
+        ]
+      }
+    },
+    "surveys_comment": "One block per loaded survey, keyed by source type. trips_per_person_ratio is the headline trip-generation check (simulated / survey); a ratio well below 1.0 means demand is short of trips, which no assignment change can fix. mode_share is on MATSim's vocabulary \u2014 every transit sub-mode is \"pt\" on BOTH sides because MATSim writes only \"pt\". Trip lengths are km; compare median before mean, since a high mean with a matching median means the long tail is too heavy rather than every trip being too long. departure_blocks should be read against the evaluation section's ratio_* fields: departures matching the survey while hourly counts do not points at routing or capacity."
+  }
+}

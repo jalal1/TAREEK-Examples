@@ -25,10 +25,8 @@ downloads them when it runs.
 |---|---|---|---|
 | County boundaries and population | All | U.S. Census Bureau, cartographic boundary files 2022 and American Community Survey | U.S. Government work, public domain |
 | Traffic counts | All | Federal Highway Administration (FHWA), Travel Monitoring Analysis System | U.S. Government work, public domain |
-| National Household Travel Survey | All (`twincities-tbi-20260930/` loads it with weight 0) | FHWA, NHTS 2022 public-use files | U.S. Government work, public domain |
-| Twin Cities Travel Behavior Inventory 2023 | `twincities-tbi-20260930/` | Metropolitan Council | Public domain. See the [TBI README](https://github.com/jalal1/TAREEK/blob/main/data/surveys/twincities_tbi_2023/README.md). |
+| National Household Travel Survey | All | FHWA, NHTS 2022 public-use files | U.S. Government work, public domain |
 | Custom count stations and volumes | Twin Cities examples | Minnesota Department of Transportation (MnDOT) traffic counts, Twin Cities | Public government data. No license is stated. |
-| Birmingham local survey | `birmingham-localsurvey-20261001/` | Jalal Khalil | MIT License. See the [survey README](https://github.com/jalal1/TAREEK/blob/main/data/surveys/birmingham_al_local/README.md). |
 
 ## Software in this repository
 

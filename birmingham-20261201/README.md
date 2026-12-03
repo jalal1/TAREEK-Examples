@@ -2,11 +2,10 @@
 
 A full Tareek run for Jefferson and Shelby counties (Birmingham), compared against FHA
 directional traffic counts. It has the same count-fit changes as the
-[Twin Cities](../twincities-20261130/) and [Madison](../madison-20261130/) examples:
+[Twin Cities](../twincities-20261130/) and Madison examples:
 work trip lengths from the survey, trips during work, traffic that crosses the region
-boundary, a full truck model, and signal delay. It is the first example with the one
-parameter set that all regions now share, and the first with MATSim 2026.0. It replaces
-[birmingham-20260928](../birmingham-20260928/) as the reference run.
+boundary, a full truck model, and signal delay. It is the first example with the shared parameter set, and the first with MATSim 2026.0. It replaces
+birmingham-20260928 as the reference run.
 
 - **Experiment ID:** `bham_all_k115_25_10iter`
 - **Region:** 2 Alabama counties — Jefferson (`01073`, Birmingham) and Shelby (`01117`)

@@ -1,10 +1,9 @@
 # Madison, WI experiment — 2026-12-01
 
 A full Tareek run for Dane County (Madison), compared against FHA directional traffic
-counts. It is the [Madison run of 2026-11-30](../madison-20261130/) again, now with the
-one parameter set that all regions share (the same as the
+counts. It is the Madison run of 2026-11-30 again, now with the shared parameter set (the same as the
 [Birmingham example of the same day](../birmingham-20261201/)), MATSim 2026.0 and the
-HPMS road data of 2025. It replaces [madison-20261130](../madison-20261130/) as the
+HPMS road data of 2025. It replaces madison-20261130 as the
 reference run.
 
 - **Experiment ID:** `mad_std_25_10iter`
@@ -38,7 +37,7 @@ python scripts/experiment_report.py experiments/<experiment-id> --no-pdf --link-
 
 ## What is new in this run
 
-Against the [run of 2026-11-30](../madison-20261130/), only the parameters changed. The
+Against the run of 2026-11-30, only the parameters changed. The
 model parts are the same.
 
 | Change | Run of 2026-11-30 | This run |
@@ -49,12 +48,12 @@ model parts are the same.
 | Road data (HPMS) | Wisconsin 2024 | Wisconsin **2025** |
 | MATSim | 2025.0 (Java 21) | **2026.0** (Java 25), one thread per events handler |
 
-Against the first Madison example ([madison-20260928](../madison-20260928/)), this run
+Against the first Madison example (madison-20260928), this run
 also has all the count-fit changes of November 2026: work trip lengths from the survey,
 trips during work, the outside traffic stream with its level from the HPMS boundary
 roads, the truck model, signal delay, the two-way HPMS halving, knobs of 1.15 (before:
 1.1 and 1.8), and 53 counts (before: 10). See the
-[README of the 2026-11-30 run](../madison-20261130/) for the full table.
+README of the 2026-11-30 run for the full table.
 
 ### Outside traffic
 

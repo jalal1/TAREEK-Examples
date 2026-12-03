@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta http-equiv="Content-Script-Type" content="text/javascript"/>
+<meta http-equiv="Content-Style-Type" content="text/css"/>
+<title> MATSim validation </title>
+<script type="text/javascript" src="div/overlib.js"></script>
+<link rel="stylesheet" type="text/css" href="div/style1.css"/>
+</head>
+<body>
+<div id="overDiv" style="Z-INDEX: 1; POSITION: absolute"></div>
+<div id="header">
+<div id="logo">
+<img src="div/logo.png" width="224" height="52" style="border:none;" alt="logo"/><br>Multi-Agent Transport Simulation Toolkit
+</div>
+<h3>Counting Volumes</h3>
+</div>
+<div id="footer">
+3.
+12.
+2026	 
+exouser
+</div>
+<div id="links">
+<h3>sim and real volumes:<br /></h3><a href="simVsRealVolumesHour1Iteration10.html">hour: 1</a><br />
+<a href="simVsRealVolumesHour2Iteration10.html">hour: 2</a><br />
+<a href="simVsRealVolumesHour3Iteration10.html">hour: 3</a><br />
+<a href="simVsRealVolumesHour4Iteration10.html">hour: 4</a><br />
+<a href="simVsRealVolumesHour5Iteration10.html">hour: 5</a><br />
+<a href="simVsRealVolumesHour6Iteration10.html">hour: 6</a><br />
+<a href="simVsRealVolumesHour7Iteration10.html">hour: 7</a><br />
+<a href="simVsRealVolumesHour8Iteration10.html">hour: 8</a><br />
+<a href="simVsRealVolumesHour9Iteration10.html">hour: 9</a><br />
+<a href="simVsRealVolumesHour10Iteration10.html">hour: 10</a><br />
+<a href="simVsRealVolumesHour11Iteration10.html">hour: 11</a><br />
+<a href="simVsRealVolumesHour12Iteration10.html">hour: 12</a><br />
+<a href="simVsRealVolumesHour13Iteration10.html">hour: 13</a><br />
+<a href="simVsRealVolumesHour14Iteration10.html">hour: 14</a><br />
+<a href="simVsRealVolumesHour15Iteration10.html">hour: 15</a><br />
+<a href="simVsRealVolumesHour16Iteration10.html">hour: 16</a><br />
+<a href="simVsRealVolumesHour17Iteration10.html">hour: 17</a><br />
+<a href="simVsRealVolumesHour18Iteration10.html">hour: 18</a><br />
+<a href="simVsRealVolumesHour19Iteration10.html">hour: 19</a><br />
+<a href="simVsRealVolumesHour20Iteration10.html">hour: 20</a><br />
+<a href="simVsRealVolumesHour21Iteration10.html">hour: 21</a><br />
+<a href="simVsRealVolumesHour22Iteration10.html">hour: 22</a><br />
+<a href="simVsRealVolumesHour23Iteration10.html">hour: 23</a><br />
+<a href="simVsRealVolumesHour24Iteration10.html">hour: 24</a><br />
+<h3>errors:<br /></h3><a href="errors.html">errors</a><br />
+<a href="biasErrors.html">biasErrors</a><br />
+<h3>link volumes:<br /></h3><a href="link140698.html">link140698</a><br />
+<a href="link140699.html">link140699</a><br />
+<a href="link193378.html">link193378</a><br />
+<a href="link193379.html">link193379</a><br />
+<a href="link20088.html">link20088</a><br />
+<a href="link20115.html">link20115</a><br />
+<a href="link21555.html">link21555</a><br />
+<a href="link21556.html">link21556</a><br />
+<a href="link23943.html">link23943</a><br />
+<a href="link23944.html">link23944</a><br />
+<a href="link282627.html">link282627</a><br />
+<a href="link282628.html">link282628</a><br />
+<a href="link286372.html">link286372</a><br />
+<a href="link286373.html">link286373</a><br />
+<a href="link321196.html">link321196</a><br />
+<a href="link333300.html">link333300</a><br />
+<a href="link340597.html">link340597</a><br />
+<a href="link340598.html">link340598</a><br />
+<a href="link343082.html">link343082</a><br />
+<a href="link374298.html">link374298</a><br />
+<a href="link374509.html">link374509</a><br />
+<a href="link430021.html">link430021</a><br />
+<a href="link430023.html">link430023</a><br />
+<a href="link445117.html">link445117</a><br />
+<a href="link445118.html">link445118</a><br />
+<a href="link487320.html">link487320</a><br />
+<a href="link496973.html">link496973</a><br />
+<a href="link539721.html">link539721</a><br />
+<a href="link539722.html">link539722</a><br />
+<a href="link562926.html">link562926</a><br />
+<a href="link562936.html">link562936</a><br />
+<a href="link647412.html">link647412</a><br />
+<a href="link647413.html">link647413</a><br />
+<a href="link88952.html">link88952</a><br />
+<h3>average working day sim and count volumes:<br /></h3><a href="simVsRealVolumes24Iteration10.html">simVsRealVolumes24Iteration10</a><br />
+</div>
+<div id="contents">
+<p>
+<map id="chart" name="chart">
+<area shape="rect" coords="734,389,755,405" onMouseOver="return overlib('X: -2 Mean: 76.961 Median: -2 Min: -195 Max: 209.333 Q1: -71 Q3: 43 ');" onMouseOut="return nd();" nohref="nohref"/>
+<area shape="rect" coords="707,387,728,409" onMouseOver="return overlib('X: 11.667 Mean: 28.392 Median: 11.667 Min: -244.333 Max: 184.667 Q1: -92.667 Q3: 59.333 ');" onMouseOut="return nd();" nohref="nohref"/>
+<area shape="rect" coords="680,391,701,415" onMouseOver="return overlib('X: -33.667 Mean: 24.745 Median: -33.667 Min: -244 Max: 248.667 Q1: -133.333 Q3: 30 ');" onMouseOut="return nd();" nohref="nohref"/>
+<area shape="rect" coords="652,391,673,420" onMouseOver="return overlib('X: -33.667 Mean: -10.373 Median: -33.667 Min: -315 Max: 256.333 Q1: -165 Q3: 30 ');" onMouseOut="return nd();" nohref="nohref"/>
+<area shape="rect" coords="625,392,646,430" onMouseOver="return overlib('X: -104.833 Mean: -69.814 Median: -104.833 Min: -444.333 Max: 271.667 Q1: -230.333 Q3: 28.667 ');" onMouseOut="return nd();" nohref="nohref"/>
+<area shape="rect" coords="597,388,618,448" onMouseOver="return overlib('X: -161.333 Mean: -140.147 Median: -161.333 Min: -554.333 Max: 475.333 Q1: -352.333 Q3: 53.333 ');" onMouseOut="return nd();" nohref="nohref"/>
+<area shape="rect" coords="570,396,591,461" onMouseOver="return overlib('X: -181.333 Mean: -169.5 Median: -181.333 Min: -826.667 Max: 470.667 Q1: -440.667 Q3: -3.667 ');" onMouseOut="return nd();" nohref="nohref"/>
+<area shape="rect" coords="543,394,564,456" onMouseOver="return overlib('X: -169 Mean: -167.529 Median: -169 Min: -958.667 Max: 482.333 Q1: -412 Q3: 10.667 ');" onMouseOut="return nd();" nohref="nohref"/>
+<area shape="rect" coords="515,398,536,452" onMouseOver="return overlib('X: -213 Mean: -185.539 Median: -213 Min: -897 Max: 496.667 Q1: -380 Q3: -17.333 ');" onMouseOut="return nd();" nohref="nohref"/>
+<area shape="rect" coords="488,391,509,454" onMouseOver="return overlib('X: -160.833 Mean: -149.343 Median: -160.833 Min: -795.667 Max: 523.667 Q1: -389.333 Q3: 35 ');" onMouseOut="return nd();" nohref="nohref"/>
+<area shape="rect" coords="461,389,482,437" onMouseOver="return overlib('X: -113.333 Mean: -134.863 Median: -113.333 Min: -524.667 Max: 498 Q1: -279.333 Q3: 49.333 ');" onMouseOut="return nd();" nohref="nohref"/>
+<area shape="rect" coords="433,391,454,444" onMouseOver="return overlib('X: -132.333 Mean: -185.01 Median: -132.333 Min: -451.333 Max: 518 Q1: -327.333 Q3: 30.333 ');" onMouseOut="return nd();" nohref="nohref"/>
+<area shape="rect" coords="406,384,427,439" onMouseOver="return overlib('X: -117 Mean: -115.686 Median: -117 Min: -673 Max: 509.333 Q1: -294.333 Q3: 77.667 ');" onMouseOut="return nd();" nohref="nohref"/>
+<area shape="rect" coords="378,368,399,426" onMouseOver="return overlib('X: -33 Mean: -22.431 Median: -33 Min: -561 Max: 621.333 Q1: -209.667 Q3: 184.667 ');" onMouseOut="return nd();" nohref="nohref"/>
+<area shape="rect" coords="351,367,372,425" onMouseOver="return overlib('X: -49.333 Mean: -35.382 Median: -49.333 Min: -566 Max: 615.333 Q1: -196.667 Q3: 193.333 ');" onMouseOut="return nd();" nohref="nohref"/>
+<area shape="rect" coords="324,384,345,439" onMouseOver="return overlib('X: -121.833 Mean: -115.627 Median: -121.833 Min: -762.667 Max: 619 Q1: -288.667 Q3: 82.333 ');" onMouseOut="return nd();" nohref="nohref"/>
+<area shape="rect" coords="296,390,317,440" onMouseOver="return overlib('X: -162.667 Mean: -224.941 Median: -162.667 Min: -796 Max: 515.667 Q1: -296 Q3: 40 ');" onMouseOut="return nd();" nohref="nohref"/>
+<area shape="rect" coords="269,397,290,452" onMouseOver="return overlib('X: -158.833 Mean: -306.088 Median: -158.833 Min: -685.333 Max: 207.667 Q1: -379 Q3: -8.667 ');" onMouseOut="return nd();" nohref="nohref"/>
+<area shape="rect" coords="242,400,263,430" onMouseOver="return overlib('X: -94.167 Mean: -236.422 Median: -94.167 Min: -473.333 Max: 192.333 Q1: -236 Q3: -30.667 ');" onMouseOut="return nd();" nohref="nohref"/>
+<area shape="rect" coords="214,397,235,418" onMouseOver="return overlib('X: -60.833 Mean: -166.559 Median: -60.833 Min: -286.667 Max: 46.333 Q1: -150.333 Q3: -5 ');" onMouseOut="return nd();" nohref="nohref"/>
+<area shape="rect" coords="187,398,208,411" onMouseOver="return overlib('X: -44.667 Mean: -129.069 Median: -44.667 Min: -170.667 Max: 14 Q1: -102 Q3: -12.667 ');" onMouseOut="return nd();" nohref="nohref"/>
+<area shape="rect" coords="159,396,180,403" onMouseOver="return overlib('X: -19.833 Mean: -87.765 Median: -19.833 Min: -117 Max: 18 Q1: -54 Q3: -2.333 ');" onMouseOut="return nd();" nohref="nohref"/>
+<area shape="rect" coords="132,398,153,409" onMouseOver="return overlib('X: -40.167 Mean: -128.167 Median: -40.167 Min: -146.667 Max: 17.333 Q1: -94.333 Q3: -16 ');" onMouseOut="return nd();" nohref="nohref"/>
+<area shape="rect" coords="105,399,126,417" onMouseOver="return overlib('X: -63.833 Mean: -180.471 Median: -63.833 Min: -231.333 Max: 21.333 Q1: -143.333 Q3: -22 ');" onMouseOut="return nd();" nohref="nohref"/>
+<area shape="rect" coords="734,143,755,217" onMouseOver="return overlib('X: -3.846 Mean: 18.858 Median: -3.846 Min: -94.898 Max: 78.243 Q1: -44.444 Q3: 28.205 ');" onMouseOut="return nd();" nohref="nohref"/>
+<area shape="rect" coords="707,127,728,217" onMouseOver="return overlib('X: 6.118 Mean: 11.212 Median: 6.118 Min: -95.305 Max: 103.746 Q1: -45.348 Q3: 43.76 ');" onMouseOut="return nd();" nohref="nohref"/>
+<area shape="rect" coords="680,153,701,208" onMouseOver="return overlib('X: -11.785 Mean: -3.634 Median: -11.785 Min: -70.76 Max: 72.619 Q1: -36.393 Q3: 17.791 ');" onMouseOut="return nd();" nohref="nohref"/>
+<area shape="rect" coords="652,154,673,213" onMouseOver="return overlib('X: -6.097 Mean: -9.773 Median: -6.097 Min: -81.618 Max: 96.679 Q1: -41.176 Q3: 17.337 ');" onMouseOut="return nd();" nohref="nohref"/>
+<area shape="rect" coords="625,164,646,211" onMouseOver="return overlib('X: -18.86 Mean: -14.428 Median: -18.86 Min: -88.038 Max: 56.977 Q1: -38.638 Q3: 7.818 ');" onMouseOut="return nd();" nohref="nohref"/>
+<area shape="rect" coords="597,166,618,217" onMouseOver="return overlib('X: -23.815 Mean: -20.633 Median: -23.815 Min: -86.254 Max: 57.986 Q1: -44.619 Q3: 5.454 ');" onMouseOut="return nd();" nohref="nohref"/>
+<area shape="rect" coords="570,174,591,221" onMouseOver="return overlib('X: -18.68 Mean: -21.838 Median: -18.68 Min: -86.562 Max: 48.148 Q1: -48.679 Q3: -2.228 ');" onMouseOut="return nd();" nohref="nohref"/>
+<area shape="rect" coords="543,165,564,217" onMouseOver="return overlib('X: -16.982 Mean: -19.181 Median: -16.982 Min: -84.688 Max: 59.091 Q1: -44.723 Q3: 6.299 ');" onMouseOut="return nd();" nohref="nohref"/>
+<area shape="rect" coords="515,175,536,222" onMouseOver="return overlib('X: -25.508 Mean: -22.434 Median: -25.508 Min: -83.287 Max: 41.196 Q1: -49.707 Q3: -3.545 ');" onMouseOut="return nd();" nohref="nohref"/>
+<area shape="rect" coords="488,163,509,217" onMouseOver="return overlib('X: -17.728 Mean: -15.494 Median: -17.728 Min: -83.015 Max: 63.957 Q1: -44.54 Q3: 8.835 ');" onMouseOut="return nd();" nohref="nohref"/>
+<area shape="rect" coords="461,163,482,213" onMouseOver="return overlib('X: -12.558 Mean: -9.597 Median: -12.558 Min: -76.835 Max: 66.667 Q1: -40.896 Q3: 8.14 ');" onMouseOut="return nd();" nohref="nohref"/>
+<area shape="rect" coords="433,166,454,217" onMouseOver="return overlib('X: -18.175 Mean: -14.745 Median: -18.175 Min: -80.166 Max: 47.683 Q1: -45.556 Q3: 5.146 ');" onMouseOut="return nd();" nohref="nohref"/>
+<area shape="rect" coords="406,165,427,217" onMouseOver="return overlib('X: -11.451 Mean: -9.785 Median: -11.451 Min: -73.843 Max: 79.167 Q1: -44.444 Q3: 6.712 ');" onMouseOut="return nd();" nohref="nohref"/>
+<area shape="rect" coords="378,136,399,205" onMouseOver="return overlib('X: -6.354 Mean: 7.955 Median: -6.354 Min: -61.626 Max: 131.638 Q1: -32.367 Q3: 35.266 ');" onMouseOut="return nd();" nohref="nohref"/>
+<area shape="rect" coords="351,137,372,195" onMouseOver="return overlib('X: -11.288 Mean: 6.071 Median: -11.288 Min: -68.959 Max: 110.784 Q1: -23.464 Q3: 33.942 ');" onMouseOut="return nd();" nohref="nohref"/>
+<area shape="rect" coords="324,153,345,206" onMouseOver="return overlib('X: -13.358 Mean: -4.779 Median: -13.358 Min: -72.481 Max: 60.643 Q1: -34.178 Q3: 18.227 ');" onMouseOut="return nd();" nohref="nohref"/>
+<area shape="rect" coords="296,165,317,212" onMouseOver="return overlib('X: -22.249 Mean: -15.005 Median: -22.249 Min: -76.08 Max: 44.444 Q1: -39.597 Q3: 6.82 ');" onMouseOut="return nd();" nohref="nohref"/>
+<area shape="rect" coords="269,174,290,232" onMouseOver="return overlib('X: -32.582 Mean: -23.203 Median: -32.582 Min: -87.738 Max: 76.101 Q1: -59.653 Q3: -2.077 ');" onMouseOut="return nd();" nohref="nohref"/>
+<area shape="rect" coords="242,177,263,235" onMouseOver="return overlib('X: -38.025 Mean: -2.319 Median: -38.025 Min: -90.421 Max: 72.68 Q1: -61.942 Q3: -5.036 ');" onMouseOut="return nd();" nohref="nohref"/>
+<area shape="rect" coords="214,185,235,264" onMouseOver="return overlib('X: -43.101 Mean: -29.183 Median: -43.101 Min: -100 Max: 73.611 Q1: -90.648 Q3: -13.043 ');" onMouseOut="return nd();" nohref="nohref"/>
+<area shape="rect" coords="187,208,208,267" onMouseOver="return overlib('X: -69.196 Mean: -11.913 Median: -69.196 Min: -100 Max: 38.889 Q1: -93.441 Q3: -35.185 ');" onMouseOut="return nd();" nohref="nohref"/>
+<area shape="rect" coords="159,187,180,273" onMouseOver="return overlib('X: -76.89 Mean: -42.383 Median: -76.89 Min: -100 Max: 79.487 Q1: -100 Q3: -15.525 ');" onMouseOut="return nd();" nohref="nohref"/>
+<area shape="rect" coords="132,245,153,273" onMouseOver="return overlib('X: -98.806 Mean: -78.104 Median: -98.806 Min: -100 Max: -32.292 Q1: -100 Q3: -71.693 ');" onMouseOut="return nd();" nohref="nohref"/>
+<area shape="rect" coords="105,233,126,273" onMouseOver="return overlib('X: -86.742 Mean: -67.113 Median: -86.742 Min: -100 Max: -6.667 Q1: -100 Q3: -59.948 ');" onMouseOut="return nd();" nohref="nohref"/>
+</map>
+<img src="png/errors.png" width="800" height="600" style="border:none;" alt="graph" usemap="#chart"/>
+</p>
+</div>
+</body>
+</html>

@@ -4,7 +4,7 @@ A full Tareek run for the 15-county Minneapolis–Saint Paul region, compared ag
 directional traffic counts. This run is the first Twin Cities example with all the
 count-fit changes of November 2026: work trip lengths from the survey, trips during
 work, traffic that crosses the region boundary, a full truck model, and signal delay.
-It replaces [twincities-20260928](../twincities-20260928/) as the reference run.
+It replaces twincities-20260928 as the reference run.
 
 - **Experiment ID:** `tc_all_k115_hl_ext_y25_15_10iter`
 - **Region:** 15 counties — Minnesota: Anoka, Carver, Chisago, Dakota, Hennepin, Isanti,
@@ -39,7 +39,7 @@ python scripts/experiment_report.py experiments/<experiment-id> --no-pdf --link-
 
 ## What is new in this run
 
-The previous example ([twincities-20260928](../twincities-20260928/)) used calibration
+The previous example (twincities-20260928) used calibration
 knobs to fill the gaps of the demand. This run adds the missing parts of the traffic, and
 the knobs go back near neutral.
 
