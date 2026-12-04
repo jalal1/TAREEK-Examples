@@ -262,20 +262,20 @@ figure.zoomable:target a.zoom-out {
 <h1>Experiment Report</h1>
 <p><strong><code>sea_std_12_10iter</code></strong>  ·  created 2026-12-02T06:31:06.680147</p>
 <div class="kpi-row">
-<div class="kpi ok"><div class="kpi-value">1.008</div><div class="kpi-label">Overall volume (sim/obs)</div><div class="kpi-status">PASS</div></div>
-<div class="kpi warn"><div class="kpi-value">0.642</div><div class="kpi-label">Per-station ratio CV</div><div class="kpi-status">CHECK</div></div>
-<div class="kpi warn"><div class="kpi-value">21.670</div><div class="kpi-label">% hourly counts GEH < 5</div><div class="kpi-status">CHECK</div></div>
-<div class="kpi warn"><div class="kpi-value">0.824</div><div class="kpi-label">Correlation</div><div class="kpi-status">CHECK</div></div>
-<div class="kpi ok"><div class="kpi-value">1.001</div><div class="kpi-label">Volume level (iqr_mean)</div><div class="kpi-status">PASS</div></div>
+<div class="kpi ok"><div class="kpi-value">0.972</div><div class="kpi-label">Overall volume (sim/obs)</div><div class="kpi-status">PASS</div></div>
+<div class="kpi ok"><div class="kpi-value">0.346</div><div class="kpi-label">Per-station ratio CV</div><div class="kpi-status">PASS</div></div>
+<div class="kpi warn"><div class="kpi-value">22.610</div><div class="kpi-label">% hourly counts GEH < 5</div><div class="kpi-status">CHECK</div></div>
+<div class="kpi ok"><div class="kpi-value">0.854</div><div class="kpi-label">Correlation</div><div class="kpi-status">PASS</div></div>
+<div class="kpi ok"><div class="kpi-value">0.989</div><div class="kpi-label">Volume level (iqr_mean)</div><div class="kpi-status">PASS</div></div>
 </div>
 
 <h2>Verdict</h2>
 <ul>
-<li><strong>Total volume is 1.008x observed</strong>, inside the ±10% band. Of 90 station-directions, 32 are above 1.1, 28 are between 0.9 and 1.1, and 30 are below 0.9.</li>
-<li><strong>The ratio differs by time of day</strong> (night 0.28, morning 0.93, midday 1.02, evening 1.20). The block furthest from 1.0 is <em>night</em>, at 0.28.</li>
-<li><strong>Per-station ratios have a CV of 0.642</strong>, above the 0.35 threshold. The middle 80% of stations run from 0.64 to 1.57.</li>
-<li><strong>The typical station is at 1.001x observed</strong> (iqr_mean), inside the ±10% band.</li>
-<li><strong>21.7% of station-hours score GEH &lt; 5</strong>, which is short of the 85% target.</li>
+<li><strong>Total volume is 0.972x observed</strong>, inside the ±10% band. Of 87 station-directions, 29 are above 1.1, 28 are between 0.9 and 1.1, and 30 are below 0.9.</li>
+<li><strong>The ratio differs by time of day</strong> (night 0.27, morning 0.90, midday 0.98, evening 1.15). The block furthest from 1.0 is <em>night</em>, at 0.27.</li>
+<li><strong>Per-station ratios have a CV of 0.346</strong>, below the 0.35 threshold. The middle 80% of stations run from 0.64 to 1.42.</li>
+<li><strong>The typical station is at 0.989x observed</strong> (iqr_mean), inside the ±10% band.</li>
+<li><strong>22.6% of station-hours score GEH &lt; 5</strong>, which is short of the 85% target.</li>
 </ul>
 <blockquote>
 <p>Totals and spread are separate questions. Over- and under-simulating stations cancel in the total, so a ratio near 1.0 is consistent with both a uniformly accurate model and a widely scattered one. The CV and the p10/p90 range distinguish them.</p>
@@ -556,35 +556,35 @@ figure.zoomable:target a.zoom-out {
 <tbody>
 <tr>
 <td>Overall volume (sim/obs)</td>
-<td style="text-align: right;"><strong>1.008</strong></td>
+<td style="text-align: right;"><strong>0.972</strong></td>
 <td><code>1.0 ± 0.10</code></td>
 <td style="text-align: center;"><strong>PASS</strong></td>
 <td>Total simulated vehicles divided by total observed vehicles, summed over every count station and hour. 1.0 means the totals match.</td>
 </tr>
 <tr>
 <td>Per-station ratio CV</td>
-<td style="text-align: right;"><strong>0.642</strong></td>
+<td style="text-align: right;"><strong>0.346</strong></td>
 <td><code>&lt; 0.35</code></td>
-<td style="text-align: center;"><strong>CHECK</strong></td>
+<td style="text-align: center;"><strong>PASS</strong></td>
 <td>CV is the coefficient of variation: the standard deviation of the per-station sim/obs ratios divided by their mean. Near 0 means every station is off by the same factor; larger means the stations differ.</td>
 </tr>
 <tr>
 <td>% hourly counts GEH &lt; 5</td>
-<td style="text-align: right;"><strong>21.670</strong></td>
+<td style="text-align: right;"><strong>22.610</strong></td>
 <td><code>&gt; 85.0</code></td>
 <td style="text-align: center;"><strong>CHECK</strong></td>
 <td>GEH is a volume-aware error statistic that tolerates a larger absolute gap on a busy link than a quiet one. This is the share of individual station-hours scoring under 5, the usual acceptance threshold.</td>
 </tr>
 <tr>
 <td>Correlation</td>
-<td style="text-align: right;"><strong>0.824</strong></td>
+<td style="text-align: right;"><strong>0.854</strong></td>
 <td><code>&gt; 0.85</code></td>
-<td style="text-align: center;"><strong>CHECK</strong></td>
+<td style="text-align: center;"><strong>PASS</strong></td>
 <td>Pearson correlation between observed and simulated volume across all station-hours. It measures whether the pattern rises and falls together, not whether the levels agree.</td>
 </tr>
 <tr>
 <td>Volume level (iqr_mean)</td>
-<td style="text-align: right;"><strong>1.001</strong></td>
+<td style="text-align: right;"><strong>0.989</strong></td>
 <td><code>1.0 ± 0.10</code></td>
 <td style="text-align: center;"><strong>PASS</strong></td>
 <td>The mean sim/obs ratio over the middle 50% of stations, after dropping the highest and lowest quarter. It gives the typical station, so a few extreme stations cannot move it.</td>
@@ -607,30 +607,30 @@ figure.zoomable:target a.zoom-out {
 <tr>
 <td>Night</td>
 <td>0-3</td>
-<td style="text-align: right;">136,372</td>
-<td style="text-align: right;">38,208</td>
-<td style="text-align: right;"><strong>0.28</strong> ⚠</td>
+<td style="text-align: right;">136,142</td>
+<td style="text-align: right;">36,462</td>
+<td style="text-align: right;"><strong>0.27</strong> ⚠</td>
 </tr>
 <tr>
 <td>Morning</td>
 <td>4-9</td>
-<td style="text-align: right;">1,446,967</td>
-<td style="text-align: right;">1,342,493</td>
-<td style="text-align: right;"><strong>0.93</strong></td>
+<td style="text-align: right;">1,438,579</td>
+<td style="text-align: right;">1,294,891</td>
+<td style="text-align: right;"><strong>0.90</strong></td>
 </tr>
 <tr>
 <td>Midday</td>
 <td>10-17</td>
-<td style="text-align: right;">2,521,854</td>
-<td style="text-align: right;">2,563,935</td>
-<td style="text-align: right;"><strong>1.02</strong></td>
+<td style="text-align: right;">2,504,634</td>
+<td style="text-align: right;">2,450,070</td>
+<td style="text-align: right;"><strong>0.98</strong></td>
 </tr>
 <tr>
 <td>Evening</td>
 <td>18-23</td>
-<td style="text-align: right;">1,036,909</td>
-<td style="text-align: right;">1,239,859</td>
-<td style="text-align: right;"><strong>1.20</strong> ⚠</td>
+<td style="text-align: right;">1,030,208</td>
+<td style="text-align: right;">1,184,752</td>
+<td style="text-align: right;"><strong>1.15</strong> ⚠</td>
 </tr>
 </tbody>
 </table>
@@ -646,15 +646,15 @@ figure.zoomable:target a.zoom-out {
 <tbody>
 <tr>
 <td>Physical stations</td>
-<td style="text-align: right;">59</td>
+<td style="text-align: right;">57</td>
 </tr>
 <tr>
 <td>Station-directions</td>
-<td style="text-align: right;">90</td>
+<td style="text-align: right;">87</td>
 </tr>
 <tr>
 <td>Station-hours compared</td>
-<td style="text-align: right;">2,160</td>
+<td style="text-align: right;">2,088</td>
 </tr>
 <tr>
 <td>Ratio p10</td>
@@ -662,11 +662,11 @@ figure.zoomable:target a.zoom-out {
 </tr>
 <tr>
 <td>Ratio p90</td>
-<td style="text-align: right;">1.569</td>
+<td style="text-align: right;">1.422</td>
 </tr>
 <tr>
 <td>% stations with daily GEH &lt; 5</td>
-<td style="text-align: right;">4.4</td>
+<td style="text-align: right;">4.6</td>
 </tr>
 <tr>
 <td>Stations under 10% of observed</td>
@@ -674,11 +674,11 @@ figure.zoomable:target a.zoom-out {
 </tr>
 <tr>
 <td>MAE (vehicles/hour)</td>
-<td style="text-align: right;">785.160</td>
+<td style="text-align: right;">723.540</td>
 </tr>
 <tr>
 <td>RMSE (vehicles/hour)</td>
-<td style="text-align: right;">1,258.790</td>
+<td style="text-align: right;">1,152.150</td>
 </tr>
 </tbody>
 </table>

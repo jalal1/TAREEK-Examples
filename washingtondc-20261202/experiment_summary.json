@@ -283,61 +283,67 @@
   },
   "evaluation": {
     "_comment": "Comparison of simulated traffic volumes vs ground truth traffic counts. Fields are ordered by how much they should influence a calibration decision: overall level first, then how the error splits across stations, then across the day, then the GEH pass rates, and only then the remaining station-hour metrics.",
-    "aggregate_sim_obs_ratio": 1.2126,
+    "aggregate_sim_obs_ratio": 0.9165,
     "aggregate_sim_obs_ratio_comment": "Total simulated / total observed across every station-hour. The single headline number: >1 means the model puts MORE traffic on the network than the sensors saw, <1 means less. Read it together with stations_over_simulated below \u2014 a ratio near 1.0 can also be over- and under-simulating stations cancelling each other out.",
-    "total_observed_volume": 1754186.0,
-    "total_simulated_volume": 2127152.0,
-    "interquartile_mean_ratio": 1.083,
+    "total_observed_volume": 1823156.0,
+    "total_simulated_volume": 1670948.0,
+    "interquartile_mean_ratio": 0.9111,
     "interquartile_mean_ratio_comment": "Interquartile mean of per-station sim/obs total-volume ratios. Drops bottom & top 25% of stations and averages the middle 50%. Robust to boundary stations; 1.0 = perfect, <0.7 = under-simulation. Used as the primary signal for demand_estimator scaling-factor decisions.",
-    "stations_over_simulated": 19,
+    "stations_over_simulated": 9,
     "stations_within_10pct": 13,
-    "stations_under_simulated": 18,
+    "stations_under_simulated": 20,
     "stations_split_comment": "Count of stations whose daily total is >1.1x observed (over), within 0.9-1.1x (ok), and <0.9x (under). This is what tells \"the whole model is too high\" apart from \"a few corridors are wrong\". Adding demand when most stations already over-simulate makes the fit worse, not better.",
-    "station_ratio_cv": 0.951,
+    "station_ratio_cv": 0.7564,
     "station_ratio_cv_comment": "Coefficient of variation (std/mean) of the per-station sim/obs ratios \u2014 the concentrated-vs-uniform test. Below ~0.35 every station is off by a similar factor, so a single global lever (scaling_factor) can correct the region. Above it the error sits on particular corridors and a global multiplier would drag the already-correct stations off target. demand_estimator refuses to change scaling_factor when this is high or absent.",
-    "ratio_night": 0.3248,
-    "ratio_morning": 1.1045,
-    "ratio_midday": 1.3034,
-    "ratio_evening": 1.257,
+    "ratio_night": 0.205,
+    "ratio_morning": 0.8563,
+    "ratio_midday": 0.9964,
+    "ratio_evening": 0.9069,
     "time_block_comment": "Sim/obs ratio within each block: night 0-3, morning 4-9, midday 10-17, evening 18-23. A model can match the daily total while being badly wrong hour by hour. If midday is near 1.0 while the peaks are high and night is near zero, the problem is WHEN trips depart, not how many there are \u2014 a departure-time question, not a scaling_factor one.",
-    "hourly_ratio_spread": 1.1372,
+    "hourly_ratio_spread": 0.8809,
     "hourly_ratio_spread_comment": "Max minus min of the 24 hourly sim/obs ratios. Near 0 means the daily profile has the right shape and only its level is off; large means the shape itself is wrong.",
     "worst_hour": 0,
-    "worst_hour_ratio": 0.24,
-    "station_daily_geh_lt5_pct": 12.0,
+    "worst_hour_ratio": 0.1721,
+    "station_daily_geh_lt5_pct": 14.29,
     "station_daily_geh_comment": "Percent of stations whose 24-hour TOTAL scores GEH < 5. Each station is tested against the threshold on its own, so this is a count of passing stations rather than an average. No mean or median GEH is reported at any level: GEH grows with volume, so averaging it across stations of different size measures station size as much as model error, and the result is not the GEH of any real count. Individual per-station GEH values are in the device reports and the hourly count_error_hXX.png maps.",
-    "num_devices": 33,
+    "num_devices": 28,
     "num_devices_comment": "Number of ground truth traffic count devices successfully matched to network links",
-    "num_comparisons": 1200,
+    "num_comparisons": 1008,
     "num_comparisons_comment": "Total hourly comparison points (num_devices * hours with valid data)",
-    "geh_lt_5_pct": 22.83,
+    "geh_lt_5_pct": 25.69,
     "geh_lt_5_pct_comment": "Percentage of hourly link counts with GEH < 5 \u2014 the industry-standard form of the convention, which is defined for one count over one period. Target >=85%.",
-    "correlation": 0.738,
+    "correlation": 0.849,
     "correlation_comment": "Pearson correlation coefficient between simulated and observed volumes, on station-hours. Aggregating to daily totals typically reads 0.04-0.05 higher, so state which one is being quoted.",
-    "mae": 817.76,
+    "mae": 673.57,
     "mae_comment": "Mean Absolute Error in vehicles/hour. Average |simulated - observed| across all comparisons.",
-    "rmse": 1370.82,
+    "rmse": 1027.63,
     "rmse_comment": "Root Mean Square Error in vehicles/hour. Penalizes large errors more than MAE. RMSE = sqrt(mean((simulated - observed)^2))",
-    "mean_pct_error": 4760.35,
+    "mean_pct_error": 5.9,
     "mean_pct_error_comment": "Mean percentage error: mean((simulated - observed) / observed * 100). Negative = underestimating traffic, Positive = overestimating traffic. Sensitive to boundary stations with through-traffic from outside the modeled area; prefer interquartile_mean_ratio for calibration decisions.",
-    "median_station_ratio": 1.0056,
+    "median_station_ratio": 0.9454,
     "median_station_ratio_comment": "Median of per-station sim/obs ratios. Companion to interquartile_mean_ratio.",
     "pct_stations_below_10pct": 0.0,
     "pct_stations_below_10pct_comment": "Percent of count stations whose simulated total is below 10% of observed. High values indicate boundary stations capturing through-traffic from outside the modeled region (cannot be fixed by raising demand).",
     "num_stations_below_10pct": 0,
-    "station_ratio_p10": 0.6483,
-    "station_ratio_p90": 4.172,
+    "station_ratio_p10": 0.6159,
+    "station_ratio_p90": 1.5445,
     "station_ratio_p10_p90_comment": "10th and 90th percentile of per-station sim/obs ratios \u2014 the raw spread behind station_ratio_cv.",
-    "num_stations_with_ratio": 50,
-    "peak_hour_correlation": 0.682,
+    "num_stations_with_ratio": 42,
+    "peak_hour_correlation": 0.834,
     "peak_hour_correlation_comment": "Correlation restricted to peak hours (6-9, 15-18).",
-    "geh_valid_count": 1200,
-    "zero_observed_count": 61,
-    "num_directional_counts": 50,
+    "geh_valid_count": 1008,
+    "zero_observed_count": 0,
+    "num_directional_counts": 42,
     "num_directional_counts_comment": "Count locations INCLUDING direction (one physical sensor reports each travel direction separately), so this is typically 2x num_devices.",
-    "station_daily_geh_lt10_pct": 16.0,
-    "stations_over_simulated_pct": 38.0,
+    "station_daily_geh_lt10_pct": 19.05,
+    "stations_over_simulated_pct": 21.4,
     "station_ratios": [
+      {
+        "device_id": "FHA_51_090138_1",
+        "ratio": 0.4339,
+        "observed": 111538.0,
+        "simulated": 48399.0
+      },
       {
         "device_id": "FHA_51_190086_3",
         "ratio": 0.5451,
@@ -369,10 +375,22 @@
         "simulated": 1744.0
       },
       {
+        "device_id": "FHA_51_190057_5",
+        "ratio": 0.6501,
+        "observed": 118140.0,
+        "simulated": 76808.0
+      },
+      {
         "device_id": "FHA_24_0P0043_5",
         "ratio": 0.6535,
         "observed": 104169.0,
         "simulated": 68077.0
+      },
+      {
+        "device_id": "FHA_51_090272_1",
+        "ratio": 0.6879,
+        "observed": 85631.0,
+        "simulated": 58908.0
       },
       {
         "device_id": "FHA_24_0P0060_5",
@@ -397,12 +415,6 @@
         "ratio": 0.7466,
         "observed": 42183.0,
         "simulated": 31495.0
-      },
-      {
-        "device_id": "FHA_51_090138_1+FHA_51_090139_1",
-        "ratio": 0.7634,
-        "observed": 63401.0,
-        "simulated": 48399.0
       },
       {
         "device_id": "FHA_51_090078_1",
@@ -525,12 +537,6 @@
         "simulated": 18300.0
       },
       {
-        "device_id": "FHA_51_090141_5+FHA_51_190057_5",
-        "ratio": 1.1465,
-        "observed": 66995.0,
-        "simulated": 76808.0
-      },
-      {
         "device_id": "FHA_51_090240_3",
         "ratio": 1.3288,
         "observed": 26800.0,
@@ -547,12 +553,6 @@
         "ratio": 1.3718,
         "observed": 49435.0,
         "simulated": 67816.0
-      },
-      {
-        "device_id": "FHA_51_199750-p2_1",
-        "ratio": 1.4882,
-        "observed": 5989.0,
-        "simulated": 8913.0
       },
       {
         "device_id": "FHA_51_190029_7",
@@ -573,40 +573,10 @@
         "simulated": 44340.0
       },
       {
-        "device_id": "FHA_51_090272_1+FHA_51_782894_1",
-        "ratio": 2.03,
-        "observed": 20935.0,
-        "simulated": 42498.0
-      },
-      {
-        "device_id": "FHA_51_199750_5",
-        "ratio": 2.062,
-        "observed": 6318.0,
-        "simulated": 13028.0
-      },
-      {
-        "device_id": "FHA_51_090272-p2_1+FHA_51_782894-p2_1",
-        "ratio": 2.1104,
-        "observed": 27913.0,
-        "simulated": 58908.0
-      },
-      {
         "device_id": "FHA_11_S30029_3",
         "ratio": 2.7896,
         "observed": 10348.0,
         "simulated": 28867.0
-      },
-      {
-        "device_id": "FHA_51_199760_5",
-        "ratio": 3.6843,
-        "observed": 24900.0,
-        "simulated": 91740.0
-      },
-      {
-        "device_id": "FHA_51_199750_1",
-        "ratio": 4.172,
-        "observed": 5989.0,
-        "simulated": 24986.0
       },
       {
         "device_id": "FHA_11_S30013_1",
@@ -615,43 +585,25 @@
         "simulated": 44697.0
       },
       {
-        "device_id": "FHA_51_199750-p2_5",
-        "ratio": 4.6034,
-        "observed": 6318.0,
-        "simulated": 29084.0
-      },
-      {
         "device_id": "FHA_11_S30012_5",
         "ratio": 4.818,
         "observed": 10805.0,
         "simulated": 52059.0
-      },
-      {
-        "device_id": "FHA_51_199760-p2_1",
-        "ratio": 7.2113,
-        "observed": 10047.0,
-        "simulated": 72452.0
-      },
-      {
-        "device_id": "FHA_51_199760_1",
-        "ratio": 7.6489,
-        "observed": 7534.0,
-        "simulated": 57627.0
       }
     ],
-    "observed_night": 45267.0,
-    "simulated_night": 14703.0,
-    "observed_morning": 486014.0,
-    "simulated_morning": 536788.0,
-    "observed_midday": 828787.0,
-    "simulated_midday": 1080262.0,
-    "observed_evening": 394118.0,
-    "simulated_evening": 495399.0,
-    "mean_error": 310.805,
-    "pct_error_valid_count": 1139,
+    "observed_night": 49132.0,
+    "simulated_night": 10071.0,
+    "observed_morning": 495840.0,
+    "simulated_morning": 424598.0,
+    "observed_midday": 861123.0,
+    "simulated_midday": 858027.0,
+    "observed_evening": 417061.0,
+    "simulated_evening": 378252.0,
+    "mean_error": -151.0,
+    "pct_error_valid_count": 1008,
     "experiment_name": "dc_std_10_10iter",
-    "total_devices_all_regions": 54,
-    "devices_in_network_area": 54,
+    "total_devices_all_regions": 42,
+    "devices_in_network_area": 42,
     "network_links": 496183,
     "flow_capacity_factor": 0.1,
     "storage_capacity_factor": 0.12,
@@ -753,5 +705,8 @@
       }
     },
     "surveys_comment": "One block per loaded survey, keyed by source type. trips_per_person_ratio is the headline trip-generation check (simulated / survey); a ratio well below 1.0 means demand is short of trips, which no assignment change can fix. mode_share is on MATSim's vocabulary \u2014 every transit sub-mode is \"pt\" on BOTH sides because MATSim writes only \"pt\". Trip lengths are km; compare median before mean, since a high mean with a matching median means the long tail is too heavy rather than every trip being too long. departure_blocks should be read against the evaluation section's ratio_* fields: departures matching the survey while hourly counts do not points at routing or capacity."
+  },
+  "notes": {
+    "count_rules": "Evaluated again on 2026-12-03 with the count station rules R1-R5 (Issue 1); the simulation is the same. Old files: pre_issue1/."
   }
 }

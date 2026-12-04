@@ -364,58 +364,6 @@
         <volume h="23" val="13"/>
         <volume h="24" val="7"/>
     </count>
-    <count loc_id="208632" cs_id="FHA_41_003016_5">
-        <volume h="1" val="255"/>
-        <volume h="2" val="176"/>
-        <volume h="3" val="151"/>
-        <volume h="4" val="256"/>
-        <volume h="5" val="672"/>
-        <volume h="6" val="1753"/>
-        <volume h="7" val="2974"/>
-        <volume h="8" val="3247"/>
-        <volume h="9" val="3059"/>
-        <volume h="10" val="3007"/>
-        <volume h="11" val="2872"/>
-        <volume h="12" val="2801"/>
-        <volume h="13" val="2746"/>
-        <volume h="14" val="2738"/>
-        <volume h="15" val="2810"/>
-        <volume h="16" val="2928"/>
-        <volume h="17" val="2788"/>
-        <volume h="18" val="2598"/>
-        <volume h="19" val="2287"/>
-        <volume h="20" val="1656"/>
-        <volume h="21" val="1235"/>
-        <volume h="22" val="966"/>
-        <volume h="23" val="644"/>
-        <volume h="24" val="425"/>
-    </count>
-    <count loc_id="300772" cs_id="FHA_41_003016_1">
-        <volume h="1" val="208"/>
-        <volume h="2" val="157"/>
-        <volume h="3" val="195"/>
-        <volume h="4" val="275"/>
-        <volume h="5" val="431"/>
-        <volume h="6" val="1007"/>
-        <volume h="7" val="1981"/>
-        <volume h="8" val="2706"/>
-        <volume h="9" val="2814"/>
-        <volume h="10" val="2517"/>
-        <volume h="11" val="2474"/>
-        <volume h="12" val="2682"/>
-        <volume h="13" val="2857"/>
-        <volume h="14" val="3055"/>
-        <volume h="15" val="3337"/>
-        <volume h="16" val="3191"/>
-        <volume h="17" val="3097"/>
-        <volume h="18" val="2956"/>
-        <volume h="19" val="2661"/>
-        <volume h="20" val="1892"/>
-        <volume h="21" val="1438"/>
-        <volume h="22" val="1088"/>
-        <volume h="23" val="670"/>
-        <volume h="24" val="408"/>
-    </count>
     <count loc_id="4591" cs_id="FHA_41_003017_7">
         <volume h="1" val="80"/>
         <volume h="2" val="66"/>
@@ -935,32 +883,6 @@
         <volume h="22" val="28"/>
         <volume h="23" val="19"/>
         <volume h="24" val="12"/>
-    </count>
-    <count loc_id="218434" cs_id="FHA_41_034005_7">
-        <volume h="1" val="14"/>
-        <volume h="2" val="12"/>
-        <volume h="3" val="16"/>
-        <volume h="4" val="17"/>
-        <volume h="5" val="17"/>
-        <volume h="6" val="53"/>
-        <volume h="7" val="122"/>
-        <volume h="8" val="143"/>
-        <volume h="9" val="157"/>
-        <volume h="10" val="225"/>
-        <volume h="11" val="296"/>
-        <volume h="12" val="321"/>
-        <volume h="13" val="304"/>
-        <volume h="14" val="301"/>
-        <volume h="15" val="315"/>
-        <volume h="16" val="303"/>
-        <volume h="17" val="272"/>
-        <volume h="18" val="216"/>
-        <volume h="19" val="155"/>
-        <volume h="20" val="111"/>
-        <volume h="21" val="76"/>
-        <volume h="22" val="55"/>
-        <volume h="23" val="37"/>
-        <volume h="24" val="27"/>
     </count>
     <count loc_id="1535" cs_id="FHA_41_034005_3">
         <volume h="1" val="6"/>
