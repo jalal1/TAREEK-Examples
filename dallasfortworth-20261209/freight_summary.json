@@ -1,0 +1,396 @@
+{
+  "enabled": true,
+  "model": "trucks",
+  "n_trips": 100164,
+  "demand": {
+    "source": "hpms_stations+qrfm",
+    "trips_by_class": {
+      "external_to_internal": 8467,
+      "internal_to_external": 8121,
+      "through": 2205,
+      "internal": 81371
+    },
+    "trips_by_vehicle_class": {
+      "single_unit": 74994,
+      "combination": 25170
+    },
+    "unscaled_trips": 1001665,
+    "demand_scale": null,
+    "scaling_factor": 0.1
+  },
+  "truck_share": {},
+  "trucks": {
+    "stations": {
+      "n_matched": 205,
+      "n_estimated": 42,
+      "estimated_share_by_class": {
+        "secondary": [
+          0.0548,
+          0.6033
+        ],
+        "primary": [
+          0.0576,
+          0.6288
+        ],
+        "tertiary": [
+          0.0492,
+          0.583
+        ]
+      }
+    },
+    "by_class": {
+      "single_unit": {
+        "qrfm_trip_ends": 795286,
+        "boundary_in": 39431,
+        "boundary_out": 38788,
+        "through_share": 0.1,
+        "beta_per_km": 0.1875,
+        "boundary_in_through_roads": 32543,
+        "unscaled": {
+          "external_to_internal": 36176,
+          "internal_to_external": 35533,
+          "through": 3254,
+          "internal": 674995
+        },
+        "trips": {
+          "external_to_internal": 3617,
+          "internal_to_external": 3553,
+          "through": 325,
+          "internal": 67499
+        },
+        "level": {
+          "hpms_truck_km": 9570603,
+          "boundary_km": 1671221,
+          "internal_km": 7899382,
+          "internal_mean_km": 11.7,
+          "qrfm_internal": 759110,
+          "internal_vs_qrfm": 0.8892
+        }
+      },
+      "combination": {
+        "qrfm_trip_ends": 274050,
+        "boundary_in": 67301,
+        "boundary_out": 64478,
+        "through_share": 0.3,
+        "beta_per_km": 0.0562,
+        "boundary_in_through_roads": 62648,
+        "unscaled": {
+          "external_to_internal": 48507,
+          "internal_to_external": 45684,
+          "through": 18794,
+          "internal": 138722
+        },
+        "trips": {
+          "external_to_internal": 4850,
+          "internal_to_external": 4568,
+          "through": 1880,
+          "internal": 13872
+        },
+        "level": {
+          "hpms_truck_km": 10077289,
+          "boundary_km": 6176313,
+          "internal_km": 3900976,
+          "internal_mean_km": 28.12,
+          "qrfm_internal": 225543,
+          "internal_vs_qrfm": 0.6151
+        }
+      }
+    },
+    "internal_level": "hpms",
+    "hpms_region": {
+      "veh_km": 267930496,
+      "single_unit": 9570603,
+      "combination": 10077289,
+      "reported_single_unit": 7053178,
+      "reported_combination": 8737840,
+      "by_f_system": {
+        "1": {
+          "road_km": 541.3,
+          "veh_km": 74566248,
+          "reported_share": 1.0,
+          "single_unit_km": 2913676,
+          "combination_km": 5124666,
+          "fill_share": [
+            0.0391,
+            0.0687
+          ],
+          "fill_source": "hpms"
+        },
+        "2": {
+          "road_km": 616.5,
+          "veh_km": 68089322,
+          "reported_share": 0.9933,
+          "single_unit_km": 2388996,
+          "combination_km": 2570174,
+          "fill_share": [
+            0.0351,
+            0.0377
+          ],
+          "fill_source": "hpms"
+        },
+        "3": {
+          "road_km": 1958.1,
+          "veh_km": 45622094,
+          "reported_share": 0.9728,
+          "single_unit_km": 1559703,
+          "combination_km": 957066,
+          "fill_share": [
+            0.0342,
+            0.021
+          ],
+          "fill_source": "hpms"
+        },
+        "4": {
+          "road_km": 3005.9,
+          "veh_km": 41965089,
+          "reported_share": 0.0983,
+          "single_unit_km": 1423290,
+          "combination_km": 760341,
+          "fill_share": [
+            0.0339,
+            0.0181
+          ],
+          "fill_source": "hpms"
+        },
+        "5": {
+          "road_km": 6008.0,
+          "veh_km": 36924260,
+          "reported_share": 0.077,
+          "single_unit_km": 1254668,
+          "combination_km": 655834,
+          "fill_share": [
+            0.034,
+            0.0178
+          ],
+          "fill_source": "hpms"
+        },
+        "6": {
+          "road_km": 269.1,
+          "veh_km": 758737,
+          "reported_share": 0.4161,
+          "single_unit_km": 30185,
+          "combination_km": 9141,
+          "fill_share": [
+            0.0398,
+            0.012
+          ],
+          "fill_source": "hpms"
+        },
+        "7": {
+          "road_km": 4.6,
+          "veh_km": 4747,
+          "reported_share": 1.0,
+          "single_unit_km": 86,
+          "combination_km": 67,
+          "fill_share": [
+            0.0181,
+            0.0142
+          ],
+          "fill_source": "hpms"
+        }
+      },
+      "counties": [
+        "48113",
+        "48439",
+        "48085",
+        "48121"
+      ]
+    },
+    "stations_build": {
+      "n_stations": 247,
+      "hpms_services": [
+        "https://geo.dot.gov/server/rest/services/Hosted/HPMS_FULL_TX_2025/FeatureServer/0"
+      ],
+      "hpms_data_years": {
+        "2025": 3870
+      },
+      "hpms_tiles": 27,
+      "truck_share_by_f_system": {
+        "3": [
+          0.095,
+          0.5334
+        ],
+        "5": [
+          0.0486,
+          0.5818
+        ],
+        "1": [
+          0.1603,
+          0.268
+        ],
+        "4": [
+          0.0608,
+          0.6319
+        ],
+        "2": [
+          0.1047,
+          0.4125
+        ],
+        "6": [
+          0.0493,
+          0.7596
+        ],
+        "7": [
+          0.0308,
+          0.5556
+        ]
+      },
+      "hpms_skip_ramps": false,
+      "n_segments": 3870,
+      "n_matched": 205,
+      "n_matched_aadt_only": 141,
+      "capacity_ratio_by_class": {
+        "secondary": 1.95,
+        "primary": 2.26,
+        "tertiary": 2.37
+      },
+      "volume_by_source": {
+        "hpms": 1541648,
+        "capacity": 74542
+      },
+      "n_crossing_links": 247,
+      "n_termini": 20,
+      "n_cut_road_stations": 0,
+      "cut_road_stations": [],
+      "by_class": {
+        "motorway": 34,
+        "trunk": 14,
+        "secondary": 85,
+        "primary": 20,
+        "tertiary": 94
+      }
+    },
+    "trip_ends_input": {
+      "jobs": 3888125.0,
+      "jobs_by_group": {
+        "agr_min_constr": 214786,
+        "manuf_tcu_wholesale": 844690,
+        "retail": 384476,
+        "office_services": 2444173
+      },
+      "households": 2680021,
+      "persons_per_household": 2.5
+    },
+    "n_zones": 3885,
+    "settings": {
+      "through_road_classes": [
+        "motorway",
+        "trunk",
+        "primary"
+      ],
+      "persons_per_household": 2.5,
+      "speed_kmh": 40.0,
+      "circuity": 1.25,
+      "zone_digits": 12,
+      "internal_level": "hpms",
+      "through_share": {
+        "single_unit": 0.1,
+        "combination": 0.3
+      },
+      "friction_per_minute": {
+        "single_unit": 0.1,
+        "combination": 0.03
+      },
+      "departure_profile": {
+        "single_unit": [
+          0.0045,
+          0.0041,
+          0.0045,
+          0.0064,
+          0.0137,
+          0.0356,
+          0.0626,
+          0.0701,
+          0.072,
+          0.0722,
+          0.0717,
+          0.0726,
+          0.0725,
+          0.0732,
+          0.0748,
+          0.0726,
+          0.0642,
+          0.05,
+          0.0345,
+          0.024,
+          0.0173,
+          0.0122,
+          0.0086,
+          0.0062
+        ],
+        "combination": [
+          0.0165,
+          0.0156,
+          0.0166,
+          0.0204,
+          0.027,
+          0.0357,
+          0.0457,
+          0.0528,
+          0.0589,
+          0.0642,
+          0.0672,
+          0.0678,
+          0.0669,
+          0.0649,
+          0.0617,
+          0.0564,
+          0.0504,
+          0.0443,
+          0.0381,
+          0.0324,
+          0.0286,
+          0.0258,
+          0.0227,
+          0.0194
+        ]
+      }
+    },
+    "planned_km_unscaled": {
+      "single_unit": {
+        "external_to_internal": 658401,
+        "internal_to_external": 639379,
+        "through": 373442,
+        "internal": 7953376
+      },
+      "combination": {
+        "external_to_internal": 2068515,
+        "internal_to_external": 1961173,
+        "through": 2146625,
+        "internal": 3910128
+      }
+    },
+    "vehicle_mix_by_km": {
+      "single_unit": 0.4883,
+      "combination": 0.5117
+    }
+  },
+  "realised": {
+    "departure_distribution": [
+      0.00768,
+      0.00738,
+      0.0072,
+      0.00989,
+      0.01714,
+      0.03482,
+      0.05875,
+      0.06708,
+      0.06914,
+      0.06981,
+      0.07023,
+      0.07258,
+      0.07075,
+      0.07159,
+      0.07044,
+      0.06759,
+      0.06038,
+      0.04846,
+      0.03577,
+      0.02614,
+      0.01979,
+      0.01562,
+      0.01196,
+      0.00979
+    ]
+  }
+}

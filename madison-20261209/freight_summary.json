@@ -1,0 +1,368 @@
+{
+  "enabled": true,
+  "model": "trucks",
+  "n_trips": 12110,
+  "demand": {
+    "source": "hpms_stations+qrfm",
+    "trips_by_class": {
+      "external_to_internal": 2003,
+      "internal_to_external": 2006,
+      "through": 607,
+      "internal": 7494
+    },
+    "trips_by_vehicle_class": {
+      "single_unit": 7488,
+      "combination": 4622
+    },
+    "unscaled_trips": 121098,
+    "demand_scale": null,
+    "scaling_factor": 0.1
+  },
+  "truck_share": {},
+  "trucks": {
+    "stations": {
+      "n_matched": 78,
+      "n_estimated": 28,
+      "estimated_share_by_class": {
+        "secondary": [
+          0.0647,
+          0.5684
+        ],
+        "tertiary": [
+          0.0581,
+          0.6719
+        ]
+      }
+    },
+    "by_class": {
+      "single_unit": {
+        "qrfm_trip_ends": 69533,
+        "boundary_in": 7147,
+        "boundary_out": 7155,
+        "through_share": 0.1,
+        "beta_per_km": 0.1875,
+        "boundary_in_through_roads": 5991,
+        "unscaled": {
+          "external_to_internal": 6548,
+          "internal_to_external": 6556,
+          "through": 599,
+          "internal": 61177
+        },
+        "trips": {
+          "external_to_internal": 655,
+          "internal_to_external": 656,
+          "through": 60,
+          "internal": 6117
+        },
+        "level": {
+          "hpms_truck_km": 863693,
+          "boundary_km": 292239,
+          "internal_km": 571454,
+          "internal_mean_km": 9.34,
+          "qrfm_internal": 62985,
+          "internal_vs_qrfm": 0.9713
+        }
+      },
+      "combination": {
+        "qrfm_trip_ends": 23518,
+        "boundary_in": 18948,
+        "boundary_out": 18957,
+        "through_share": 0.3,
+        "beta_per_km": 0.0562,
+        "boundary_in_through_roads": 18209,
+        "unscaled": {
+          "external_to_internal": 13486,
+          "internal_to_external": 13494,
+          "through": 5463,
+          "internal": 13775
+        },
+        "trips": {
+          "external_to_internal": 1348,
+          "internal_to_external": 1350,
+          "through": 547,
+          "internal": 1377
+        },
+        "level": {
+          "hpms_truck_km": 1439953,
+          "boundary_km": 1205275,
+          "internal_km": 234678,
+          "internal_mean_km": 17.04,
+          "qrfm_internal": 10032,
+          "internal_vs_qrfm": 1.3731
+        }
+      }
+    },
+    "internal_level": "hpms",
+    "hpms_region": {
+      "veh_km": 23048450,
+      "single_unit": 863693,
+      "combination": 1439953,
+      "reported_single_unit": 585981,
+      "reported_combination": 1289005,
+      "by_f_system": {
+        "1": {
+          "road_km": 86.6,
+          "veh_km": 5492092,
+          "reported_share": 0.9988,
+          "single_unit_km": 222793,
+          "combination_km": 920326,
+          "fill_share": [
+            0.0406,
+            0.1676
+          ],
+          "fill_source": "hpms"
+        },
+        "2": {
+          "road_km": 125.3,
+          "veh_km": 5602241,
+          "reported_share": 0.9711,
+          "single_unit_km": 183385,
+          "combination_km": 235841,
+          "fill_share": [
+            0.0327,
+            0.0421
+          ],
+          "fill_source": "hpms"
+        },
+        "3": {
+          "road_km": 412.7,
+          "veh_km": 6058591,
+          "reported_share": 0.8121,
+          "single_unit_km": 215229,
+          "combination_km": 167004,
+          "fill_share": [
+            0.0355,
+            0.0276
+          ],
+          "fill_source": "hpms"
+        },
+        "4": {
+          "road_km": 591.6,
+          "veh_km": 3472080,
+          "reported_share": 0.0568,
+          "single_unit_km": 130411,
+          "combination_km": 65382,
+          "fill_share": [
+            0.0376,
+            0.0188
+          ],
+          "fill_source": "hpms"
+        },
+        "5": {
+          "road_km": 885.5,
+          "veh_km": 2421087,
+          "reported_share": 0.0286,
+          "single_unit_km": 111827,
+          "combination_km": 51358,
+          "fill_share": [
+            0.0462,
+            0.0212
+          ],
+          "fill_source": "hpms"
+        },
+        "6": {
+          "road_km": 1.7,
+          "veh_km": 2359,
+          "reported_share": 0.0,
+          "single_unit_km": 47,
+          "combination_km": 42,
+          "fill_share": [
+            0.02,
+            0.018
+          ],
+          "fill_source": "national"
+        }
+      },
+      "counties": [
+        "55025"
+      ]
+    },
+    "stations_build": {
+      "n_stations": 106,
+      "hpms_services": [
+        "https://geo.dot.gov/server/rest/services/Hosted/HPMS_FULL_WI_2025/FeatureServer/0"
+      ],
+      "hpms_data_years": {
+        "2025": 2204
+      },
+      "hpms_tiles": 15,
+      "truck_share_by_f_system": {
+        "3": [
+          0.0907,
+          0.4823
+        ],
+        "5": [
+          0.0581,
+          0.6719
+        ],
+        "4": [
+          0.0736,
+          0.4579
+        ],
+        "1": [
+          0.2071,
+          0.2091
+        ],
+        "2": [
+          0.1468,
+          0.2887
+        ]
+      },
+      "hpms_skip_ramps": false,
+      "n_segments": 2204,
+      "n_matched": 78,
+      "n_matched_aadt_only": 59,
+      "capacity_ratio_by_class": {
+        "secondary": 1.12,
+        "tertiary": 0.77
+      },
+      "volume_by_source": {
+        "hpms": 294965,
+        "capacity": 14211
+      },
+      "n_crossing_links": 104,
+      "n_termini": 10,
+      "n_cut_road_stations": 0,
+      "cut_road_stations": [],
+      "by_class": {
+        "trunk": 6,
+        "primary": 16,
+        "secondary": 28,
+        "tertiary": 48,
+        "motorway": 8
+      }
+    },
+    "trip_ends_input": {
+      "jobs": 369475.0,
+      "jobs_by_group": {
+        "agr_min_constr": 20809,
+        "manuf_tcu_wholesale": 68628,
+        "retail": 30483,
+        "office_services": 249555
+      },
+      "households": 224534,
+      "persons_per_household": 2.5
+    },
+    "n_zones": 351,
+    "settings": {
+      "through_road_classes": [
+        "motorway",
+        "trunk",
+        "primary"
+      ],
+      "persons_per_household": 2.5,
+      "speed_kmh": 40.0,
+      "circuity": 1.25,
+      "zone_digits": 12,
+      "internal_level": "hpms",
+      "through_share": {
+        "single_unit": 0.1,
+        "combination": 0.3
+      },
+      "friction_per_minute": {
+        "single_unit": 0.1,
+        "combination": 0.03
+      },
+      "departure_profile": {
+        "single_unit": [
+          0.0045,
+          0.0041,
+          0.0045,
+          0.0064,
+          0.0137,
+          0.0356,
+          0.0626,
+          0.0701,
+          0.072,
+          0.0722,
+          0.0717,
+          0.0726,
+          0.0725,
+          0.0732,
+          0.0748,
+          0.0726,
+          0.0642,
+          0.05,
+          0.0345,
+          0.024,
+          0.0173,
+          0.0122,
+          0.0086,
+          0.0062
+        ],
+        "combination": [
+          0.0165,
+          0.0156,
+          0.0166,
+          0.0204,
+          0.027,
+          0.0357,
+          0.0457,
+          0.0528,
+          0.0589,
+          0.0642,
+          0.0672,
+          0.0678,
+          0.0669,
+          0.0649,
+          0.0617,
+          0.0564,
+          0.0504,
+          0.0443,
+          0.0381,
+          0.0324,
+          0.0286,
+          0.0258,
+          0.0227,
+          0.0194
+        ]
+      }
+    },
+    "planned_km_unscaled": {
+      "single_unit": {
+        "external_to_internal": 127576,
+        "internal_to_external": 125045,
+        "through": 39618,
+        "internal": 586029
+      },
+      "combination": {
+        "external_to_internal": 426578,
+        "internal_to_external": 429500,
+        "through": 349197,
+        "internal": 237798
+      }
+    },
+    "vehicle_mix_by_km": {
+      "single_unit": 0.3783,
+      "combination": 0.6217
+    }
+  },
+  "realised": {
+    "departure_distribution": [
+      0.01016,
+      0.00851,
+      0.00884,
+      0.0109,
+      0.01957,
+      0.03311,
+      0.05789,
+      0.06325,
+      0.06945,
+      0.06837,
+      0.07027,
+      0.0673,
+      0.06961,
+      0.0692,
+      0.0687,
+      0.06631,
+      0.06045,
+      0.04922,
+      0.03609,
+      0.02593,
+      0.02164,
+      0.01742,
+      0.01676,
+      0.01107
+    ]
+  }
+}

@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta http-equiv="Content-Script-Type" content="text/javascript"/>
+<meta http-equiv="Content-Style-Type" content="text/css"/>
+<title> MATSim validation </title>
+<script type="text/javascript" src="div/overlib.js"></script>
+<link rel="stylesheet" type="text/css" href="div/style1.css"/>
+</head>
+<body>
+<div id="overDiv" style="Z-INDEX: 1; POSITION: absolute"></div>
+<div id="header">
+<div id="logo">
+<img src="div/logo.png" width="224" height="52" style="border:none;" alt="logo"/><br>Multi-Agent Transport Simulation Toolkit
+</div>
+<h3>Counting Volumes</h3>
+</div>
+<div id="footer">
+9.
+12.
+2026	 
+exouser
+</div>
+<div id="links">
+<h3>sim and real volumes:<br /></h3><a href="simVsRealVolumesHour1Iteration10.html">hour: 1</a><br />
+<a href="simVsRealVolumesHour2Iteration10.html">hour: 2</a><br />
+<a href="simVsRealVolumesHour3Iteration10.html">hour: 3</a><br />
+<a href="simVsRealVolumesHour4Iteration10.html">hour: 4</a><br />
+<a href="simVsRealVolumesHour5Iteration10.html">hour: 5</a><br />
+<a href="simVsRealVolumesHour6Iteration10.html">hour: 6</a><br />
+<a href="simVsRealVolumesHour7Iteration10.html">hour: 7</a><br />
+<a href="simVsRealVolumesHour8Iteration10.html">hour: 8</a><br />
+<a href="simVsRealVolumesHour9Iteration10.html">hour: 9</a><br />
+<a href="simVsRealVolumesHour10Iteration10.html">hour: 10</a><br />
+<a href="simVsRealVolumesHour11Iteration10.html">hour: 11</a><br />
+<a href="simVsRealVolumesHour12Iteration10.html">hour: 12</a><br />
+<a href="simVsRealVolumesHour13Iteration10.html">hour: 13</a><br />
+<a href="simVsRealVolumesHour14Iteration10.html">hour: 14</a><br />
+<a href="simVsRealVolumesHour15Iteration10.html">hour: 15</a><br />
+<a href="simVsRealVolumesHour16Iteration10.html">hour: 16</a><br />
+<a href="simVsRealVolumesHour17Iteration10.html">hour: 17</a><br />
+<a href="simVsRealVolumesHour18Iteration10.html">hour: 18</a><br />
+<a href="simVsRealVolumesHour19Iteration10.html">hour: 19</a><br />
+<a href="simVsRealVolumesHour20Iteration10.html">hour: 20</a><br />
+<a href="simVsRealVolumesHour21Iteration10.html">hour: 21</a><br />
+<a href="simVsRealVolumesHour22Iteration10.html">hour: 22</a><br />
+<a href="simVsRealVolumesHour23Iteration10.html">hour: 23</a><br />
+<a href="simVsRealVolumesHour24Iteration10.html">hour: 24</a><br />
+<h3>errors:<br /></h3><a href="errors.html">errors</a><br />
+<a href="biasErrors.html">biasErrors</a><br />
+<h3>link volumes:<br /></h3><a href="link141936.html">link141936</a><br />
+<a href="link14240.html">link14240</a><br />
+<a href="link14256.html">link14256</a><br />
+<a href="link155974.html">link155974</a><br />
+<a href="link159046.html">link159046</a><br />
+<a href="link16819.html">link16819</a><br />
+<a href="link175052.html">link175052</a><br />
+<a href="link175310.html">link175310</a><br />
+<a href="link175311.html">link175311</a><br />
+<a href="link176307.html">link176307</a><br />
+<a href="link176314.html">link176314</a><br />
+<a href="link18294.html">link18294</a><br />
+<a href="link194566.html">link194566</a><br />
+<a href="link202744.html">link202744</a><br />
+<a href="link203612.html">link203612</a><br />
+<a href="link24792.html">link24792</a><br />
+<a href="link26653.html">link26653</a><br />
+<a href="link48269.html">link48269</a><br />
+<a href="link57301.html">link57301</a><br />
+<a href="link62312.html">link62312</a><br />
+<a href="link62531.html">link62531</a><br />
+<a href="link62751.html">link62751</a><br />
+<a href="link62831.html">link62831</a><br />
+<a href="link66619.html">link66619</a><br />
+<a href="link76481.html">link76481</a><br />
+<a href="link76614.html">link76614</a><br />
+<a href="link76679.html">link76679</a><br />
+<a href="link78445.html">link78445</a><br />
+<a href="link79978.html">link79978</a><br />
+<a href="link79982.html">link79982</a><br />
+<a href="link79983.html">link79983</a><br />
+<a href="link79986.html">link79986</a><br />
+<a href="link81860.html">link81860</a><br />
+<a href="link98424.html">link98424</a><br />
+<a href="link98425.html">link98425</a><br />
+<h3>average working day sim and count volumes:<br /></h3><a href="simVsRealVolumes24Iteration10.html">simVsRealVolumes24Iteration10</a><br />
+</div>
+<div id="contents">
+<p>
+<map id="chart" name="chart">
+<area shape="poly" coords="689,303,695,303,695,309,689,309,689,303,689,303" onMouseOver="return overlib('(Mean rel error, 24) = 42.465');" onMouseOut="return nd();" nohref="nohref"/>
+<area shape="poly" coords="664,321,670,321,670,327,664,327,664,321,664,321" onMouseOver="return overlib('(Mean rel error, 23) = 39.02');" onMouseOut="return nd();" nohref="nohref"/>
+<area shape="poly" coords="639,328,645,328,645,334,639,334,639,328,639,328" onMouseOver="return overlib('(Mean rel error, 22) = 37.64');" onMouseOut="return nd();" nohref="nohref"/>
+<area shape="poly" coords="613,347,619,347,619,353,613,353,613,347,613,347" onMouseOver="return overlib('(Mean rel error, 21) = 33.885');" onMouseOut="return nd();" nohref="nohref"/>
+<area shape="poly" coords="588,346,594,346,594,352,588,352,588,346,588,346" onMouseOver="return overlib('(Mean rel error, 20) = 34.101');" onMouseOut="return nd();" nohref="nohref"/>
+<area shape="poly" coords="563,339,569,339,569,345,563,345,563,339,563,339" onMouseOver="return overlib('(Mean rel error, 19) = 35.381');" onMouseOut="return nd();" nohref="nohref"/>
+<area shape="poly" coords="537,331,543,331,543,337,537,337,537,331,537,331" onMouseOver="return overlib('(Mean rel error, 18) = 37.079');" onMouseOut="return nd();" nohref="nohref"/>
+<area shape="poly" coords="512,317,518,317,518,323,512,323,512,317,512,317" onMouseOver="return overlib('(Mean rel error, 17) = 39.74');" onMouseOut="return nd();" nohref="nohref"/>
+<area shape="poly" coords="487,345,493,345,493,351,487,351,487,345,487,345" onMouseOver="return overlib('(Mean rel error, 16) = 34.248');" onMouseOut="return nd();" nohref="nohref"/>
+<area shape="poly" coords="461,360,467,360,467,366,461,366,461,360,461,360" onMouseOver="return overlib('(Mean rel error, 15) = 31.371');" onMouseOut="return nd();" nohref="nohref"/>
+<area shape="poly" coords="436,373,442,373,442,379,436,379,436,373,436,373" onMouseOver="return overlib('(Mean rel error, 14) = 28.766');" onMouseOut="return nd();" nohref="nohref"/>
+<area shape="poly" coords="411,369,417,369,417,375,411,375,411,369,411,369" onMouseOver="return overlib('(Mean rel error, 13) = 29.564');" onMouseOut="return nd();" nohref="nohref"/>
+<area shape="poly" coords="385,390,391,390,391,396,385,396,385,390,385,390" onMouseOver="return overlib('(Mean rel error, 12) = 25.496');" onMouseOut="return nd();" nohref="nohref"/>
+<area shape="poly" coords="360,378,366,378,366,384,360,384,360,378,360,378" onMouseOver="return overlib('(Mean rel error, 11) = 27.917');" onMouseOut="return nd();" nohref="nohref"/>
+<area shape="poly" coords="335,381,341,381,341,387,335,387,335,381,335,381" onMouseOver="return overlib('(Mean rel error, 10) = 27.304');" onMouseOut="return nd();" nohref="nohref"/>
+<area shape="poly" coords="309,379,315,379,315,385,309,385,309,379,309,379" onMouseOver="return overlib('(Mean rel error, 9) = 27.687');" onMouseOut="return nd();" nohref="nohref"/>
+<area shape="poly" coords="284,328,290,328,290,334,284,334,284,328,284,328" onMouseOver="return overlib('(Mean rel error, 8) = 37.529');" onMouseOut="return nd();" nohref="nohref"/>
+<area shape="poly" coords="259,280,265,280,265,286,259,286,259,280,259,280" onMouseOver="return overlib('(Mean rel error, 7) = 46.961');" onMouseOut="return nd();" nohref="nohref"/>
+<area shape="poly" coords="233,261,239,261,239,267,233,267,233,261,233,261" onMouseOver="return overlib('(Mean rel error, 6) = 50.592');" onMouseOut="return nd();" nohref="nohref"/>
+<area shape="poly" coords="208,189,214,189,214,195,208,195,208,189,208,189" onMouseOver="return overlib('(Mean rel error, 5) = 64.62');" onMouseOut="return nd();" nohref="nohref"/>
+<area shape="poly" coords="183,183,189,183,189,189,183,189,183,183,183,183" onMouseOver="return overlib('(Mean rel error, 4) = 65.687');" onMouseOut="return nd();" nohref="nohref"/>
+<area shape="poly" coords="157,131,163,131,163,137,157,137,157,131,157,131" onMouseOver="return overlib('(Mean rel error, 3) = 75.899');" onMouseOut="return nd();" nohref="nohref"/>
+<area shape="poly" coords="132,124,138,124,138,130,132,130,132,124,132,124" onMouseOver="return overlib('(Mean rel error, 2) = 77.2');" onMouseOut="return nd();" nohref="nohref"/>
+<area shape="poly" coords="107,235,113,235,113,241,107,241,107,235,107,235" onMouseOver="return overlib('(Mean rel error, 1) = 55.713');" onMouseOut="return nd();" nohref="nohref"/>
+<area shape="poly" coords="695,38,694,40,692,41,690,40,689,38,690,36,692,35,694,36,695,38,695,38" onMouseOver="return overlib('(Mean bias, 24) = 19.429');" onMouseOut="return nd();" nohref="nohref"/>
+<area shape="poly" coords="670,36,669,38,667,39,665,38,664,36,665,34,667,33,669,34,670,36,670,36" onMouseOver="return overlib('(Mean bias, 23) = 22.486');" onMouseOut="return nd();" nohref="nohref"/>
+<area shape="poly" coords="645,33,644,35,642,36,640,35,639,33,640,31,642,30,644,31,645,33,645,33" onMouseOver="return overlib('(Mean bias, 22) = 26.971');" onMouseOut="return nd();" nohref="nohref"/>
+<area shape="poly" coords="619,87,618,90,616,90,614,90,613,87,614,85,616,84,618,85,619,87,619,87" onMouseOver="return overlib('(Mean bias, 21) = -58.229');" onMouseOut="return nd();" nohref="nohref"/>
+<area shape="poly" coords="594,121,593,123,591,124,589,123,588,121,589,119,591,118,593,119,594,121,594,121" onMouseOver="return overlib('(Mean bias, 20) = -111.086');" onMouseOut="return nd();" nohref="nohref"/>
+<area shape="poly" coords="569,99,568,101,566,102,564,101,563,99,564,96,566,96,568,96,569,99,569,99" onMouseOver="return overlib('(Mean bias, 19) = -75.571');" onMouseOut="return nd();" nohref="nohref"/>
+<area shape="poly" coords="543,316,542,318,540,319,538,318,537,316,538,314,540,313,542,314,543,316,543,316" onMouseOver="return overlib('(Mean bias, 18) = -415.2');" onMouseOut="return nd();" nohref="nohref"/>
+<area shape="poly" coords="518,312,517,314,515,315,513,314,512,312,513,310,515,309,517,310,518,312,518,312" onMouseOver="return overlib('(Mean bias, 17) = -409.029');" onMouseOut="return nd();" nohref="nohref"/>
+<area shape="poly" coords="493,263,492,265,490,266,488,265,487,263,488,261,490,260,492,261,493,263,493,263" onMouseOver="return overlib('(Mean bias, 16) = -332.371');" onMouseOut="return nd();" nohref="nohref"/>
+<area shape="poly" coords="467,188,466,190,464,191,462,190,461,188,462,186,464,185,466,186,467,188,467,188" onMouseOver="return overlib('(Mean bias, 15) = -214.771');" onMouseOut="return nd();" nohref="nohref"/>
+<area shape="poly" coords="442,162,441,164,439,165,437,164,436,162,437,160,439,159,441,160,442,162,442,162" onMouseOver="return overlib('(Mean bias, 14) = -174.429');" onMouseOut="return nd();" nohref="nohref"/>
+<area shape="poly" coords="417,177,416,179,414,180,412,179,411,177,412,175,414,174,416,175,417,177,417,177" onMouseOver="return overlib('(Mean bias, 13) = -197.857');" onMouseOut="return nd();" nohref="nohref"/>
+<area shape="poly" coords="391,150,390,152,388,153,386,152,385,150,386,148,388,147,390,148,391,150,391,150" onMouseOver="return overlib('(Mean bias, 12) = -155.486');" onMouseOut="return nd();" nohref="nohref"/>
+<area shape="poly" coords="366,73,365,75,363,76,361,75,360,73,361,71,363,70,365,71,366,73,366,73" onMouseOver="return overlib('(Mean bias, 11) = -35.6');" onMouseOut="return nd();" nohref="nohref"/>
+<area shape="poly" coords="341,105,340,107,338,108,336,107,335,105,336,103,338,102,340,103,341,105,341,105" onMouseOver="return overlib('(Mean bias, 10) = -85.2');" onMouseOut="return nd();" nohref="nohref"/>
+<area shape="poly" coords="315,209,314,211,312,212,310,211,309,209,310,206,312,206,314,206,315,209,315,209" onMouseOver="return overlib('(Mean bias, 9) = -247.429');" onMouseOut="return nd();" nohref="nohref"/>
+<area shape="poly" coords="290,501,289,503,287,504,285,503,284,501,285,499,287,498,289,499,290,501,290,501" onMouseOver="return overlib('(Mean bias, 8) = -704.2');" onMouseOut="return nd();" nohref="nohref"/>
+<area shape="poly" coords="265,443,264,445,262,446,260,445,259,443,260,441,262,440,264,441,265,443,265,443" onMouseOver="return overlib('(Mean bias, 7) = -613.029');" onMouseOut="return nd();" nohref="nohref"/>
+<area shape="poly" coords="239,245,238,247,236,248,234,247,233,245,234,242,236,242,238,242,239,245,239,245" onMouseOver="return overlib('(Mean bias, 6) = -303.486');" onMouseOut="return nd();" nohref="nohref"/>
+<area shape="poly" coords="214,183,213,185,211,186,209,185,208,183,209,180,211,180,213,180,214,183,214,183" onMouseOver="return overlib('(Mean bias, 5) = -206.657');" onMouseOut="return nd();" nohref="nohref"/>
+<area shape="poly" coords="189,117,188,119,186,120,184,119,183,117,184,115,186,114,188,115,189,117,189,117" onMouseOver="return overlib('(Mean bias, 4) = -104.657');" onMouseOut="return nd();" nohref="nohref"/>
+<area shape="poly" coords="163,88,162,90,160,91,158,90,157,88,158,86,160,85,162,86,163,88,163,88" onMouseOver="return overlib('(Mean bias, 3) = -59.286');" onMouseOut="return nd();" nohref="nohref"/>
+<area shape="poly" coords="138,89,137,91,135,92,133,91,132,89,133,86,135,86,137,86,138,89,138,89" onMouseOver="return overlib('(Mean bias, 2) = -59.914');" onMouseOut="return nd();" nohref="nohref"/>
+<area shape="poly" coords="113,109,112,111,110,112,108,111,107,109,108,106,110,106,112,106,113,109,113,109" onMouseOver="return overlib('(Mean bias, 1) = -91.086');" onMouseOut="return nd();" nohref="nohref"/>
+</map>
+<img src="png/biasErrors.png" width="800" height="600" style="border:none;" alt="graph" usemap="#chart"/>
+</p>
+</div>
+</body>
+</html>
