@@ -1,0 +1,376 @@
+# Atlanta, GA experiment — 2026-12-09
+
+A Tareek run for Atlanta, compared against FHA directional traffic counts.
+It is a run of the **paper campaign**: every region runs again on the same machine,
+with the same sample (10%) and the same fixed settings, so that the regions can be
+compared with each other. Only the demand knobs, the counties and the transit seeds
+change from region to region. For Atlanta the two demand knobs are **1.50** (as in Los Angeles, Chicago and Phoenix). A first campaign run with the knobs at 1.15 gave a total of 0.762, low at all times of the day, with the trips per person at 0.84 of the survey. With 1.50 the total is **0.889**, and the trips per person are still below the survey (0.86).
+
+The example [atlanta-20261202](../atlanta-20261202/) is the run of the same region before the
+campaign (12% sample, 16-CPU server). It stays in this repository.
+
+- **Experiment ID:** `atl_p10_k150_10iter`
+- **Region:** 4 Georgia counties — Fulton (`13121`), DeKalb (`13089`), Cobb (`13067`), Gwinnett (`13135`)
+- **Scaling factor:** `0.10` (10% population sample) · **MATSim iterations:** 10 · **Mobsim:** `hermes` (MATSim 2026.0, Java 25)
+- **Demand:** person-first, NHTS 2022 · **Knobs:** `work_scaling_multiplier` 1.50, `nonwork_trip_share` 1.50
+- **Outside traffic:** on (visitors, residents who go out, through cars)
+- **Trucks:** truck model on (boundary, through and internal trucks), HPMS road data of 2025
+- **Runtime:** ~1 h 50 min total (plans 14 min, MATSim 1 h 11 min, evaluation 17 min) on a 64-CPU / 245 GB server (32 threads, 160 GB heap)
+
+### Paper campaign settings
+
+These settings are the same for every region of the campaign:
+
+| Setting | Value |
+|---------|-------|
+| Server | 64 vCPU, 245 GB RAM |
+| Population sample | 10% (`flowCapacityFactor` 0.10, `storageCapacityFactor` 0.12, `countsScaleFactor` 10) |
+| MATSim | 2026.0 with Java 25, Hermes mobsim (`hermes.endTime` 36:00:00), 10 iterations, `stuckTime` 10 s |
+| Threads | 32 (MATSim global and QSim threads, plan generation processes) |
+| Java heap | 160 GB for MATSim, 48 GB for the network build |
+| GTFS | Mobility Database feeds, at most 365 days old |
+| Random seed | 42 |
+| Network and counts | built new for each run |
+
+Per region only these can change: the two demand knobs, the counties, and the bus and
+rail seeds (from the ACS commute shares).
+
+### Against the run before the campaign
+
+| | [atlanta-20261202](../atlanta-20261202/) | This run |
+|---|---:|---:|
+| Sample | 12% | 10% |
+| Knobs | 1.15 | 1.50 |
+| Agents | 608,577 | 571,722 |
+| Count total (sim/obs) | 0.761 | **0.889** |
+| Per-station ratio CV | 0.294 | 0.282 |
+| Correlation | 0.927 | 0.934 |
+| Trips per person (NHTS ratio) | 0.837 | 0.863 |
+
+Besides the knobs (1.15 to 1.50), the two runs differ only in the campaign settings: the sample (12% to 10%), the threads and heap, and the GTFS feed age. The campaign run with the knobs at 1.15 (`atl_p10_k115_10iter`) gave 0.762, CV 0.302, correlation 0.922: the same level as the example at 12%.
+
+---
+
+## Full report
+
+**[`report.html`](https://jalal1.github.io/TAREEK-Examples/atlanta-20261209/report.html)** is the complete experiment report: the verdict, the
+demand check against the household survey, the count validation, the trucks, and all the
+evaluation figures. It loads its images from the `evaluation/` folder next to it.
+
+> **How to open it:** [view the report online](https://jalal1.github.io/TAREEK-Examples/atlanta-20261209/report.html). To view it offline, clone
+> [TAREEK-Examples](https://github.com/jalal1/TAREEK-Examples) (or download it as a ZIP file) and open
+> `atlanta-20261209/report.html` in a web browser. Keep the `evaluation/` folder next to
+> `report.html`, because the report loads its images from it.
+
+To make the same report for your own run:
+
+```bash
+python scripts/experiment_report.py experiments/<experiment-id> --no-pdf --link-images
+```
+
+---
+
+## Region data
+
+| Item | Value | Source |
+|------|-------|--------|
+| Transit seeds | bus 0.02, rail 0.01 (blend 0.5 with the survey) | ACS 2023 commute shares |
+| Transit feeds | MARTA (bus and rail), Gwinnett County Transit, CobbLinc, Connect Douglas, Georgia Tech Stinger | Mobility Database |
+| Shops, schools and other places | from the Georgia OSM extract (Geofabrik) | read with osmium, inside the Census county polygons |
+
+### Outside traffic
+
+196,513 agents (34.4% of all agents) cross the region boundary: 109,295 visitors, 81,926
+residents who go out and come back, and 5,292 through cars. The level comes from the
+HPMS car volume at the boundary stations (1,965,405 car crossings per weekday, against
+841,221 from NextGen: ×2.34).
+
+### Trucks
+
+46,087 truck trips: 14,004 inbound, 13,875 outbound, 2,938 through and 15,270 internal.
+Trucks are 12.3% of the agents.
+
+---
+
+## MATSim output (for TAREEK-Vis)
+
+The MATSim output of this run is on Hugging Face, in
+[`tareek-examples-matsim/atlanta-20261209`](https://huggingface.co/datasets/Jalalk1/tareek-examples-matsim/tree/main/atlanta-20261209). To play the simulation, download the
+files into one folder and open that folder in [TAREEK-Vis](https://github.com/jalal1/TAREEK-Vis).
+TAREEK-Vis reads the `.gz` files directly; do not unzip them.
+
+| File | Size | Contents |
+|------|------|----------|
+| [`output_events.xml.gz`](https://huggingface.co/datasets/Jalalk1/tareek-examples-matsim/resolve/main/atlanta-20261209/output_events.xml.gz?download=true) | 2.1 GB | MATSim events of the last iteration |
+| [`output_network.xml.gz`](https://huggingface.co/datasets/Jalalk1/tareek-examples-matsim/resolve/main/atlanta-20261209/output_network.xml.gz?download=true) | 20.2 MB | Road and transit network |
+| [`output_transitSchedule.xml.gz`](https://huggingface.co/datasets/Jalalk1/tareek-examples-matsim/resolve/main/atlanta-20261209/output_transitSchedule.xml.gz?download=true) | 2.0 MB | Transit schedule |
+| [`output_config.xml`](https://huggingface.co/datasets/Jalalk1/tareek-examples-matsim/resolve/main/atlanta-20261209/output_config.xml?download=true) | 55 KB | Full MATSim configuration |
+| [`counts.xml`](https://huggingface.co/datasets/Jalalk1/tareek-examples-matsim/resolve/main/atlanta-20261209/counts.xml?download=true) | 63 KB | Traffic counts used for the count validation |
+
+To download all the files of this run in one step:
+
+```bash
+pip install -U huggingface_hub
+hf download Jalalk1/tareek-examples-matsim --repo-type dataset --include "atlanta-20261209/*" --local-dir tareek-examples-matsim
+```
+
+---
+
+## How to reproduce
+
+This run used [`config_used.json`](config_used.json). To run it again, copy the config
+into the `config/` folder and start it:
+
+```bash
+# from the repository root, with the virtualenv activated
+cp examples/atlanta-20261209/config_used.json config/atlanta.json
+python run_experiment.py --config config/atlanta.json
+```
+
+Before you start, change these values in the config for your machine:
+
+| Field | Value in this run | Change to |
+|-------|-------------------|-----------|
+| `data.data_dir` | server path | `"../data"`, or set the `TAREEK_DATA_DIR` environment variable |
+| `matsim.java_executable` | server path to Java 25 | your Java 25 (or remove it and set `TAREEK_JAVA_25`) |
+| `matsim.heap_size_gb` | 160 | less than your RAM (about 60 KB per agent is needed) |
+| `plan_generation.num_processes` | 32 | your CPU count, or less |
+
+MATSim 2026.0 needs Java 25 and its library folder:
+`python scripts/install_matsim.py matsim_2026`.
+
+Output goes to `experiments/<experiment-id>/`. The large files (`network.xml`,
+`plans.xml`, the MATSim `output/` folder) are **not** in this folder. The run above
+makes them again from the config. The first run downloads the Georgia OSM extract,
+the GTFS feeds and the HPMS road data.
+
+For the setup steps, see the **[project README](https://github.com/jalal1/TAREEK#quick-start)**. The API
+keys in the config are **optional** — see [Optional API keys](#optional-api-keys).
+
+---
+
+## Configuration
+
+- [`config_used.json`](config_used.json) — the full Tareek config for this run
+- [`config.xml`](config.xml) — the MATSim config that Tareek made
+- [`counts.xml`](counts.xml) — the observed counts given to MATSim
+- [`matched_devices.csv`](matched_devices.csv) — FHA count devices matched to network links
+- [`demand_budget.json`](demand_budget.json) — the person-first demand budget
+- [`external_summary.json`](external_summary.json) — the outside traffic: stations, level, agents
+- [`freight_summary.json`](freight_summary.json) — the truck model: stations, levels, trips
+- [`od_matrix_diagnostics.json`](od_matrix_diagnostics.json) — checks on the work OD matrix
+- [`experiment_summary.json`](experiment_summary.json) — the full machine-readable run summary
+- [`experiment_20261209_161118.log`](experiment_20261209_161118.log) — the run log
+
+### Scenario scale
+
+| | |
+|---|---|
+| Total population (4 counties) | 3,554,087 |
+| Agents simulated | 571,722 (103,702 work · 225,420 non-work · 196,513 outside · 46,087 trucks) |
+| Stuck agents | 8,508 (1.5%) |
+| Network | 252,260 nodes · 541,225 links (roads and transit) |
+| Simulated mode split (trips, last iteration) | car 70.2% · ride 21.6% · school bus 5.9% · walk 1.4% · pt 0.8% |
+
+---
+
+## Headline results
+
+Simulated against observed link volumes at **69 directional counts** (36 count sites,
+1,656 station-hours), from the run's count evaluation.
+
+| Metric | Value | Target | Status |
+|--------|------:|--------|:------:|
+| **Overall volume (sim/obs)** | **0.889** | 1.0 ± 0.10 | LOW |
+| Volume level (interquartile mean) | 0.864 | 1.0 ± 0.10 | LOW |
+| Per-station ratio CV | 0.282 | < 0.35 | PASS |
+| Correlation (sim vs obs) | 0.934 | > 0.85 | PASS |
+| % hourly counts with GEH < 5 | 24.5% | > 85% | CHECK |
+| MAE / RMSE | 588 / 893 veh/h | | |
+
+### Time of day
+
+| Block | Hours | Sim/obs |
+|-------|-------|----:|
+| Night | 0–3 | 0.24 |
+| Morning | 4–9 | 0.85 |
+| Midday | 10–17 | 0.99 |
+| Evening | 18–23 | 0.85 |
+
+### Demand against the survey (NHTS 2022)
+
+| Quantity | Simulated | NHTS 2022 | Ratio |
+|----------|----------:|----------:|------:|
+| Trips per person per day | 2.43 | 2.82 | 0.86 |
+| Mean trip length (km) | 14.8 | 13.7 | 1.08 |
+| Median trip length (km) | 9.4 | 6.9 | 1.35 |
+| Car share (driver) | 78.9% | 64.1% | +14.8 pp |
+| Ride share (passenger) | 15.0% | 23.3% | -8.2 pp |
+| Transit share | 0.9% | 1.5% | -0.7 pp |
+
+### Where the error is
+
+| | |
+|---|---|
+| ![Station ratios](evaluation/station_ratio_dotplot.png) | ![Hourly error](evaluation/hourly_relative_error_box.png) |
+| Sim/obs ratio per station, sorted | Signed relative error per hour, all stations |
+
+- 14 of the 69 counts are above 1.1, 14 are between 0.9 and 1.1, and 41 are below 0.9.
+  The middle 80% of the counts are between 0.61 and 1.16.
+- The lowest counts: `85 dir3` (0.30), `91 dir5` (0.40), `85 dir7` (0.43), `315 dir3` (0.54). The highest: `R353 dir5` (1.82), `200 dir1` (1.52), `192 dir1` (1.41).
+- **The night is low (0.24)**, as in all regions.
+- More figures are in [`evaluation/`](evaluation/). The full set, with captions, is in
+  [`report.html`](https://jalal1.github.io/TAREEK-Examples/atlanta-20261209/report.html).
+
+Data: [`evaluation/volume_comparison.csv`](evaluation/volume_comparison.csv) (per hour,
+per station) · [`matsim_output/10.countscompare.txt`](matsim_output/10.countscompare.txt) (MATSim's
+own count comparison) · [`matsim_output/`](matsim_output/) (mode and score statistics)
+
+---
+
+## MATSim count graphs
+
+MATSim's own count graphs for iteration 10 are in [`graphs/`](graphs/). GitHub does not
+show them. Download or clone the folder and open `graphs/start.html` in a browser.
+
+---
+
+## Per-device count reports
+
+Observed and simulated hourly profiles for each matched count direction
+(`dir` = FHA direction code, `link` = matched network link). Click a thumbnail to see
+it at full size.
+
+<table>
+<tr>
+<td width="25%"><a href="evaluation/device_reports/device_FHA_13_000001_1_linkid_251712.png"><img src="evaluation/device_reports/device_FHA_13_000001_1_linkid_251712.png" width="100%"></a><br><sub>1 dir1 (link 251712)</sub></td>
+<td width="25%"><a href="evaluation/device_reports/device_FHA_13_000001_5_linkid_269718.png"><img src="evaluation/device_reports/device_FHA_13_000001_5_linkid_269718.png" width="100%"></a><br><sub>1 dir5 (link 269718)</sub></td>
+<td width="25%"><a href="evaluation/device_reports/device_FHA_13_000004_1_linkid_49651.png"><img src="evaluation/device_reports/device_FHA_13_000004_1_linkid_49651.png" width="100%"></a><br><sub>4 dir1 (link 49651)</sub></td>
+<td width="25%"><a href="evaluation/device_reports/device_FHA_13_000004_5_linkid_531195.png"><img src="evaluation/device_reports/device_FHA_13_000004_5_linkid_531195.png" width="100%"></a><br><sub>4 dir5 (link 531195)</sub></td>
+</tr>
+<tr>
+<td width="25%"><a href="evaluation/device_reports/device_FHA_13_000009_1_linkid_34270.png"><img src="evaluation/device_reports/device_FHA_13_000009_1_linkid_34270.png" width="100%"></a><br><sub>9 dir1 (link 34270)</sub></td>
+<td width="25%"><a href="evaluation/device_reports/device_FHA_13_000009_5_linkid_338454.png"><img src="evaluation/device_reports/device_FHA_13_000009_5_linkid_338454.png" width="100%"></a><br><sub>9 dir5 (link 338454)</sub></td>
+<td width="25%"><a href="evaluation/device_reports/device_FHA_13_000011_1_linkid_17439.png"><img src="evaluation/device_reports/device_FHA_13_000011_1_linkid_17439.png" width="100%"></a><br><sub>11 dir1 (link 17439)</sub></td>
+<td width="25%"><a href="evaluation/device_reports/device_FHA_13_000011_5_linkid_17364.png"><img src="evaluation/device_reports/device_FHA_13_000011_5_linkid_17364.png" width="100%"></a><br><sub>11 dir5 (link 17364)</sub></td>
+</tr>
+<tr>
+<td width="25%"><a href="evaluation/device_reports/device_FHA_13_000049_1_linkid_179595.png"><img src="evaluation/device_reports/device_FHA_13_000049_1_linkid_179595.png" width="100%"></a><br><sub>49 dir1 (link 179595)</sub></td>
+<td width="25%"><a href="evaluation/device_reports/device_FHA_13_000049_5_linkid_179594.png"><img src="evaluation/device_reports/device_FHA_13_000049_5_linkid_179594.png" width="100%"></a><br><sub>49 dir5 (link 179594)</sub></td>
+<td width="25%"><a href="evaluation/device_reports/device_FHA_13_000077_3_linkid_291444.png"><img src="evaluation/device_reports/device_FHA_13_000077_3_linkid_291444.png" width="100%"></a><br><sub>77 dir3 (link 291444)</sub></td>
+<td width="25%"><a href="evaluation/device_reports/device_FHA_13_000077_7_linkid_126443.png"><img src="evaluation/device_reports/device_FHA_13_000077_7_linkid_126443.png" width="100%"></a><br><sub>77 dir7 (link 126443)</sub></td>
+</tr>
+<tr>
+<td width="25%"><a href="evaluation/device_reports/device_FHA_13_000078_1_linkid_519567.png"><img src="evaluation/device_reports/device_FHA_13_000078_1_linkid_519567.png" width="100%"></a><br><sub>78 dir1 (link 519567)</sub></td>
+<td width="25%"><a href="evaluation/device_reports/device_FHA_13_000078_5_linkid_468402.png"><img src="evaluation/device_reports/device_FHA_13_000078_5_linkid_468402.png" width="100%"></a><br><sub>78 dir5 (link 468402)</sub></td>
+<td width="25%"><a href="evaluation/device_reports/device_FHA_13_000082_1_linkid_35935.png"><img src="evaluation/device_reports/device_FHA_13_000082_1_linkid_35935.png" width="100%"></a><br><sub>82 dir1 (link 35935)</sub></td>
+<td width="25%"><a href="evaluation/device_reports/device_FHA_13_000082_5_linkid_35934.png"><img src="evaluation/device_reports/device_FHA_13_000082_5_linkid_35934.png" width="100%"></a><br><sub>82 dir5 (link 35934)</sub></td>
+</tr>
+<tr>
+<td width="25%"><a href="evaluation/device_reports/device_FHA_13_000085_3_linkid_160362.png"><img src="evaluation/device_reports/device_FHA_13_000085_3_linkid_160362.png" width="100%"></a><br><sub>85 dir3 (link 160362)</sub></td>
+<td width="25%"><a href="evaluation/device_reports/device_FHA_13_000085_7_linkid_160363.png"><img src="evaluation/device_reports/device_FHA_13_000085_7_linkid_160363.png" width="100%"></a><br><sub>85 dir7 (link 160363)</sub></td>
+<td width="25%"><a href="evaluation/device_reports/device_FHA_13_000091_1_linkid_295870.png"><img src="evaluation/device_reports/device_FHA_13_000091_1_linkid_295870.png" width="100%"></a><br><sub>91 dir1 (link 295870)</sub></td>
+<td width="25%"><a href="evaluation/device_reports/device_FHA_13_000091_5_linkid_295871.png"><img src="evaluation/device_reports/device_FHA_13_000091_5_linkid_295871.png" width="100%"></a><br><sub>91 dir5 (link 295871)</sub></td>
+</tr>
+<tr>
+<td width="25%"><a href="evaluation/device_reports/device_FHA_13_000093_3_linkid_42123.png"><img src="evaluation/device_reports/device_FHA_13_000093_3_linkid_42123.png" width="100%"></a><br><sub>93 dir3 (link 42123)</sub></td>
+<td width="25%"><a href="evaluation/device_reports/device_FHA_13_000093_7_linkid_42124.png"><img src="evaluation/device_reports/device_FHA_13_000093_7_linkid_42124.png" width="100%"></a><br><sub>93 dir7 (link 42124)</sub></td>
+<td width="25%"><a href="evaluation/device_reports/device_FHA_13_000109_1_linkid_420241.png"><img src="evaluation/device_reports/device_FHA_13_000109_1_linkid_420241.png" width="100%"></a><br><sub>109 dir1 (link 420241)</sub></td>
+<td width="25%"><a href="evaluation/device_reports/device_FHA_13_000109_5_linkid_294089.png"><img src="evaluation/device_reports/device_FHA_13_000109_5_linkid_294089.png" width="100%"></a><br><sub>109 dir5 (link 294089)</sub></td>
+</tr>
+<tr>
+<td width="25%"><a href="evaluation/device_reports/device_FHA_13_000112_3_linkid_257291.png"><img src="evaluation/device_reports/device_FHA_13_000112_3_linkid_257291.png" width="100%"></a><br><sub>112 dir3 (link 257291)</sub></td>
+<td width="25%"><a href="evaluation/device_reports/device_FHA_13_000112_7_linkid_483216.png"><img src="evaluation/device_reports/device_FHA_13_000112_7_linkid_483216.png" width="100%"></a><br><sub>112 dir7 (link 483216)</sub></td>
+<td width="25%"><a href="evaluation/device_reports/device_FHA_13_000113_3_linkid_538208.png"><img src="evaluation/device_reports/device_FHA_13_000113_3_linkid_538208.png" width="100%"></a><br><sub>113 dir3 (link 538208)</sub></td>
+<td width="25%"><a href="evaluation/device_reports/device_FHA_13_000113_7_linkid_131975.png"><img src="evaluation/device_reports/device_FHA_13_000113_7_linkid_131975.png" width="100%"></a><br><sub>113 dir7 (link 131975)</sub></td>
+</tr>
+<tr>
+<td width="25%"><a href="evaluation/device_reports/device_FHA_13_000130_1_linkid_131266.png"><img src="evaluation/device_reports/device_FHA_13_000130_1_linkid_131266.png" width="100%"></a><br><sub>130 dir1 (link 131266)</sub></td>
+<td width="25%"><a href="evaluation/device_reports/device_FHA_13_000130_5_linkid_204382.png"><img src="evaluation/device_reports/device_FHA_13_000130_5_linkid_204382.png" width="100%"></a><br><sub>130 dir5 (link 204382)</sub></td>
+<td width="25%"><a href="evaluation/device_reports/device_FHA_13_000189_3_linkid_438541.png"><img src="evaluation/device_reports/device_FHA_13_000189_3_linkid_438541.png" width="100%"></a><br><sub>189 dir3 (link 438541)</sub></td>
+<td width="25%"><a href="evaluation/device_reports/device_FHA_13_000189_7_linkid_438540.png"><img src="evaluation/device_reports/device_FHA_13_000189_7_linkid_438540.png" width="100%"></a><br><sub>189 dir7 (link 438540)</sub></td>
+</tr>
+<tr>
+<td width="25%"><a href="evaluation/device_reports/device_FHA_13_000192_1_linkid_323388.png"><img src="evaluation/device_reports/device_FHA_13_000192_1_linkid_323388.png" width="100%"></a><br><sub>192 dir1 (link 323388)</sub></td>
+<td width="25%"><a href="evaluation/device_reports/device_FHA_13_000192_5_linkid_323389.png"><img src="evaluation/device_reports/device_FHA_13_000192_5_linkid_323389.png" width="100%"></a><br><sub>192 dir5 (link 323389)</sub></td>
+<td width="25%"><a href="evaluation/device_reports/device_FHA_13_000195_1_linkid_344441.png"><img src="evaluation/device_reports/device_FHA_13_000195_1_linkid_344441.png" width="100%"></a><br><sub>195 dir1 (link 344441)</sub></td>
+<td width="25%"><a href="evaluation/device_reports/device_FHA_13_000195_5_linkid_397124.png"><img src="evaluation/device_reports/device_FHA_13_000195_5_linkid_397124.png" width="100%"></a><br><sub>195 dir5 (link 397124)</sub></td>
+</tr>
+<tr>
+<td width="25%"><a href="evaluation/device_reports/device_FHA_13_000199_3_linkid_246860.png"><img src="evaluation/device_reports/device_FHA_13_000199_3_linkid_246860.png" width="100%"></a><br><sub>199 dir3 (link 246860)</sub></td>
+<td width="25%"><a href="evaluation/device_reports/device_FHA_13_000199_7_linkid_440908.png"><img src="evaluation/device_reports/device_FHA_13_000199_7_linkid_440908.png" width="100%"></a><br><sub>199 dir7 (link 440908)</sub></td>
+<td width="25%"><a href="evaluation/device_reports/device_FHA_13_000200_1_linkid_425740.png"><img src="evaluation/device_reports/device_FHA_13_000200_1_linkid_425740.png" width="100%"></a><br><sub>200 dir1 (link 425740)</sub></td>
+<td width="25%"><a href="evaluation/device_reports/device_FHA_13_000200_5_linkid_26209.png"><img src="evaluation/device_reports/device_FHA_13_000200_5_linkid_26209.png" width="100%"></a><br><sub>200 dir5 (link 26209)</sub></td>
+</tr>
+<tr>
+<td width="25%"><a href="evaluation/device_reports/device_FHA_13_000211_3_linkid_482883.png"><img src="evaluation/device_reports/device_FHA_13_000211_3_linkid_482883.png" width="100%"></a><br><sub>211 dir3 (link 482883)</sub></td>
+<td width="25%"><a href="evaluation/device_reports/device_FHA_13_000211_7_linkid_482882.png"><img src="evaluation/device_reports/device_FHA_13_000211_7_linkid_482882.png" width="100%"></a><br><sub>211 dir7 (link 482882)</sub></td>
+<td width="25%"><a href="evaluation/device_reports/device_FHA_13_000216_1_linkid_48821.png"><img src="evaluation/device_reports/device_FHA_13_000216_1_linkid_48821.png" width="100%"></a><br><sub>216 dir1 (link 48821)</sub></td>
+<td width="25%"><a href="evaluation/device_reports/device_FHA_13_000216_5_linkid_187495.png"><img src="evaluation/device_reports/device_FHA_13_000216_5_linkid_187495.png" width="100%"></a><br><sub>216 dir5 (link 187495)</sub></td>
+</tr>
+<tr>
+<td width="25%"><a href="evaluation/device_reports/device_FHA_13_000230_3_linkid_225722.png"><img src="evaluation/device_reports/device_FHA_13_000230_3_linkid_225722.png" width="100%"></a><br><sub>230 dir3 (link 225722)</sub></td>
+<td width="25%"><a href="evaluation/device_reports/device_FHA_13_000230_7_linkid_443069.png"><img src="evaluation/device_reports/device_FHA_13_000230_7_linkid_443069.png" width="100%"></a><br><sub>230 dir7 (link 443069)</sub></td>
+<td width="25%"><a href="evaluation/device_reports/device_FHA_13_000231_3_linkid_104049.png"><img src="evaluation/device_reports/device_FHA_13_000231_3_linkid_104049.png" width="100%"></a><br><sub>231 dir3 (link 104049)</sub></td>
+<td width="25%"><a href="evaluation/device_reports/device_FHA_13_000231_7_linkid_465635.png"><img src="evaluation/device_reports/device_FHA_13_000231_7_linkid_465635.png" width="100%"></a><br><sub>231 dir7 (link 465635)</sub></td>
+</tr>
+<tr>
+<td width="25%"><a href="evaluation/device_reports/device_FHA_13_000269_3_linkid_322058.png"><img src="evaluation/device_reports/device_FHA_13_000269_3_linkid_322058.png" width="100%"></a><br><sub>269 dir3 (link 322058)</sub></td>
+<td width="25%"><a href="evaluation/device_reports/device_FHA_13_000269_7_linkid_322059.png"><img src="evaluation/device_reports/device_FHA_13_000269_7_linkid_322059.png" width="100%"></a><br><sub>269 dir7 (link 322059)</sub></td>
+<td width="25%"><a href="evaluation/device_reports/device_FHA_13_000288_3_linkid_194542.png"><img src="evaluation/device_reports/device_FHA_13_000288_3_linkid_194542.png" width="100%"></a><br><sub>288 dir3 (link 194542)</sub></td>
+<td width="25%"><a href="evaluation/device_reports/device_FHA_13_000288_7_linkid_45160.png"><img src="evaluation/device_reports/device_FHA_13_000288_7_linkid_45160.png" width="100%"></a><br><sub>288 dir7 (link 45160)</sub></td>
+</tr>
+<tr>
+<td width="25%"><a href="evaluation/device_reports/device_FHA_13_000308_1_linkid_110905.png"><img src="evaluation/device_reports/device_FHA_13_000308_1_linkid_110905.png" width="100%"></a><br><sub>308 dir1 (link 110905)</sub></td>
+<td width="25%"><a href="evaluation/device_reports/device_FHA_13_000308_5_linkid_21278.png"><img src="evaluation/device_reports/device_FHA_13_000308_5_linkid_21278.png" width="100%"></a><br><sub>308 dir5 (link 21278)</sub></td>
+<td width="25%"><a href="evaluation/device_reports/device_FHA_13_000311_1_linkid_118316.png"><img src="evaluation/device_reports/device_FHA_13_000311_1_linkid_118316.png" width="100%"></a><br><sub>311 dir1 (link 118316)</sub></td>
+<td width="25%"><a href="evaluation/device_reports/device_FHA_13_000311_5_linkid_118322.png"><img src="evaluation/device_reports/device_FHA_13_000311_5_linkid_118322.png" width="100%"></a><br><sub>311 dir5 (link 118322)</sub></td>
+</tr>
+<tr>
+<td width="25%"><a href="evaluation/device_reports/device_FHA_13_000313_3_linkid_85942.png"><img src="evaluation/device_reports/device_FHA_13_000313_3_linkid_85942.png" width="100%"></a><br><sub>313 dir3 (link 85942)</sub></td>
+<td width="25%"><a href="evaluation/device_reports/device_FHA_13_000313_7_linkid_187441.png"><img src="evaluation/device_reports/device_FHA_13_000313_7_linkid_187441.png" width="100%"></a><br><sub>313 dir7 (link 187441)</sub></td>
+<td width="25%"><a href="evaluation/device_reports/device_FHA_13_000315_3_linkid_126444.png"><img src="evaluation/device_reports/device_FHA_13_000315_3_linkid_126444.png" width="100%"></a><br><sub>315 dir3 (link 126444)</sub></td>
+<td width="25%"><a href="evaluation/device_reports/device_FHA_13_000315_7_linkid_453087.png"><img src="evaluation/device_reports/device_FHA_13_000315_7_linkid_453087.png" width="100%"></a><br><sub>315 dir7 (link 453087)</sub></td>
+</tr>
+<tr>
+<td width="25%"><a href="evaluation/device_reports/device_FHA_13_000322_1_linkid_17362.png"><img src="evaluation/device_reports/device_FHA_13_000322_1_linkid_17362.png" width="100%"></a><br><sub>322 dir1 (link 17362)</sub></td>
+<td width="25%"><a href="evaluation/device_reports/device_FHA_13_000322_5_linkid_375931.png"><img src="evaluation/device_reports/device_FHA_13_000322_5_linkid_375931.png" width="100%"></a><br><sub>322 dir5 (link 375931)</sub></td>
+<td width="25%"><a href="evaluation/device_reports/device_FHA_13_000345_3_linkid_290011.png"><img src="evaluation/device_reports/device_FHA_13_000345_3_linkid_290011.png" width="100%"></a><br><sub>345 dir3 (link 290011)</sub></td>
+<td width="25%"><a href="evaluation/device_reports/device_FHA_13_000368_1_linkid_25435.png"><img src="evaluation/device_reports/device_FHA_13_000368_1_linkid_25435.png" width="100%"></a><br><sub>368 dir1 (link 25435)</sub></td>
+</tr>
+<tr>
+<td width="25%"><a href="evaluation/device_reports/device_FHA_13_000368_5_linkid_307965.png"><img src="evaluation/device_reports/device_FHA_13_000368_5_linkid_307965.png" width="100%"></a><br><sub>368 dir5 (link 307965)</sub></td>
+<td width="25%"><a href="evaluation/device_reports/device_FHA_13_000382_3_linkid_252240.png"><img src="evaluation/device_reports/device_FHA_13_000382_3_linkid_252240.png" width="100%"></a><br><sub>382 dir3 (link 252240)</sub></td>
+<td width="25%"><a href="evaluation/device_reports/device_FHA_13_000382_7_linkid_479337.png"><img src="evaluation/device_reports/device_FHA_13_000382_7_linkid_479337.png" width="100%"></a><br><sub>382 dir7 (link 479337)</sub></td>
+<td width="25%"><a href="evaluation/device_reports/device_FHA_13_00R353_5_linkid_377263.png"><img src="evaluation/device_reports/device_FHA_13_00R353_5_linkid_377263.png" width="100%"></a><br><sub>R353 dir5 (link 377263)</sub></td>
+</tr>
+<tr>
+<td width="25%"><a href="evaluation/device_reports/device_FHA_13_00R357_1_linkid_368310.png"><img src="evaluation/device_reports/device_FHA_13_00R357_1_linkid_368310.png" width="100%"></a><br><sub>R357 dir1 (link 368310)</sub></td>
+</tr>
+</table>
+
+---
+
+## Optional API keys
+
+`config_used.json` refers to external services. They are **optional**. The pipeline runs
+without them, with warnings and some missing data (no live ACS age split). The keys in
+this config are **redacted** (`YOUR_..._KEY`). They are free:
+
+| Field in config | Service | Register (free) |
+|-----------------|---------|-----------------|
+| `data.census_api_key` | U.S. Census API — ACS data | https://api.census.gov/data/key_signup.html |
+
+The truck model and the outside traffic read the public HPMS services of the FHWA and
+the NextGen NHTS OD data, which need no key.
+
+**Never commit real keys.**
+
+## Data credit
+
+Map data © OpenStreetMap contributors, available under the
+[Open Database License (ODbL)](https://opendatacommons.org/licenses/odbl/).
+The road network and the results in this folder use this data. Road data: FHWA Highway
+Performance Monitoring System (HPMS), public domain. Long-distance flows: NextGen NHTS
+National OD data (FHWA). Transit schedules: GTFS feeds from the Mobility Database. See
+[THIRD_PARTY_LICENSES.md](../THIRD_PARTY_LICENSES.md) for the other data and software.
