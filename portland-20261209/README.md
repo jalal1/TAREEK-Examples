@@ -6,8 +6,8 @@ with the same sample (10%) and the same fixed settings, so that the regions can 
 compared with each other. Only the demand knobs, the counties and the transit seeds
 change from region to region. Portland keeps the knobs of its example, **1.15**. The total is **1.027** with a sample of 10% (the example at 20% gave 0.951).
 
-The example [portland-20261201](../portland-20261201/) is the run of the same region before the
-campaign (20% sample, 16-CPU server). It stays in this repository.
+The run of the same region before the campaign was the example `portland-20261201`
+(20% sample, 16-CPU server). This run replaces it; the old folder is in the git history of this repository.
 
 - **Experiment ID:** `pdx_p10_k115_10iter`
 - **Region:** 3 Oregon counties — Multnomah (`41051`), Washington (`41067`), Clackamas (`41005`)
@@ -37,7 +37,7 @@ rail seeds (from the ACS commute shares).
 
 ### Against the run before the campaign
 
-| | [portland-20261201](../portland-20261201/) | This run |
+| | `portland-20261201` (before the campaign) | This run |
 |---|---:|---:|
 | Sample | 20% | 10% |
 | Knobs | 1.15 | 1.15 |

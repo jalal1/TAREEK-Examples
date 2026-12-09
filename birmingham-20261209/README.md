@@ -6,8 +6,8 @@ with the same sample (10%) and the same fixed settings, so that the regions can 
 compared with each other. Only the demand knobs, the counties and the transit seeds
 change from region to region. Birmingham keeps the knobs of its example, **1.15**. The total is **0.867** with a sample of 10% (the example at 25% gave 0.861).
 
-The example [birmingham-20261201](../birmingham-20261201/) is the run of the same region before the
-campaign (25% sample, 16-CPU server). It stays in this repository.
+The run of the same region before the campaign was the example `birmingham-20261201`
+(25% sample, 16-CPU server). This run replaces it; the old folder is in the git history of this repository.
 
 - **Experiment ID:** `bham_p10_k115_10iter`
 - **Region:** 2 Alabama counties — Jefferson (`01073`, Birmingham) and Shelby (`01117`)
@@ -37,7 +37,7 @@ rail seeds (from the ACS commute shares).
 
 ### Against the run before the campaign
 
-| | [birmingham-20261201](../birmingham-20261201/) | This run |
+| | `birmingham-20261201` (before the campaign) | This run |
 |---|---:|---:|
 | Sample | 25% | 10% |
 | Knobs | 1.15 | 1.15 |

@@ -3,9 +3,9 @@
 The first Tareek run for the Washington, DC area, compared against FHA directional
 traffic counts. It uses the shared parameter set (the same as the
 [Atlanta](../atlanta-20261202/),
-[Seattle](../seattle-20261202/), [Denver](../denver-20261201/),
-[Portland](../portland-20261201/), [New York](../newyork-20261201/), [Birmingham](../birmingham-20261201/) and
-[Madison](../madison-20261201/) examples), MATSim 2026.0 and the HPMS road data of 2025.
+[Seattle](../seattle-20261209/), [Denver](../denver-20261209/),
+[Portland](../portland-20261209/), [New York](../newyork-20261201/), [Birmingham](../birmingham-20261209/) and
+[Madison](../madison-20261209/) examples), MATSim 2026.0 and the HPMS road data of 2025.
 Only the region data is different: the counties, the population sample and the transit
 seed rates.
 

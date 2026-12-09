@@ -2,8 +2,8 @@
 
 A full Tareek run for ten counties of New York and New Jersey, compared against FHA
 directional traffic counts. It uses the shared parameter set (the
-same as the [Birmingham](../birmingham-20261201/) and
-[Madison](../madison-20261201/) examples of the same day), MATSim 2026.0 and the HPMS
+same as the [Birmingham](../birmingham-20261209/) and
+[Madison](../madison-20261209/) examples of the same day), MATSim 2026.0 and the HPMS
 road data of 2025. Only the region data is different: the counties, the population
 sample and the transit seed rates.
 

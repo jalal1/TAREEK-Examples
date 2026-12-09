@@ -6,8 +6,8 @@ with the same sample (10%) and the same fixed settings, so that the regions can 
 compared with each other. Only the demand knobs, the counties and the transit seeds
 change from region to region. Madison keeps the knobs of its example, **1.15**. The total is **1.011** with a sample of 10% (the example at 25% gave 1.003).
 
-The example [madison-20261201](../madison-20261201/) is the run of the same region before the
-campaign (25% sample, 16-CPU server). It stays in this repository.
+The run of the same region before the campaign was the example `madison-20261201`
+(25% sample, 16-CPU server). This run replaces it; the old folder is in the git history of this repository.
 
 - **Experiment ID:** `mad_p10_k115_10iter`
 - **Region:** 1 Wisconsin county — Dane (`55025`, Madison)
@@ -37,7 +37,7 @@ rail seeds (from the ACS commute shares).
 
 ### Against the run before the campaign
 
-| | [madison-20261201](../madison-20261201/) | This run |
+| | `madison-20261201` (before the campaign) | This run |
 |---|---:|---:|
 | Sample | 25% | 10% |
 | Knobs | 1.15 | 1.15 |

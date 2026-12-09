@@ -6,8 +6,8 @@ with the same sample (10%) and the same fixed settings, so that the regions can 
 compared with each other. Only the demand knobs, the counties and the transit seeds
 change from region to region. Seattle keeps the knobs of its example, **1.15**. The total is **1.006** with a sample of 10% (the example at 12% gave 0.972).
 
-The example [seattle-20261202](../seattle-20261202/) is the run of the same region before the
-campaign (12% sample, 16-CPU server). It stays in this repository.
+The run of the same region before the campaign was the example `seattle-20261202`
+(12% sample, 16-CPU server). This run replaces it; the old folder is in the git history of this repository.
 
 - **Experiment ID:** `sea_p10_k115_10iter`
 - **Region:** 3 Washington counties — King (`53033`), Snohomish (`53061`), Pierce (`53053`)
@@ -37,7 +37,7 @@ rail seeds (from the ACS commute shares).
 
 ### Against the run before the campaign
 
-| | [seattle-20261202](../seattle-20261202/) | This run |
+| | `seattle-20261202` (before the campaign) | This run |
 |---|---:|---:|
 | Sample | 12% | 10% |
 | Knobs | 1.15 | 1.15 |

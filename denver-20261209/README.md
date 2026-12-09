@@ -6,8 +6,8 @@ with the same sample (10%) and the same fixed settings, so that the regions can 
 compared with each other. Only the demand knobs, the counties and the transit seeds
 change from region to region. Denver keeps the knobs of its example, **1.15**. The total is **0.802** with a sample of 10% (the example at 15% gave 0.785). This is just at the lower end of the 0.8-1.1 range used for the examples; the trips per person are 0.89 of the survey, so higher knobs would still be inside what the survey supports.
 
-The example [denver-20261201](../denver-20261201/) is the run of the same region before the
-campaign (15% sample, 16-CPU server). It stays in this repository.
+The run of the same region before the campaign was the example `denver-20261201`
+(15% sample, 16-CPU server). This run replaces it; the old folder is in the git history of this repository.
 
 - **Experiment ID:** `den_p10_k115_10iter`
 - **Region:** 5 Colorado counties — Denver (`08031`), Arapahoe (`08005`), Jefferson (`08059`), Adams (`08001`), Broomfield (`08014`)
@@ -37,7 +37,7 @@ rail seeds (from the ACS commute shares).
 
 ### Against the run before the campaign
 
-| | [denver-20261201](../denver-20261201/) | This run |
+| | `denver-20261201` (before the campaign) | This run |
 |---|---:|---:|
 | Sample | 15% | 10% |
 | Knobs | 1.15 | 1.15 |
