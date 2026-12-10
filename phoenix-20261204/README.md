@@ -6,8 +6,8 @@ with one change for Phoenix: the two demand knobs are **1.50** (most other examp
 1.15). It replaces the example of 2026-12-03 (the same config). New in this run: I-10
 West and I-8 West now have boundary stations, so the outside traffic and the boundary
 trucks to and from California use them (see "What is new in this run"). The total is
-0.859 (0.805 in the run of 2026-12-03 with the same count set), and the demand is still
-below the NHTS survey (0.87 trips per person).
+0.859 (0.805 in the run of 2026-12-03 with the same count set). The trips per traveller match
+the NHTS survey (1.04, residents only); the knobs give plans for 98.1% of the residents, against 72.6% who travel on a day in the survey.
 
 - **Experiment ID:** `phx_k150_09_cut_10iter`
 - **Region:** Maricopa County, Arizona (`04013`)
@@ -227,8 +227,7 @@ At iteration 10 alone (from its events) the total is 0.90, and 0.79 without the 
 ### Why the demand knobs are 1.50
 
 From the runs of 2026-12-02 and 2026-12-03 (before the new I-10 and I-8 stations). The knobs scale the work and non-work plans to correct for the trips that the survey
-does not record. With 1.15 the count total was 0.677, all time blocks were low, and the
-trips per person were below the survey (0.83). Both runs use the same 52 count
+does not record. With 1.15 the count total was 0.677 and all time blocks were low. Both runs use the same 52 count
 directions (the count set before 2026-12-03).
 
 | | Knobs 1.15 (10%) | Knobs 1.50 (9%) |
@@ -239,24 +238,23 @@ directions (the count set before 2026-12-03).
 | CV without the counts above 2x and below 0.4x | 0.40 | **0.33** |
 | GEH < 5 | 17.2% | **19.9%** |
 | Night / morning / midday / evening | 0.17 / 0.68 / 0.72 / 0.67 | 0.19 / 0.80 / 0.85 / 0.87 |
-| Trips per person (NHTS ratio) | 0.83 | 0.87 |
-| Distance per person (NHTS ratio) | 0.74 | 0.78 |
 
-The knobs went up by 30% and the count total went up by 20%. The demand checks stay
-below the survey. The CV goes up because three arterial counts that were already too
+The knobs went up by 30% and the count total went up by 20%. With the demand check corrected on 2026-12-10: residents only, trucks and outside traffic left out, the trips per traveller match the survey (1.04 of NHTS in this run), so the knobs do not add trips per traveller; they add travellers: plans for 98.1% of the residents, against 72.6% who travel on a day in the survey (the plans also include the workers who live outside the region). The CV goes up because three arterial counts that were already too
 high get more traffic (see below); without the outliers the spread is smaller.
 
 ### Demand against the survey (NHTS 2022)
 
+Simulated side: the residents of the region only; trucks and outside traffic are left out, as in the survey (demand check corrected on 2026-12-10).
+
 | Quantity | Simulated | NHTS 2022 | Ratio |
 |----------|----------:|----------:|------:|
-| Trips per person per day | 2.46 | 2.82 | 0.87 |
-| Median trip length (after the 1.25 network correction) | | | 1.05 |
-| Mean trip length (after the 1.25 network correction) | | | 0.89 |
-| Distance travelled per person | | | 0.78 |
-| Car share (driver) | 75.0% | 64.1% | +10.9 pp |
-| Ride share (passenger) | 18.0% | 23.3% | −5.3 pp |
-| Transit share | 0.9% | 1.5% | −0.6 pp |
+| Trips per person per day | 2.92 | 2.82 | 1.03 |
+| Median trip length (after the 1.25 network correction) | | | 1.00 |
+| Mean trip length (after the 1.25 network correction) | | | 0.86 |
+| Distance travelled per person | | | 0.89 |
+| Car share (driver) | 71.3% | 64.1% | +7.2 pp |
+| Ride share (passenger) | 20.7% | 23.3% | −2.6 pp |
+| Transit share | 1.1% | 1.5% | −0.4 pp |
 
 ### Where the error is
 
@@ -277,7 +275,7 @@ high get more traffic (see below); without the outliers the spread is smaller.
   5.0 and station `101866` at 2.2 (US 60 Grand Avenue). About 90% of their simulated
   traffic is residents (outside traffic 1,100-1,500 per day), so the cause is route
   choice inside the region, not the outside traffic.
-- The demand is still below the survey: 2.44 trips per person against 2.82 in the NHTS.
+- The trips per traveller match the survey: 2.92 trips per traveller against 2.82 in the NHTS (residents only).
 - More figures are in [`evaluation/`](evaluation/). The full set, with captions, is in
   [`report.html`](https://jalal1.github.io/TAREEK-Examples/phoenix-20261204/report.html).
 

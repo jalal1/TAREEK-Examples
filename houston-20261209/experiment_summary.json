@@ -472,40 +472,49 @@
     "primary_survey": "nhts",
     "primary_survey_comment": "The survey the verdict is drawn from. A metro-specific (local) household travel survey wins when one is loaded; otherwise the national NHTS is used. Where both exist, differences between them are a property of the metro, not a model error.",
     "has_local_survey": false,
+    "simulated_population": {
+      "population": "residents",
+      "excluded_agents": {
+        "external": 100786,
+        "freight": 82195
+      },
+      "excluded_trips": 280482
+    },
+    "simulated_population_comment": "Which simulated agents the comparison uses. A household survey describes residents only, so trucks (subpopulation \"freight\") and outside traffic (\"external\") are left out.",
     "surveys": {
       "nhts": {
         "label": "nhts 2022",
         "is_local": false,
         "survey_trips": 30462,
         "trips_per_person_survey": 2.817,
-        "trips_per_person_simulated": 2.57,
-        "trips_per_person_ratio": 0.912,
+        "trips_per_person_simulated": 2.91,
+        "trips_per_person_ratio": 1.033,
         "survey_days_per_person": 1.0,
         "mode_share": {
           "car": {
             "survey_pct": 64.09,
-            "simulated_pct": 73.98,
-            "diff_pp": 9.89
+            "simulated_pct": 69.49,
+            "diff_pp": 5.4
           },
           "ride": {
             "survey_pct": 23.28,
-            "simulated_pct": 18.5,
-            "diff_pp": -4.78
+            "simulated_pct": 21.69,
+            "diff_pp": -1.59
           },
           "walk": {
             "survey_pct": 6.82,
-            "simulated_pct": 1.26,
-            "diff_pp": -5.56
+            "simulated_pct": 1.48,
+            "diff_pp": -5.34
           },
           "school_bus": {
             "survey_pct": 2.92,
-            "simulated_pct": 5.49,
-            "diff_pp": 2.57
+            "simulated_pct": 6.44,
+            "diff_pp": 3.51
           },
           "pt": {
             "survey_pct": 1.51,
-            "simulated_pct": 0.78,
-            "diff_pp": -0.74
+            "simulated_pct": 0.91,
+            "diff_pp": -0.6
           },
           "bike": {
             "survey_pct": 0.99,
@@ -522,40 +531,40 @@
         "survey_median_km": 6.93,
         "survey_p25_km": 2.83,
         "survey_p75_km": 16.5,
-        "simulated_mean_km": 15.97,
-        "simulated_median_km": 9.33,
-        "simulated_p25_km": 3.91,
-        "simulated_p75_km": 21.6,
-        "mean_km_ratio": 1.166,
-        "median_km_ratio": 1.346,
+        "simulated_mean_km": 14.74,
+        "simulated_median_km": 8.81,
+        "simulated_p25_km": 3.75,
+        "simulated_p75_km": 20.49,
+        "mean_km_ratio": 1.076,
+        "median_km_ratio": 1.271,
         "departure_blocks": [
           {
             "block": "night",
             "hours": "0-3",
             "survey_pct": 0.46,
-            "simulated_pct": 0.48,
-            "diff_pp": 0.02
+            "simulated_pct": 0.4,
+            "diff_pp": -0.06
           },
           {
             "block": "morning",
             "hours": "4-9",
             "survey_pct": 24.45,
-            "simulated_pct": 29.77,
-            "diff_pp": 5.32
+            "simulated_pct": 30.61,
+            "diff_pp": 6.16
           },
           {
             "block": "midday",
             "hours": "10-17",
             "survey_pct": 58.47,
-            "simulated_pct": 54.29,
-            "diff_pp": -4.18
+            "simulated_pct": 54.22,
+            "diff_pp": -4.25
           },
           {
             "block": "evening",
             "hours": "18-23",
             "survey_pct": 16.61,
-            "simulated_pct": 15.44,
-            "diff_pp": -1.17
+            "simulated_pct": 14.77,
+            "diff_pp": -1.84
           }
         ]
       }

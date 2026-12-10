@@ -232,15 +232,17 @@ after this run).
 
 ### Demand against the survey (NHTS 2022)
 
+Simulated side: the residents of the region only; trucks and outside traffic are left out, as in the survey (demand check corrected on 2026-12-10).
+
 | Quantity | Simulated | NHTS 2022 | Ratio |
 |----------|----------:|----------:|------:|
-| Trips per person per day | 2.40 | 2.82 | 0.85 |
-| Median trip length (after the 1.25 network correction) | | | 0.79 |
-| Mean trip length (after the 1.25 network correction) | | | 0.73 |
-| Distance travelled per person | | | 0.62 |
-| Car share (driver) | 62.2% | 64.1% | −1.9 pp |
-| Ride share (passenger) | 16.7% | 23.3% | −6.5 pp |
-| Transit share | 9.9% | 1.5% | +8.4 pp |
+| Trips per person per day | 2.68 | 2.82 | 0.95 |
+| Median trip length (after the 1.25 network correction) | | | 0.77 |
+| Mean trip length (after the 1.25 network correction) | | | 0.71 |
+| Distance travelled per person | | | 0.68 |
+| Car share (driver) | 51.3% | 64.1% | −12.8 pp |
+| Ride share (passenger) | 21.6% | 23.3% | −1.7 pp |
+| Transit share | 12.8% | 1.5% | +11.3 pp |
 
 The survey reference is the national NHTS, not New York.
 

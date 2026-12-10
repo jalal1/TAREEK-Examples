@@ -4,8 +4,8 @@ A Tareek run for three Illinois counties around Chicago, compared against FHA
 directional traffic counts. It uses MATSim 2026.0, the HPMS road data of 2025 and the
 parameter set of the other examples, with one change for Chicago: the two demand knobs
 are **1.50** (most other examples use 1.15). A first run with the knobs at 1.15 gave a
-total of 0.754. With 1.50 the total is 0.871, and the demand is still below the NHTS
-survey (0.93 trips per person).
+total of 0.754. With 1.50 the total is 0.871, and the trips per traveller match the NHTS
+survey (1.03, residents only); the knobs give plans for 96.2% of the residents, against 72.2% who travel on a day in the survey.
 
 - **Experiment ID:** `chi_k150_06_10iter`
 - **Region:** 3 Illinois counties — Cook (`17031`), DuPage (`17043`), Lake (`17097`)
@@ -56,11 +56,8 @@ of the 34 counts were below 0.9. All runs below use the same 34 count directions
 | GEH < 5 | 27.3% | **33.3%** |
 | MAE | 311 veh/h | **284 veh/h** |
 | Night / morning / midday / evening | 0.20 / 0.71 / 0.78 / 0.83 | 0.24 / 0.82 / 0.89 / 0.98 |
-| Trips per person (NHTS ratio) | 0.91 | 0.93 |
-| Distance per person (NHTS ratio) | 0.70 | 0.73 |
 
-The knobs went up by 30% and the count total went up by 16%. The demand checks stay
-below the survey. The late evening (21-23 h) is now 1.08; it was 0.86.
+The knobs went up by 30% and the count total went up by 16%. The late evening (21-23 h) is now 1.08; it was 0.86. With the demand check corrected on 2026-12-10: residents only, trucks and outside traffic left out, the trips per traveller match the survey (1.03 of NHTS in this run), so the knobs do not add trips per traveller; they add travellers: plans for 96.2% of the residents, against 72.2% who travel on a day in the survey (the plans also include the workers who live outside the region).
 
 ### Outside traffic
 
@@ -206,15 +203,17 @@ station-hours). Values are MATSim's count comparison, the average of iterations 
 
 ### Demand against the survey (NHTS 2022)
 
+Simulated side: the residents of the region only; trucks and outside traffic are left out, as in the survey (demand check corrected on 2026-12-10).
+
 | Quantity | Simulated | NHTS 2022 | Ratio |
 |----------|----------:|----------:|------:|
-| Trips per person per day | 2.61 | 2.82 | 0.93 |
-| Median trip length (after the 1.25 network correction) | | | 0.89 |
-| Mean trip length (after the 1.25 network correction) | | | 0.79 |
-| Distance travelled per person | | | 0.73 |
-| Car share (driver) | 70.4% | 64.1% | +6.3 pp |
-| Ride share (passenger) | 16.8% | 23.3% | −6.5 pp |
-| Transit share | 6.1% | 1.5% | +4.6 pp |
+| Trips per person per day | 2.91 | 2.82 | 1.03 |
+| Median trip length (after the 1.25 network correction) | | | 0.88 |
+| Mean trip length (after the 1.25 network correction) | | | 0.77 |
+| Distance travelled per person | | | 0.80 |
+| Car share (driver) | 64.9% | 64.1% | +0.8 pp |
+| Ride share (passenger) | 19.9% | 23.3% | −3.3 pp |
+| Transit share | 7.2% | 1.5% | +5.7 pp |
 
 The survey reference is the national NHTS. Chicago has more transit than the national
 mean (ACS 2023: 12.9% of commuters use transit in the three counties).
@@ -229,8 +228,8 @@ mean (ACS 2023: 12.9% of commuters use transit in the three counties).
 - 7 of the 34 counts are above 1.1, 6 are between 0.9 and 1.1, and 21 are below 0.9.
   The middle 80% of the counts are between 0.43 and 1.33.
 - The lowest counts are station `001530` (0.22-0.29) and station `001190` (0.41-0.43).
-- The trips are short: the mean trip length is 0.79 of the survey after the network
-  correction, so the distance per person is 0.73 of the survey.
+- The trips are short: the mean trip length is 0.77 of the survey after the network
+  correction, so the distance per person is 0.80 of the survey (residents only).
 - More figures are in [`evaluation/`](evaluation/). The full set, with captions, is in
   [`report.html`](https://jalal1.github.io/TAREEK-Examples/chicago-20261203/report.html).
 

@@ -45,7 +45,7 @@ rail seeds (from the ACS commute shares).
 | Count total (sim/obs) | 0.916 | **0.914** |
 | Per-station ratio CV | 0.756 | 0.759 |
 | Correlation | 0.849 | 0.846 |
-| Trips per person (NHTS ratio) | 0.885 | 0.885 |
+| Trips per person (NHTS ratio) | 1.029 | 1.029 |
 
 The two runs differ only in the campaign settings: the threads and heap and the GTFS feed age (both runs use a 10% sample and MATSim 2026). The level and the spread stay the same.
 
@@ -199,14 +199,16 @@ Simulated against observed link volumes at **42 directional counts** (28 count s
 
 ### Demand against the survey (NHTS 2022)
 
+Simulated side: the residents of the region only; trucks and outside traffic are left out, as in the survey (demand check corrected on 2026-12-10).
+
 | Quantity | Simulated | NHTS 2022 | Ratio |
 |----------|----------:|----------:|------:|
-| Trips per person per day | 2.49 | 2.82 | 0.89 |
-| Mean trip length (km) | 14.4 | 13.7 | 1.05 |
-| Median trip length (km) | 8.9 | 6.9 | 1.28 |
-| Car share (driver) | 74.3% | 64.1% | +10.2 pp |
-| Ride share (passenger) | 16.2% | 23.3% | -7.1 pp |
-| Transit share | 3.0% | 1.5% | +1.5 pp |
+| Trips per person per day | 2.90 | 2.82 | 1.03 |
+| Mean trip length (km) | 13.6 | 13.7 | 0.99 |
+| Median trip length (km) | 8.4 | 6.9 | 1.21 |
+| Car share (driver) | 65.7% | 64.1% | +1.6 pp |
+| Ride share (passenger) | 21.6% | 23.3% | -1.7 pp |
+| Transit share | 4.1% | 1.5% | +2.6 pp |
 
 ### Where the error is
 

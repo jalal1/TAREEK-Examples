@@ -45,7 +45,7 @@ rail seeds (from the ACS commute shares).
 | Count total (sim/obs) | 0.811 | **0.808** |
 | Per-station ratio CV | 0.292 | 0.293 |
 | Correlation | 0.827 | 0.830 |
-| Trips per person (NHTS ratio) | 0.913 | 0.912 |
+| Trips per person (NHTS ratio) | 1.033 | 1.033 |
 
 The two runs differ only in the campaign settings: the sample (8% to 10%), the threads and heap and the GTFS feed age. The level and the spread stay the same.
 
@@ -199,14 +199,16 @@ Simulated against observed link volumes at **18 directional counts** (9 count si
 
 ### Demand against the survey (NHTS 2022)
 
+Simulated side: the residents of the region only; trucks and outside traffic are left out, as in the survey (demand check corrected on 2026-12-10).
+
 | Quantity | Simulated | NHTS 2022 | Ratio |
 |----------|----------:|----------:|------:|
-| Trips per person per day | 2.57 | 2.82 | 0.91 |
-| Mean trip length (km) | 16.0 | 13.7 | 1.17 |
-| Median trip length (km) | 9.3 | 6.9 | 1.35 |
-| Car share (driver) | 74.0% | 64.1% | +9.9 pp |
-| Ride share (passenger) | 18.5% | 23.3% | -4.8 pp |
-| Transit share | 0.8% | 1.5% | -0.7 pp |
+| Trips per person per day | 2.91 | 2.82 | 1.03 |
+| Mean trip length (km) | 14.7 | 13.7 | 1.08 |
+| Median trip length (km) | 8.8 | 6.9 | 1.27 |
+| Car share (driver) | 69.5% | 64.1% | +5.4 pp |
+| Ride share (passenger) | 21.7% | 23.3% | -1.6 pp |
+| Transit share | 0.9% | 1.5% | -0.6 pp |
 
 ### Where the error is
 
@@ -218,7 +220,7 @@ Simulated against observed link volumes at **18 directional counts** (9 count si
 - 3 of the 18 counts are above 1.1, 3 are between 0.9 and 1.1, and 12 are below 0.9.
   The middle 80% of the counts are between 0.44 and 1.10.
 - The lowest counts: `S3 dir7` (0.38), `S3 dir3` (0.44), `A226 dir1` (0.47), `A125 dir3` (0.55). The highest: `S157 dir3` (1.19), `S258 dir1` (1.13), `S258 dir5` (1.10).
-- **The total is just above the bar (0.808)**, and the demand is below the NHTS survey, as in the example of 2026-12-02. Houston has only 18 count stations, so each station weighs much in the totals.
+- **The total is just above the bar (0.808)**, and the trips per traveller match the NHTS survey (1.03, residents only); the knobs give plans for 90.6% of the residents, against 72.0% who travel on a day in the survey. Houston has only 18 count stations, so each station weighs much in the totals.
 - **The night is low (0.17)**, as in all regions, and the morning (0.77) and evening (0.77) are below the midday (0.90).
 - More figures are in [`evaluation/`](evaluation/). The full set, with captions, is in
   [`report.html`](https://jalal1.github.io/TAREEK-Examples/houston-20261209/report.html).

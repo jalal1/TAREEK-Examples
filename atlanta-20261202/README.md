@@ -198,15 +198,17 @@ the late evening is low here (0.69-0.79 from 19 h).
 
 ### Demand against the survey (NHTS 2022)
 
+Simulated side: the residents of the region only; trucks and outside traffic are left out, as in the survey (demand check corrected on 2026-12-10).
+
 | Quantity | Simulated | NHTS 2022 | Ratio |
 |----------|----------:|----------:|------:|
-| Trips per person per day | 2.36 | 2.82 | 0.84 |
-| Median trip length (after the 1.25 network correction) | | | 1.07 |
-| Mean trip length (after the 1.25 network correction) | | | 0.85 |
-| Distance travelled per person | | | 0.71 |
-| Car share (driver) | 79.5% | 64.1% | +15.4 pp |
-| Ride share (passenger) | 14.4% | 23.3% | −8.9 pp |
-| Transit share | 0.6% | 1.5% | −0.9 pp |
+| Trips per person per day | 2.91 | 2.82 | 1.03 |
+| Median trip length (after the 1.25 network correction) | | | 1.01 |
+| Mean trip length (after the 1.25 network correction) | | | 0.81 |
+| Distance travelled per person | | | 0.83 |
+| Car share (driver) | 68.2% | 64.1% | +4.1 pp |
+| Ride share (passenger) | 22.4% | 23.3% | −0.9 pp |
+| Transit share | 1.0% | 1.5% | −0.5 pp |
 
 ### Where the error is
 

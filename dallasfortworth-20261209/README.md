@@ -6,8 +6,8 @@ same machine, the same sample (10%) and the same fixed settings, so that the reg
 can be compared with each other. Only the demand knobs, the counties and the transit
 seeds change from region to region. For Dallas-Fort Worth the two demand knobs are
 **1.90**. With the knobs at 1.15 and 1.50 the totals were 0.633 and 0.741 (8% runs,
-see below). With 1.90 the total is **0.847**, and the trips per person are still
-below the NHTS survey (0.94).
+see below). With 1.90 the total is **0.847**. The trips per traveller match the NHTS
+survey (1.04, residents only); the knobs give plans for 118% of the residents, against 73.4% who travel on a day in the survey (the plans also include the workers who live outside the region).
 
 - **Experiment ID:** `dfw_p10_k190_10iter`
 - **Region:** Dallas, Tarrant, Collin and Denton counties, Texas (`48113`, `48439`, `48085`, `48121`)
@@ -80,11 +80,8 @@ campaign, at an 8% sample on a 16-CPU server:
 | Agents | | 664,223 | 976,311 |
 | Count total (sim/obs) | 0.633 | 0.741 | **0.847** |
 | Per-station ratio CV | 0.264 | 0.239 | 0.217 |
-| Trips per person (NHTS ratio) | | 0.92 | 0.94 |
 
-From 1.15 to 1.90 the knobs went up by 65% and the count total went up by 34%. The
-trips per person stay below the survey, so the demand is not larger than the survey
-supports.
+From 1.15 to 1.90 the knobs went up by 65% and the count total went up by 34%. With the demand check corrected on 2026-12-10: residents only, trucks and outside traffic left out, the trips per traveller match the survey (1.04 of NHTS in this run), so the knobs do not add trips per traveller; they add travellers: plans for 118% of the residents, against 73.4% who travel on a day in the survey (the plans also include the workers who live outside the region).
 
 ### Outside traffic
 
@@ -225,14 +222,16 @@ Simulated against observed link volumes at **32 directional counts** (16 count s
 
 ### Demand against the survey (NHTS 2022)
 
+Simulated side: the residents of the region only; trucks and outside traffic are left out, as in the survey (demand check corrected on 2026-12-10).
+
 | Quantity | Simulated | NHTS 2022 | Ratio |
 |----------|----------:|----------:|------:|
-| Trips per person per day | 2.65 | 2.82 | 0.94 |
-| Mean trip length (km) | 15.5 | 13.7 | 1.13 |
-| Median trip length (km) | 9.2 | 6.9 | 1.33 |
-| Car share (driver) | 74.5% | 64.1% | +10.4 pp |
-| Ride share (passenger) | 18.3% | 23.3% | −4.9 pp |
-| Transit share | 1.0% | 1.5% | −0.5 pp |
+| Trips per person per day | 2.93 | 2.82 | 1.04 |
+| Mean trip length (km) | 14.8 | 13.7 | 1.08 |
+| Median trip length (km) | 8.9 | 6.9 | 1.29 |
+| Car share (driver) | 71.6% | 64.1% | +7.5 pp |
+| Ride share (passenger) | 20.4% | 23.3% | -2.9 pp |
+| Transit share | 1.2% | 1.5% | -0.4 pp |
 
 ### Where the error is
 

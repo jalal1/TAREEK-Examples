@@ -199,14 +199,16 @@ Simulated against observed link volumes at **43 directional counts** (22 count s
 
 ### Demand against the survey (NHTS 2022)
 
+Simulated side: the residents of the region only; trucks and outside traffic are left out, as in the survey (demand check corrected on 2026-12-10).
+
 | Quantity | Simulated | NHTS 2022 | Ratio |
 |----------|----------:|----------:|------:|
-| Trips per person per day | 2.51 | 2.82 | 0.89 |
-| Mean trip length (km) | 14.6 | 13.7 | 1.07 |
-| Median trip length (km) | 8.9 | 6.9 | 1.29 |
-| Car share (driver) | 72.7% | 64.1% | +8.6 pp |
-| Ride share (passenger) | 18.0% | 23.3% | -5.3 pp |
-| Transit share | 2.8% | 1.5% | +1.3 pp |
+| Trips per person per day | 2.92 | 2.82 | 1.04 |
+| Mean trip length (km) | 14.0 | 13.7 | 1.02 |
+| Median trip length (km) | 8.6 | 6.9 | 1.24 |
+| Car share (driver) | 67.7% | 64.1% | +3.6 pp |
+| Ride share (passenger) | 21.3% | 23.3% | -2.0 pp |
+| Transit share | 3.3% | 1.5% | +1.8 pp |
 
 ### Where the error is
 

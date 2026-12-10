@@ -286,6 +286,7 @@ figure.zoomable:target a.zoom-out {
 <li><strong>nhts 2022</strong> (national survey, 30,462 trips)</li>
 </ul>
 <p>No local household travel survey is loaded for this region. A metro-specific survey would be the better reference — add one to <code>data.surveys</code> with <code>weight &gt; 0</code>.</p>
+<p>The simulated side is the <strong>residents</strong> of the region only, as in the survey: 106,160 outside-traffic agents and 22,934 trucks are left out.</p>
 <div class="glossary">
 <p><strong>NHTS</strong> — The National Household Travel Survey, a federal survey of US household travel. It describes the country as a whole, not any one metro.</p>
 </div>
@@ -326,27 +327,27 @@ figure.zoomable:target a.zoom-out {
 <tbody>
 <tr>
 <td>Trips per person per day</td>
-<td style="text-align: right;">2.40</td>
-<td style="text-align: right;"><strong>0.85</strong></td>
+<td style="text-align: right;">2.68</td>
+<td style="text-align: right;"><strong>0.95</strong></td>
 </tr>
 <tr>
 <td>Trip length, median km</td>
-<td style="text-align: right;">6.88</td>
-<td style="text-align: right;"><strong>0.99</strong></td>
+<td style="text-align: right;">6.66</td>
+<td style="text-align: right;"><strong>0.96</strong></td>
 </tr>
 <tr>
 <td>Trip length, mean km</td>
-<td style="text-align: right;">12.52</td>
-<td style="text-align: right;"><strong>0.91</strong></td>
+<td style="text-align: right;">12.16</td>
+<td style="text-align: right;"><strong>0.89</strong></td>
 </tr>
 </tbody>
 </table>
 <p>The two sides measure distance differently: the simulated figure is distance travelled along the network, the survey figure is the distance the survey itself records. A trip of the correct length therefore reads about 1.25x on this table. The row below divides the ratios by 1.25 before comparing them with the band.</p>
 <ul>
-<li><strong>Trips per person: 0.85</strong> — below the ±10% band.</li>
-<li><strong>Median trip length: 0.99 raw, 0.79 after the distance correction</strong> — below the ±10% band.</li>
-<li><strong>Mean trip length: 0.91 raw, 0.73 after the distance correction</strong> — below the ±10% band.</li>
-<li><strong>Distance travelled per person: 0.62</strong> — trips per person multiplied by the corrected mean length.</li>
+<li><strong>Trips per person: 0.95</strong> — within the ±10% band.</li>
+<li><strong>Median trip length: 0.96 raw, 0.77 after the distance correction</strong> — below the ±10% band.</li>
+<li><strong>Mean trip length: 0.89 raw, 0.71 after the distance correction</strong> — below the ±10% band.</li>
+<li><strong>Distance travelled per person: 0.68</strong> — trips per person multiplied by the corrected mean length.</li>
 </ul>
 <h3>Mode share</h3>
 <p>Every transit sub-mode is <code>pt</code> on both sides — MATSim writes only <code>pt</code>, so each survey is collapsed the same way.</p>
@@ -362,33 +363,33 @@ figure.zoomable:target a.zoom-out {
 <tbody>
 <tr>
 <td>car</td>
-<td style="text-align: right;">62.24</td>
+<td style="text-align: right;">51.27</td>
 <td style="text-align: right;">64.09</td>
-<td style="text-align: right;"><strong>-1.85</strong></td>
+<td style="text-align: right;"><strong>-12.82</strong> ⚠</td>
 </tr>
 <tr>
 <td>ride</td>
-<td style="text-align: right;">16.74</td>
+<td style="text-align: right;">21.60</td>
 <td style="text-align: right;">23.28</td>
-<td style="text-align: right;"><strong>-6.54</strong> ⚠</td>
+<td style="text-align: right;"><strong>-1.67</strong></td>
 </tr>
 <tr>
 <td>walk</td>
-<td style="text-align: right;">6.31</td>
+<td style="text-align: right;">8.15</td>
 <td style="text-align: right;">6.82</td>
-<td style="text-align: right;"><strong>-0.50</strong></td>
+<td style="text-align: right;"><strong>1.33</strong></td>
 </tr>
 <tr>
 <td>school_bus</td>
-<td style="text-align: right;">4.79</td>
+<td style="text-align: right;">6.18</td>
 <td style="text-align: right;">2.92</td>
-<td style="text-align: right;"><strong>1.87</strong></td>
+<td style="text-align: right;"><strong>3.26</strong> ⚠</td>
 </tr>
 <tr>
 <td>pt</td>
-<td style="text-align: right;">9.92</td>
+<td style="text-align: right;">12.81</td>
 <td style="text-align: right;">1.51</td>
-<td style="text-align: right;"><strong>8.41</strong> ⚠</td>
+<td style="text-align: right;"><strong>11.29</strong> ⚠</td>
 </tr>
 <tr>
 <td>bike</td>
@@ -419,30 +420,30 @@ figure.zoomable:target a.zoom-out {
 <tr>
 <td>night</td>
 <td>0-3</td>
-<td style="text-align: right;">0.43</td>
+<td style="text-align: right;">0.45</td>
 <td style="text-align: right;">0.46</td>
-<td style="text-align: right;"><strong>-0.03</strong></td>
+<td style="text-align: right;"><strong>-0.01</strong></td>
 </tr>
 <tr>
 <td>morning</td>
 <td>4-9</td>
-<td style="text-align: right;">30.95</td>
+<td style="text-align: right;">32.30</td>
 <td style="text-align: right;">24.45</td>
-<td style="text-align: right;"><strong>6.50</strong></td>
+<td style="text-align: right;"><strong>7.85</strong></td>
 </tr>
 <tr>
 <td>midday</td>
 <td>10-17</td>
-<td style="text-align: right;">52.05</td>
+<td style="text-align: right;">50.85</td>
 <td style="text-align: right;">58.47</td>
-<td style="text-align: right;"><strong>-6.42</strong></td>
+<td style="text-align: right;"><strong>-7.62</strong></td>
 </tr>
 <tr>
 <td>evening</td>
 <td>18-23</td>
-<td style="text-align: right;">16.56</td>
+<td style="text-align: right;">16.42</td>
 <td style="text-align: right;">16.61</td>
-<td style="text-align: right;"><strong>-0.05</strong></td>
+<td style="text-align: right;"><strong>-0.19</strong></td>
 </tr>
 </tbody>
 </table>
@@ -711,7 +712,7 @@ figure.zoomable:target a.zoom-out {
 </tr>
 <tr>
 <td>Share of all agents (%)</td>
-<td style="text-align: right;">7.31</td>
+<td style="text-align: right;">5.46</td>
 </tr>
 <tr>
 <td>E→I (enter and stop)</td>

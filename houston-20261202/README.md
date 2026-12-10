@@ -5,7 +5,7 @@ MATSim 2026.0, the HPMS road data of 2025 and the parameter set of the other exa
 (for example [Denver](../denver-20261209/) and [Seattle](../seattle-20261209/)),
 with one change for Houston: the two demand knobs are **1.45** (Los Angeles, Chicago and
 Phoenix use 1.50; the other examples use 1.15). A first run with the knobs at 1.15 gave a total of 0.743. With 1.45 the total is
-0.863 (0.811 with the count set of 2026-12-03, see below), and the demand is still below the NHTS survey (0.91 trips per person).
+0.863 (0.811 with the count set of 2026-12-03, see below), and the trips per traveller match the NHTS survey (1.03, residents only); the knobs give plans for 90.5% of the residents, against 72.0% who travel on a day in the survey.
 
 - **Experiment ID:** `hou_k145_08_10iter`
 - **Region:** Harris, Fort Bend and Montgomery counties, Texas (`48201`, `48157`, `48339`)
@@ -52,8 +52,7 @@ python scripts/experiment_report.py experiments/<experiment-id> --no-pdf --link-
 
 The knobs scale the work and non-work plans to correct for the trips that the survey
 does not record. With 1.15 the count total was 0.743, and all time blocks were low
-(morning 0.71, midday 0.84, evening 0.68), and the trips per person were below the
-survey (0.89). With 1.45:
+(morning 0.71, midday 0.84, evening 0.68). With 1.45:
 
 | | Knobs 1.15 | Knobs 1.45 |
 |---|---:|---:|
@@ -61,11 +60,8 @@ survey (0.89). With 1.45:
 | Count total (sim/obs) | 0.743 | **0.863** |
 | Per-station ratio CV | 0.50 | 0.48 |
 | Morning / midday / evening | 0.71 / 0.84 / 0.68 | 0.81 / 0.96 / 0.83 |
-| Trips per person (NHTS ratio) | 0.89 | 0.91 |
-| Distance per person (NHTS ratio) | | 0.85 |
 
-The knobs went up by 26% and the count total went up by 16%. The demand checks stay
-below the survey, so the demand is not larger than the survey supports.
+The knobs went up by 26% and the count total went up by 16%. With the demand check corrected on 2026-12-10: residents only, trucks and outside traffic left out, the trips per traveller match the survey (1.03 of NHTS in this run), so the knobs do not add trips per traveller; they add travellers: plans for 90.5% of the residents, against 72.0% who travel on a day in the survey (the plans also include the workers who live outside the region).
 
 ### Outside traffic
 
@@ -218,15 +214,17 @@ At iteration 10 alone (from its events) the total is 0.95, and 0.88 without the 
 
 ### Demand against the survey (NHTS 2022)
 
+Simulated side: the residents of the region only; trucks and outside traffic are left out, as in the survey (demand check corrected on 2026-12-10).
+
 | Quantity | Simulated | NHTS 2022 | Ratio |
 |----------|----------:|----------:|------:|
-| Trips per person per day | 2.57 | 2.82 | 0.91 |
-| Median trip length (after the 1.25 network correction) | | | 1.08 |
-| Mean trip length (after the 1.25 network correction) | | | 0.93 |
-| Distance travelled per person | | | 0.85 |
-| Car share (driver) | 74.0% | 64.1% | +9.9 pp |
-| Ride share (passenger) | 18.5% | 23.3% | −4.8 pp |
-| Transit share | 0.7% | 1.5% | −0.8 pp |
+| Trips per person per day | 2.91 | 2.82 | 1.03 |
+| Median trip length (after the 1.25 network correction) | | | 1.02 |
+| Mean trip length (after the 1.25 network correction) | | | 0.86 |
+| Distance travelled per person | | | 0.89 |
+| Car share (driver) | 69.5% | 64.1% | +5.5 pp |
+| Ride share (passenger) | 21.7% | 23.3% | −1.6 pp |
+| Transit share | 0.9% | 1.5% | −0.7 pp |
 
 ### Where the error is
 

@@ -4,7 +4,7 @@ A Tareek run for Atlanta, compared against FHA directional traffic counts.
 It is a run of the **paper campaign**: every region runs again on the same machine,
 with the same sample (10%) and the same fixed settings, so that the regions can be
 compared with each other. Only the demand knobs, the counties and the transit seeds
-change from region to region. For Atlanta the two demand knobs are **1.50** (as in Los Angeles, Chicago and Phoenix). A first campaign run with the knobs at 1.15 gave a total of 0.762, low at all times of the day, with the trips per person at 0.84 of the survey. With 1.50 the total is **0.889**, and the trips per person are still below the survey (0.86).
+change from region to region. For Atlanta the two demand knobs are **1.50** (as in Los Angeles, Chicago and Phoenix). A first campaign run with the knobs at 1.15 gave a total of 0.762, low at all times of the day. With 1.50 the total is **0.889**. With the demand check corrected on 2026-12-10: residents only, trucks and outside traffic left out, the trips per traveller match the survey (1.04 of NHTS), so the knobs do not add trips per traveller; they add travellers: plans for 92.6% of the residents, against 72.3% who travel on a day in the survey (the plans also include the workers who live outside the region).
 
 The example [atlanta-20261202](../atlanta-20261202/) is the run of the same region before the
 campaign (12% sample, 16-CPU server). It stays in this repository.
@@ -45,7 +45,7 @@ rail seeds (from the ACS commute shares).
 | Count total (sim/obs) | 0.761 | **0.889** |
 | Per-station ratio CV | 0.294 | 0.282 |
 | Correlation | 0.927 | 0.934 |
-| Trips per person (NHTS ratio) | 0.837 | 0.863 |
+| Trips per person (NHTS ratio) | 1.032 | 1.038 |
 
 Besides the knobs (1.15 to 1.50), the two runs differ only in the campaign settings: the sample (12% to 10%), the threads and heap, and the GTFS feed age. The campaign run with the knobs at 1.15 (`atl_p10_k115_10iter`) gave 0.762, CV 0.302, correlation 0.922: the same level as the example at 12%.
 
@@ -199,14 +199,16 @@ Simulated against observed link volumes at **69 directional counts** (36 count s
 
 ### Demand against the survey (NHTS 2022)
 
+Simulated side: the residents of the region only; trucks and outside traffic are left out, as in the survey (demand check corrected on 2026-12-10).
+
 | Quantity | Simulated | NHTS 2022 | Ratio |
 |----------|----------:|----------:|------:|
-| Trips per person per day | 2.43 | 2.82 | 0.86 |
-| Mean trip length (km) | 14.8 | 13.7 | 1.08 |
-| Median trip length (km) | 9.4 | 6.9 | 1.35 |
-| Car share (driver) | 78.9% | 64.1% | +14.8 pp |
-| Ride share (passenger) | 15.0% | 23.3% | -8.2 pp |
-| Transit share | 0.9% | 1.5% | -0.7 pp |
+| Trips per person per day | 2.92 | 2.82 | 1.04 |
+| Mean trip length (km) | 14.2 | 13.7 | 1.04 |
+| Median trip length (km) | 9.0 | 6.9 | 1.29 |
+| Car share (driver) | 69.5% | 64.1% | +5.5 pp |
+| Ride share (passenger) | 21.7% | 23.3% | -1.6 pp |
+| Transit share | 1.2% | 1.5% | -0.3 pp |
 
 ### Where the error is
 

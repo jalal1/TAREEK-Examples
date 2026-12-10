@@ -6,7 +6,7 @@ of the other examples, with one change for Los Angeles: the two demand knobs are
 **1.50** (most other examples use 1.15). A first run with the knobs at 1.15 gave a total
 of 0.755. With 1.50 the total is 0.861 (0.825 with the count set of
 2026-12-03, see below), the spread between the stations stays the same,
-and the demand is still below the NHTS survey (0.88 trips per person).
+and the trips per traveller match the NHTS survey (1.03, residents only); the knobs give plans for 95.7% of the residents, against 72.3% who travel on a day in the survey.
 
 - **Experiment ID:** `la_k150_025_10iter`
 - **Region:** 2 California counties — Los Angeles (`06037`), Orange (`06059`)
@@ -212,18 +212,17 @@ volume at the count stations (iteration 10); the car traffic alone is 0.12 of th
 ### Why the demand knobs are 1.50
 
 The knobs scale the work and non-work plans to correct for the trips that the survey
-does not record. With 1.15 the count total was 0.755, all time blocks were low, and the
-trips per person were below the survey (0.85). All runs below use the same 35 count
+does not record. With 1.15 the count total was 0.755 and all time blocks were low. All runs below use the same 35 count
 directions.
 
-| Run | Knobs (work / non-work) | Sample | Total | CV | Trips per person (NHTS ratio) |
-|-----|------------------------|-------:|------:|---:|---:|
-| 2026-10-06 (old example) | 1.1 / 2.0 | 10% | 0.935 | 0.491 | |
-| first run of 2026-12-02 | 1.15 / 1.15 | 2.5% | 0.755 | 0.353 | 0.85 |
-| this run | 1.50 / 1.50 | 2.5% | **0.861** | **0.350** | 0.88 |
+| Run | Knobs (work / non-work) | Sample | Total | CV |
+|-----|------------------------|-------:|------:|---:|
+| 2026-10-06 (old example) | 1.1 / 2.0 | 10% | 0.935 | 0.491 |
+| first run of 2026-12-02 | 1.15 / 1.15 | 2.5% | 0.755 | 0.353 |
+| this run | 1.50 / 1.50 | 2.5% | **0.861** | **0.350** |
 
 The knobs went up by 30% and the count total went up by 14%. The spread between the
-stations stays the same. The demand checks stay below the survey.
+stations stays the same. With the demand check corrected on 2026-12-10: residents only, trucks and outside traffic left out, the trips per traveller match the survey (1.03 of NHTS in this run), so the knobs do not add trips per traveller; they add travellers: plans for 95.7% of the residents, against 72.3% who travel on a day in the survey (the plans also include the workers who live outside the region).
 
 The table uses the count set of the run. With the count set of 2026-12-03 (three
 freeway counts, `077210` and `126590`, are no longer split over a parallel link; 32
@@ -231,15 +230,17 @@ count directions) this run has a total of 0.825 and a CV of 0.334.
 
 ### Demand against the survey (NHTS 2022)
 
+Simulated side: the residents of the region only; trucks and outside traffic are left out, as in the survey (demand check corrected on 2026-12-10).
+
 | Quantity | Simulated | NHTS 2022 | Ratio |
 |----------|----------:|----------:|------:|
-| Trips per person per day | 2.48 | 2.82 | 0.88 |
-| Median trip length (after the 1.25 network correction) | | | 0.97 |
-| Mean trip length (after the 1.25 network correction) | | | 0.85 |
-| Distance travelled per person | | | 0.75 |
-| Car share (driver) | 72.7% | 64.1% | +8.6 pp |
-| Ride share (passenger) | 18.2% | 23.3% | −5.1 pp |
-| Transit share | 2.4% | 1.5% | +0.9 pp |
+| Trips per person per day | 2.91 | 2.82 | 1.03 |
+| Median trip length (after the 1.25 network correction) | | | 0.92 |
+| Mean trip length (after the 1.25 network correction) | | | 0.81 |
+| Distance travelled per person | | | 0.84 |
+| Car share (driver) | 68.5% | 64.1% | +4.4 pp |
+| Ride share (passenger) | 21.1% | 23.3% | −2.2 pp |
+| Transit share | 2.8% | 1.5% | +1.3 pp |
 | Walk share | 2.0% | 6.8% | −4.8 pp |
 
 ### Where the error is
@@ -253,7 +254,7 @@ count directions) this run has a total of 0.825 and a CV of 0.334.
 - The middle 80% of the counts are between 0.51 and 1.28.
 - The lowest counts are station `071280` (0.33-0.44) and station `129010` (0.44-0.51).
 - Without the trucks, the iteration-10 total is 0.83. The car demand is still the low
-  part: 2.48 trips per person against 2.82 in the NHTS.
+  part.
 - More figures are in [`evaluation/`](evaluation/). The full set, with captions, is in
   [`report.html`](https://jalal1.github.io/TAREEK-Examples/losangeles-20261202/report.html).
 

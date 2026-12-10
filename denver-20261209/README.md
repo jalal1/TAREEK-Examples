@@ -4,7 +4,7 @@ A Tareek run for Denver, compared against FHA directional traffic counts.
 It is a run of the **paper campaign**: every region runs again on the same machine,
 with the same sample (10%) and the same fixed settings, so that the regions can be
 compared with each other. Only the demand knobs, the counties and the transit seeds
-change from region to region. Denver keeps the knobs of its example, **1.15**. The total is **0.802** with a sample of 10% (the example at 15% gave 0.785). This is just at the lower end of the 0.8-1.1 range used for the examples; the trips per person are 0.89 of the survey, so higher knobs would still be inside what the survey supports.
+change from region to region. Denver keeps the knobs of its example, **1.15**. The total is **0.802** with a sample of 10% (the example at 15% gave 0.785). This is just at the lower end of the 0.8-1.1 range used for the examples; the trips per traveller match the survey (1.04 of NHTS, residents only), and the plans cover 75.7% of the residents against 73.2% who travel on a day in the survey.
 
 The run of the same region before the campaign was the example `denver-20261201`
 (15% sample, 16-CPU server). This run replaces it; the old folder is in the git history of this repository.
@@ -199,14 +199,16 @@ Simulated against observed link volumes at **46 directional counts** (23 count s
 
 ### Demand against the survey (NHTS 2022)
 
+Simulated side: the residents of the region only; trucks and outside traffic are left out, as in the survey (demand check corrected on 2026-12-10).
+
 | Quantity | Simulated | NHTS 2022 | Ratio |
 |----------|----------:|----------:|------:|
-| Trips per person per day | 2.50 | 2.82 | 0.89 |
-| Mean trip length (km) | 13.4 | 13.7 | 0.98 |
-| Median trip length (km) | 8.4 | 6.9 | 1.21 |
-| Car share (driver) | 76.4% | 64.1% | +12.3 pp |
-| Ride share (passenger) | 16.3% | 23.3% | -7.0 pp |
-| Transit share | 1.4% | 1.5% | -0.1 pp |
+| Trips per person per day | 2.92 | 2.82 | 1.03 |
+| Mean trip length (km) | 13.3 | 13.7 | 0.97 |
+| Median trip length (km) | 8.2 | 6.9 | 1.19 |
+| Car share (driver) | 69.0% | 64.1% | +4.9 pp |
+| Ride share (passenger) | 21.4% | 23.3% | -1.9 pp |
+| Transit share | 1.8% | 1.5% | +0.3 pp |
 
 ### Where the error is
 
