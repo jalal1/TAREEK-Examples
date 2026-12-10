@@ -1,0 +1,155 @@
+{
+  "source_requested": "auto",
+  "source_used": "lodes_od",
+  "fallback_reason": null,
+  "geo_level": "block_group",
+  "lodes": {
+    "year": 2023,
+    "version": "LODES8",
+    "job_type": "JT00",
+    "segment": "S000",
+    "states": [
+      "06"
+    ],
+    "files": {
+      "ca_main": 16241068,
+      "ca_aux": 218642
+    },
+    "aux_sourced_ii": 0,
+    "aux_sourced_ii_share": 0.0
+  },
+  "flows": {
+    "internal_ii": 5321627,
+    "outbound_ie": 727455,
+    "inbound_ei": 1267008,
+    "internal_share": 0.8797,
+    "job_side_share": 0.8077,
+    "two_sided_share": 0.7274
+  },
+  "matrix": {
+    "rows": 8630,
+    "cols": 8631,
+    "nonzero_pairs": 3066109,
+    "density": 0.041164,
+    "total_trips": 5321626.999999984,
+    "zero_rows": 0,
+    "zero_cols": 0,
+    "residents_in_zero_rows": 0,
+    "jobs_in_zero_cols": 0
+  },
+  "comparison_to_gravity_base": {
+    "gravity_total": 6099744.0,
+    "ratio": 0.8724,
+    "agent_delta_pct": -12.76,
+    "observed_ii_total": 5321627,
+    "observed_vs_gravity_ratio": 0.8724,
+    "implied_agent_delta_pct": -12.76,
+    "internal_share": 0.8797412566072009
+  },
+  "survey_blend": {
+    "branch": "blended",
+    "alpha_configured": 0.1,
+    "alpha_effective": 0.1,
+    "cells_changed": 623978,
+    "effective_no_op": false
+  },
+  "trip_length": {
+    "mean_km": 16.12,
+    "median_km": 11.25,
+    "p25_km": 4.37,
+    "p75_km": 22.78,
+    "intrazonal_share": 0.0162
+  },
+  "boundary": {
+    "policy": "drop",
+    "outbound_ie": 727455,
+    "inbound_ei": 1267008,
+    "internal_share": 0.8797412566072009,
+    "dropped_ie": 727455.0,
+    "dropped_ei": 1267008.0,
+    "anchored_total": 0
+  },
+  "demand_coverage": {
+    "scaling_factor": 0.1,
+    "work_scaling_multiplier": 1.5,
+    "compensation_applied": false,
+    "note": "agent drop kept deliberately: observed flows give a work trip only to residents who work in-region, so the gravity model's extra agents were invented \u2014 see design.md \u00a72"
+  },
+  "runtime_seconds": {
+    "observed_od_load": 37.94,
+    "blend": 7.62
+  },
+  "reconciliation": {
+    "matrix_total": 5321627.0,
+    "direct_aggregation_total": 5321627.0,
+    "internal_ii_total": 5321627.0,
+    "anchored_total": 0.0,
+    "delta": 0.0,
+    "tolerance": 5321.6,
+    "within_tolerance": true,
+    "aux_sourced_ii": 0
+  },
+  "distance_calibration": {
+    "applied": true,
+    "bands_km_beeline": [
+      "0-2",
+      "2-5",
+      "5-10",
+      "10-15",
+      "15-20",
+      "20-30",
+      "30-40",
+      "40-60",
+      "60+"
+    ],
+    "lodes_share": {
+      "0-2": 0.0708,
+      "2-5": 0.1075,
+      "5-10": 0.1861,
+      "10-15": 0.1643,
+      "15-20": 0.1253,
+      "20-30": 0.1484,
+      "30-40": 0.0778,
+      "40-60": 0.0759,
+      "60+": 0.044
+    },
+    "survey_share": {
+      "0-2": 0.0815,
+      "2-5": 0.2202,
+      "5-10": 0.1669,
+      "10-15": 0.1303,
+      "15-20": 0.0998,
+      "20-30": 0.1574,
+      "30-40": 0.0661,
+      "40-60": 0.0563,
+      "60+": 0.0216
+    },
+    "calibrated_share": {
+      "0-2": 0.0806,
+      "2-5": 0.2182,
+      "5-10": 0.1663,
+      "10-15": 0.1302,
+      "15-20": 0.0999,
+      "20-30": 0.1582,
+      "30-40": 0.0668,
+      "40-60": 0.0574,
+      "60+": 0.0224
+    },
+    "mean_beeline_km_before": 19.4,
+    "mean_beeline_km_after": 16.12,
+    "total_trips": 5321627.0,
+    "iterations": 2,
+    "max_band_share_error": 0.00192,
+    "converged": true,
+    "max_row_total_error": 110.0105,
+    "circuity": 1.25,
+    "survey_role": "od",
+    "survey_sources": {
+      "survey": {
+        "weight": 1.0,
+        "home_work_trips": 1143,
+        "used": true
+      }
+    }
+  }
+}
