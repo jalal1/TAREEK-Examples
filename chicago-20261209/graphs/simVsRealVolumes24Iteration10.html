@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta http-equiv="Content-Script-Type" content="text/javascript"/>
+<meta http-equiv="Content-Style-Type" content="text/css"/>
+<title> MATSim validation </title>
+<script type="text/javascript" src="div/overlib.js"></script>
+<link rel="stylesheet" type="text/css" href="div/style1.css"/>
+</head>
+<body>
+<div id="overDiv" style="Z-INDEX: 1; POSITION: absolute"></div>
+<div id="header">
+<div id="logo">
+<img src="div/logo.png" width="224" height="52" style="border:none;" alt="logo"/><br>Multi-Agent Transport Simulation Toolkit
+</div>
+<h3>Counting Volumes</h3>
+</div>
+<div id="footer">
+10.
+12.
+2026	 
+exouser
+</div>
+<div id="links">
+<h3>sim and real volumes:<br /></h3><a href="simVsRealVolumesHour1Iteration10.html">hour: 1</a><br />
+<a href="simVsRealVolumesHour2Iteration10.html">hour: 2</a><br />
+<a href="simVsRealVolumesHour3Iteration10.html">hour: 3</a><br />
+<a href="simVsRealVolumesHour4Iteration10.html">hour: 4</a><br />
+<a href="simVsRealVolumesHour5Iteration10.html">hour: 5</a><br />
+<a href="simVsRealVolumesHour6Iteration10.html">hour: 6</a><br />
+<a href="simVsRealVolumesHour7Iteration10.html">hour: 7</a><br />
+<a href="simVsRealVolumesHour8Iteration10.html">hour: 8</a><br />
+<a href="simVsRealVolumesHour9Iteration10.html">hour: 9</a><br />
+<a href="simVsRealVolumesHour10Iteration10.html">hour: 10</a><br />
+<a href="simVsRealVolumesHour11Iteration10.html">hour: 11</a><br />
+<a href="simVsRealVolumesHour12Iteration10.html">hour: 12</a><br />
+<a href="simVsRealVolumesHour13Iteration10.html">hour: 13</a><br />
+<a href="simVsRealVolumesHour14Iteration10.html">hour: 14</a><br />
+<a href="simVsRealVolumesHour15Iteration10.html">hour: 15</a><br />
+<a href="simVsRealVolumesHour16Iteration10.html">hour: 16</a><br />
+<a href="simVsRealVolumesHour17Iteration10.html">hour: 17</a><br />
+<a href="simVsRealVolumesHour18Iteration10.html">hour: 18</a><br />
+<a href="simVsRealVolumesHour19Iteration10.html">hour: 19</a><br />
+<a href="simVsRealVolumesHour20Iteration10.html">hour: 20</a><br />
+<a href="simVsRealVolumesHour21Iteration10.html">hour: 21</a><br />
+<a href="simVsRealVolumesHour22Iteration10.html">hour: 22</a><br />
+<a href="simVsRealVolumesHour23Iteration10.html">hour: 23</a><br />
+<a href="simVsRealVolumesHour24Iteration10.html">hour: 24</a><br />
+<h3>errors:<br /></h3><a href="errors.html">errors</a><br />
+<a href="biasErrors.html">biasErrors</a><br />
+<h3>link volumes:<br /></h3><a href="link140698.html">link140698</a><br />
+<a href="link140699.html">link140699</a><br />
+<a href="link193378.html">link193378</a><br />
+<a href="link193379.html">link193379</a><br />
+<a href="link20088.html">link20088</a><br />
+<a href="link20115.html">link20115</a><br />
+<a href="link21555.html">link21555</a><br />
+<a href="link21556.html">link21556</a><br />
+<a href="link23943.html">link23943</a><br />
+<a href="link23944.html">link23944</a><br />
+<a href="link282627.html">link282627</a><br />
+<a href="link282628.html">link282628</a><br />
+<a href="link286372.html">link286372</a><br />
+<a href="link286373.html">link286373</a><br />
+<a href="link321196.html">link321196</a><br />
+<a href="link333300.html">link333300</a><br />
+<a href="link340597.html">link340597</a><br />
+<a href="link340598.html">link340598</a><br />
+<a href="link343082.html">link343082</a><br />
+<a href="link374298.html">link374298</a><br />
+<a href="link374509.html">link374509</a><br />
+<a href="link430021.html">link430021</a><br />
+<a href="link430023.html">link430023</a><br />
+<a href="link445117.html">link445117</a><br />
+<a href="link445118.html">link445118</a><br />
+<a href="link487320.html">link487320</a><br />
+<a href="link496973.html">link496973</a><br />
+<a href="link539721.html">link539721</a><br />
+<a href="link539722.html">link539722</a><br />
+<a href="link562926.html">link562926</a><br />
+<a href="link562936.html">link562936</a><br />
+<a href="link647412.html">link647412</a><br />
+<a href="link647413.html">link647413</a><br />
+<a href="link88952.html">link88952</a><br />
+<h3>average working day sim and count volumes:<br /></h3><a href="simVsRealVolumes24Iteration10.html">simVsRealVolumes24Iteration10</a><br />
+</div>
+<div id="contents">
+<p>
+<map id="chart" name="chart">
+<area shape="poly" coords="733,121,736,121,736,124,733,124,733,121,733,121" onMouseOver="return overlib('Link 374298; Count: 91459.0, Sim: 83556.0');" onMouseOut="return nd();" href="link374298.html"/>
+<area shape="poly" coords="723,149,726,149,726,152,723,152,723,149,723,149" onMouseOver="return overlib('Link 88952; Count: 82665.0, Sim: 53424.0');" onMouseOut="return nd();" href="link88952.html"/>
+<area shape="poly" coords="723,129,726,129,726,132,723,132,723,129,723,129" onMouseOver="return overlib('Link 562936; Count: 82665.0, Sim: 73295.0');" onMouseOut="return nd();" href="link562936.html"/>
+<area shape="poly" coords="706,154,709,154,709,157,706,157,706,154,706,154" onMouseOver="return overlib('Link 562926; Count: 68596.0, Sim: 49245.0');" onMouseOut="return nd();" href="link562926.html"/>
+<area shape="poly" coords="656,160,659,160,659,163,656,163,656,160,656,160" onMouseOver="return overlib('Link 343082; Count: 40160.0, Sim: 44616.0');" onMouseOut="return nd();" href="link343082.html"/>
+<area shape="poly" coords="654,170,657,170,657,173,654,173,654,170,654,170" onMouseOver="return overlib('Link 333300; Count: 39070.0, Sim: 37943.0');" onMouseOut="return nd();" href="link333300.html"/>
+<area shape="poly" coords="613,203,616,203,616,206,613,206,613,203,613,203" onMouseOver="return overlib('Link 286373; Count: 25134.0, Sim: 22114.0');" onMouseOut="return nd();" href="link286373.html"/>
+<area shape="poly" coords="608,208,611,208,611,211,608,211,608,208,608,208" onMouseOver="return overlib('Link 286372; Count: 23923.0, Sim: 20540.0');" onMouseOut="return nd();" href="link286372.html"/>
+<area shape="poly" coords="603,182,606,182,606,185,603,185,603,182,603,182" onMouseOver="return overlib('Link 430023; Count: 22562.0, Sim: 31176.0');" onMouseOut="return nd();" href="link430023.html"/>
+<area shape="poly" coords="601,183,604,183,604,186,601,186,601,183,601,183" onMouseOver="return overlib('Link 430021; Count: 22182.0, Sim: 30556.0');" onMouseOut="return nd();" href="link430021.html"/>
+<area shape="poly" coords="599,237,602,237,602,240,599,240,599,237,599,237" onMouseOver="return overlib('Link 496973; Count: 21692.0, Sim: 12754.0');" onMouseOut="return nd();" href="link496973.html"/>
+<area shape="poly" coords="589,240,592,240,592,243,589,243,589,240,589,240" onMouseOver="return overlib('Link 487320; Count: 19489.0, Sim: 12118.0');" onMouseOut="return nd();" href="link487320.html"/>
+<area shape="poly" coords="582,229,585,229,585,232,582,232,582,229,582,229" onMouseOver="return overlib('Link 539722; Count: 18150.0, Sim: 14388.0');" onMouseOut="return nd();" href="link539722.html"/>
+<area shape="poly" coords="575,223,578,223,578,226,575,226,575,223,575,223" onMouseOver="return overlib('Link 539721; Count: 16855.0, Sim: 16101.0');" onMouseOut="return nd();" href="link539721.html"/>
+<area shape="poly" coords="567,243,570,243,570,246,567,246,567,243,567,243" onMouseOver="return overlib('Link 374509; Count: 15329.0, Sim: 11487.0');" onMouseOut="return nd();" href="link374509.html"/>
+<area shape="poly" coords="562,250,565,250,565,253,562,253,562,250,562,250" onMouseOver="return overlib('Link 321196; Count: 14594.0, Sim: 10322.0');" onMouseOut="return nd();" href="link321196.html"/>
+<area shape="poly" coords="536,253,539,253,539,256,536,256,536,253,536,253" onMouseOver="return overlib('Link 23944; Count: 11084.0, Sim: 9843.0');" onMouseOut="return nd();" href="link23944.html"/>
+<area shape="poly" coords="532,247,535,247,535,250,532,250,532,247,532,247" onMouseOver="return overlib('Link 20115; Count: 10516.0, Sim: 10828.0');" onMouseOut="return nd();" href="link20115.html"/>
+<area shape="poly" coords="531,265,534,265,534,268,531,268,531,265,531,265" onMouseOver="return overlib('Link 23943; Count: 10492.0, Sim: 8108.0');" onMouseOut="return nd();" href="link23943.html"/>
+<area shape="poly" coords="530,304,533,304,533,307,530,307,530,304,530,304" onMouseOver="return overlib('Link 140698; Count: 10301.0, Sim: 4312.0');" onMouseOut="return nd();" href="link140698.html"/>
+<area shape="poly" coords="527,250,530,250,530,253,527,253,527,250,527,250" onMouseOver="return overlib('Link 20088; Count: 10000.0, Sim: 10229.0');" onMouseOut="return nd();" href="link20088.html"/>
+<area shape="poly" coords="523,338,526,338,526,341,523,341,523,338,523,338" onMouseOver="return overlib('Link 282627; Count: 9600.0, Sim: 2465.0');" onMouseOut="return nd();" href="link282627.html"/>
+<area shape="poly" coords="521,355,524,355,524,358,521,358,521,355,521,355" onMouseOver="return overlib('Link 282628; Count: 9413.0, Sim: 1863.0');" onMouseOut="return nd();" href="link282628.html"/>
+<area shape="poly" coords="516,320,519,320,519,323,516,323,516,320,516,320" onMouseOver="return overlib('Link 140699; Count: 8926.0, Sim: 3283.0');" onMouseOut="return nd();" href="link140699.html"/>
+<area shape="poly" coords="506,301,509,301,509,304,506,304,506,301,506,301" onMouseOver="return overlib('Link 647412; Count: 7997.0, Sim: 4498.0');" onMouseOut="return nd();" href="link647412.html"/>
+<area shape="poly" coords="505,270,508,270,508,273,505,273,505,270,505,270" onMouseOver="return overlib('Link 21556; Count: 7905.0, Sim: 7389.0');" onMouseOut="return nd();" href="link21556.html"/>
+<area shape="poly" coords="504,305,507,305,507,308,504,308,504,305,504,305" onMouseOver="return overlib('Link 445118; Count: 7824.0, Sim: 4193.0');" onMouseOut="return nd();" href="link445118.html"/>
+<area shape="poly" coords="502,276,505,276,505,279,502,279,502,276,502,276" onMouseOver="return overlib('Link 445117; Count: 7658.0, Sim: 6712.0');" onMouseOut="return nd();" href="link445117.html"/>
+<area shape="poly" coords="497,244,500,244,500,247,497,247,497,244,497,244" onMouseOver="return overlib('Link 21555; Count: 7285.0, Sim: 11383.0');" onMouseOut="return nd();" href="link21555.html"/>
+<area shape="poly" coords="491,302,494,302,494,305,491,305,491,302,491,302" onMouseOver="return overlib('Link 647413; Count: 6830.0, Sim: 4429.0');" onMouseOut="return nd();" href="link647413.html"/>
+<area shape="poly" coords="467,281,470,281,470,284,467,284,467,281,467,281" onMouseOver="return overlib('Link 193379; Count: 5231.0, Sim: 6225.0');" onMouseOut="return nd();" href="link193379.html"/>
+<area shape="poly" coords="459,348,462,348,462,351,459,351,459,348,459,348" onMouseOver="return overlib('Link 193378; Count: 4826.0, Sim: 2084.0');" onMouseOut="return nd();" href="link193378.html"/>
+<area shape="poly" coords="344,353,347,353,347,356,344,356,344,353,344,353" onMouseOver="return overlib('Link 340597; Count: 1402.0, Sim: 1920.0');" onMouseOut="return nd();" href="link340597.html"/>
+<area shape="poly" coords="343,352,346,352,346,355,343,355,343,352,343,352" onMouseOver="return overlib('Link 340598; Count: 1388.0, Sim: 1959.0');" onMouseOut="return nd();" href="link340598.html"/>
+</map>
+<img src="png/simVsRealVolumes24Iteration10.png" width="800" height="600" style="border:none;" alt="graph" usemap="#chart"/>
+</p>
+</div>
+</body>
+</html>
