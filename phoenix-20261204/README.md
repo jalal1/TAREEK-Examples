@@ -137,7 +137,7 @@ keys in the config are **optional** — see [Optional API keys](#optional-api-ke
 - [`freight_summary.json`](freight_summary.json) — the truck model: stations, levels, trips
 - [`od_matrix_diagnostics.json`](od_matrix_diagnostics.json) — checks on the work OD matrix
 - [`experiment_summary.json`](experiment_summary.json) — the full machine-readable run summary
-- [`experiment_20261203_035406.log`](experiment_20261203_035406.log) — the run log
+- [`experiment_20261204_032753.log`](experiment_20261204_032753.log) — the run log
 
 ### Key parameters
 

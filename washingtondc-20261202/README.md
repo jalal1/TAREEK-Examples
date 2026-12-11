@@ -1,4 +1,4 @@
-# Washington, DC experiment — 2026-12-02
+# Washington, DC-MD-VA experiment — 2026-12-02
 
 The first Tareek run for the Washington, DC area, compared against FHA directional
 traffic counts. It uses the shared parameter set (the same as the
