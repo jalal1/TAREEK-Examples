@@ -14,6 +14,11 @@ your own run, install TAREEK. Its web app and its smoke tests use only a small c
 example (`README.md`, `config_used.json` and `config.xml`), which stays in TAREEK's
 [`examples/`](https://github.com/jalal1/TAREEK/tree/main/examples) folder.
 
+The MATSim output of every example (events, network, transit schedule, config and counts)
+is on Hugging Face: [Jalalk1/tareek-examples-matsim](https://huggingface.co/datasets/Jalalk1/tareek-examples-matsim),
+one folder per example with the same name. Open a folder in
+[TAREEK-Vis](https://github.com/jalal1/TAREEK-Vis) to play the simulation.
+
 ## Examples
 
 "sim/obs" is the total simulated count divided by the total observed count at the count
