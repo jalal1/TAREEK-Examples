@@ -6,7 +6,7 @@ Outputs
                             sites; (b) hourly volume summed over its stations
 
 Reads data/regions.csv, data/station_hours.csv, data/links/madison_all.parquet
-(server_extract_links.py --all-links).
+(extract_links.py --all-links).
 """
 import geopandas as gpd
 import matplotlib as mpl

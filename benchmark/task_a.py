@@ -16,7 +16,7 @@ Baselines
       descriptors are left out: with N-1 training regions they take only N-1
       values, and an MLP extrapolates badly outside them.
   (7) gradient-boosted trees, all inputs plus network context from the link
-      files (data/links/<region>.parquet, from server_extract_links.py):
+      files (data/links/<region>.parquet, from extract_links.py):
       capacity, free speed and lanes of the count link, the simulated volume
       entering and leaving it in the same hour, and its distance to the edge
       of the region's network.

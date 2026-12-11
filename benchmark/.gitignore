@@ -1,4 +1,4 @@
-# Large inputs, rebuilt by server_extract_links.py
+# Large inputs, rebuilt by extract_links.py
 data/links/
 # Per-region Task B parts, merged into data/task_b_*.csv
 data/task_b_parts/

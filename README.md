@@ -9,7 +9,7 @@ runs for real regions. Each folder has the configuration of one run, the full
 experiment report, the evaluation figures and data, and a `README.md` that explains the
 run and its results.
 
-TAREEK is the program that makes the runs. This repository has no program code. To make
+TAREEK is the program that makes the runs. This repository has no TAREEK code. To make
 your own run, install TAREEK. Its web app and its smoke tests use only a small copy of each
 example (`README.md`, `config_used.json` and `config.xml`), which stays in TAREEK's
 [`examples/`](https://github.com/jalal1/TAREEK/tree/main/examples) folder.
@@ -19,6 +19,10 @@ config, counts, the persons, trips and legs tables and the hourly link volumes)
 is on Hugging Face: [Jalalk1/tareek-examples-matsim](https://huggingface.co/datasets/Jalalk1/tareek-examples-matsim),
 one folder per example with the same name. Open a folder in
 [TAREEK-Vis](https://github.com/jalal1/TAREEK-Vis) to play the simulation.
+
+The [`benchmark/`](benchmark/) folder holds the scripts of TAREEK-Bench, the dataset and
+benchmark built from the paper-campaign examples. They rebuild its tables, its quality report
+and its two tasks from the example folders here and the files on Hugging Face.
 
 ## Examples
 

@@ -1,6 +1,6 @@
 """Task B: hourly volumes on every major road from a few sensors.
 
-Reads data/links/<region>.parquet (from server_extract_links.py: the major
+Reads data/links/<region>.parquet (from extract_links.py: the major
 road links of each released run and their hourly volumes), data/regions.csv
 and data/station_hours.csv (from collect_runs.py).
 
@@ -18,14 +18,12 @@ Ground truth and scoring
 
 Settings
   B1  one region: only the target region's sensors are visible.
-  B2  transfer: a model may also train on the full volumes of all other
-      regions (pretraining), then sees only the target's sensors.
   B-real  real counts: in each region, hold out one real count site at a
       time; the inputs are the real counts at the other sites (and, for the
       simulation-based methods, the region's simulated volumes); the score is
       on the held-out site's real counts.
 
-Sensor layouts (B1, B2): a share RHO of the scorable links, placed
+Sensor layouts (B1): a share RHO of the scorable links, placed
   random      uniformly at random;
   counter     at random within road types, with the road-type mix of the
               region's real count stations.
@@ -33,11 +31,9 @@ Sensor layouts (B1, B2): a share RHO of the scorable links, placed
 Methods
   (1) type-hour mean: mean sensor volume of the link's road type and hour;
   (2) nearest sensor on a road of the same type, by network distance;
-  (3) graph Laplacian (harmonic) interpolation of the sensor volumes;
-  (4) GNN trained on the target region's sensors only (B1);
-  (5) the same GNN pretrained on the other regions' full volumes (B2).
-  B-real adds (6) the raw simulation, (7) the simulation times one factor
-  fitted at the other sites, and (8) the simulation corrected by the
+  (3) graph Laplacian (harmonic) interpolation of the sensor volumes.
+  B-real adds (4) the raw simulation, (5) the simulation times one factor
+  fitted at the other sites, and (6) the simulation corrected by the
   residual ratio interpolated over the graph from the other sites.
 
 Usage
@@ -45,14 +41,10 @@ Usage
   python task_b.py --target=madison   run one target region (writes data/task_b_parts/)
   python task_b.py --merge            join the parts, then report
   python task_b.py --report           rebuild table and macros from data/task_b_*.csv
-The GNN is slow on a laptop; run_task_b_server.sh runs one target per process
-on a many-core machine.
+Several --target runs can run in parallel, then --merge joins them.
 """
 import sys
 import time
-import warnings
-
-warnings.filterwarnings("ignore", message="Sparse (invariant checks|CSR tensor support)")
 
 import numpy as np
 import pandas as pd
@@ -60,7 +52,7 @@ import scipy.sparse as sp
 from scipy.sparse.csgraph import connected_components, dijkstra
 from scipy.sparse.linalg import splu
 
-from common import DATA_DIR, DAY_HOURS, FIG_DIR, REGION_NAMES, SHORT_NAMES, TABLE_DIR
+from common import DATA_DIR, DAY_HOURS, TABLE_DIR
 
 LINK_DIR = DATA_DIR / "links"
 HOURS = list(range(DAY_HOURS[0], DAY_HOURS[1] + 1))
@@ -70,8 +62,6 @@ MIN_VOL = 100.0
 RHOS = [0.005, 0.01, 0.02, 0.05, 0.10]
 LAYOUTS = ["random", "counter"]
 SEEDS = [0, 1, 2]
-GNN_STEPS_B1 = 300
-GNN_STEPS_B2 = 1500
 
 T0 = time.time()
 
@@ -95,10 +85,6 @@ class Region:
             {t: i for i, t in enumerate(TYPES)}).values.astype(int)
         self.Y = L[HCOLS].values.astype(np.float64)            # n x hours
         self.length = L.length.values
-        self.static = np.c_[np.eye(len(TYPES))[self.type], self.ramp,
-                            np.log(L.capacity.clip(lower=100)) - 8,
-                            L.lanes.fillna(1).clip(1, 8) / 4,
-                            L.freespeed / 30].astype(np.float32)
         # Directed edges a -> b where b starts where a ends (no U-turns).
         idx = pd.DataFrame({"i": np.arange(self.n), "fr": L.from_node.astype(str),
                             "to": L.to_node.astype(str)})
@@ -178,105 +164,6 @@ def laplacian_interp(R: Region, s: np.ndarray, ys: np.ndarray,
     return out
 
 
-# ---------------------------------------------------------------- GNN
-def gnn_model(n_in: int, n_out: int, hidden: int = 32):
-    import torch
-    import torch.nn as nn
-
-    class DiffConv(nn.Module):
-        """Diffusion graph convolution, forward and backward, two hops."""
-
-        def __init__(self, i, o):
-            super().__init__()
-            self.lin = nn.Linear(5 * i, o)
-
-        def forward(self, x, Pf, Pb):
-            f1, b1 = torch.sparse.mm(Pf, x), torch.sparse.mm(Pb, x)
-            f2, b2 = torch.sparse.mm(Pf, f1), torch.sparse.mm(Pb, b1)
-            return self.lin(torch.cat([x, f1, b1, f2, b2], 1))
-
-    class Net(nn.Module):
-        def __init__(self):
-            super().__init__()
-            self.c1, self.c2, self.c3 = (DiffConv(n_in, hidden), DiffConv(hidden, hidden),
-                                         DiffConv(hidden, n_out))
-
-        def forward(self, x, Pf, Pb):
-            h = torch.relu(self.c1(x, Pf, Pb))
-            h = torch.relu(self.c2(h, Pf, Pb))
-            return self.c3(h, Pf, Pb)
-
-    return Net()
-
-
-def torch_graph(R: Region):
-    import torch
-    if getattr(R, "_tg", None) is None:
-        def norm(M):
-            d = np.asarray(M.sum(1)).ravel()
-            M = sp.diags(1 / np.maximum(d, 1)) @ M
-            M = M.tocoo()
-            return torch.sparse_coo_tensor(np.vstack([M.row, M.col]), M.data.astype(np.float32),
-                                           M.shape).coalesce().to_sparse_csr()
-        R._tg = (norm(R.A), norm(R.A.T.tocsr()), torch.from_numpy(R.static),
-                 torch.from_numpy(np.log1p(R.Y).astype(np.float32)))
-    return R._tg
-
-
-def gnn_input(R: Region, s: np.ndarray, ys_log):
-    import torch
-    Pf, Pb, static, _ = torch_graph(R)
-    x = torch.zeros(R.n, len(HOURS) + 1)
-    x[s, :len(HOURS)] = ys_log
-    x[s, len(HOURS)] = 1.0
-    return torch.cat([x, static], 1), Pf, Pb
-
-
-def gnn_train(regions: list[Region], steps: int, seed: int, sensor_only: Region | None = None,
-              s_fixed: np.ndarray | None = None, ys_fixed: np.ndarray | None = None):
-    """Train the GNN. With sensor_only, train on one region's sensors by
-    hiding a random 30% of them (the kriging setup); otherwise train on the
-    full volumes of `regions` with random sensor sets."""
-    import torch
-    torch.manual_seed(seed)
-    rng = np.random.default_rng(seed)
-    net = gnn_model(len(HOURS) + 1 + regions[0].static.shape[1], len(HOURS))
-    opt = torch.optim.Adam(net.parameters(), lr=3e-3)
-    for step in range(steps):
-        if sensor_only is not None:
-            R = sensor_only
-            hide = rng.random(len(s_fixed)) < 0.3
-            if hide.all() or not hide.any():
-                continue
-            s_in, s_out = s_fixed[~hide], s_fixed[hide]
-            y_log = torch.from_numpy(np.log1p(ys_fixed).astype(np.float32))
-            x, Pf, Pb = gnn_input(R, s_in, y_log[~hide])
-            target, mask_nodes = y_log[hide], s_out
-        else:
-            R = regions[rng.integers(len(regions))]
-            s_in = R.sensors(float(rng.choice(RHOS)), str(rng.choice(LAYOUTS)),
-                             int(rng.integers(1 << 30)))
-            _, _, _, Ylog = torch_graph(R)
-            x, Pf, Pb = gnn_input(R, s_in, Ylog[s_in])
-            cand = np.flatnonzero(R.scorable & ~np.isin(np.arange(R.n), s_in))
-            mask_nodes = rng.choice(cand, size=min(20000, len(cand)), replace=False)
-            target = Ylog[mask_nodes]
-        pred = net(x, Pf, Pb)[mask_nodes]
-        loss = torch.mean((pred - target) ** 2)
-        opt.zero_grad()
-        loss.backward()
-        opt.step()
-    return net
-
-
-def gnn_predict(net, R: Region, s: np.ndarray, ys: np.ndarray) -> np.ndarray:
-    import torch
-    with torch.no_grad():
-        x, Pf, Pb = gnn_input(R, s, torch.from_numpy(np.log1p(ys).astype(np.float32)))
-        return np.expm1(net(x, Pf, Pb).numpy().clip(0, 12)).astype(np.float64)
-
-
-# ---------------------------------------------------------------- scoring
 def score(R: Region, s: np.ndarray, pred: np.ndarray) -> dict:
     m = R.scorable.copy()
     m[s] = False
@@ -287,13 +174,8 @@ def score(R: Region, s: np.ndarray, pred: np.ndarray) -> dict:
             "mape": 100 * np.mean(np.abs(p - y) / y), "n_scored": len(y)}
 
 
-def run_b1_b2(regions: dict[str, Region], targets: list[str]):
+def run_b1(regions: dict[str, Region], targets: list[str]) -> pd.DataFrame:
     rows = []
-    pre = {}
-    for name in targets:
-        others = [R for k, R in regions.items() if k != name]
-        pre[name] = gnn_train(others, GNN_STEPS_B2, seed=0)
-        log(f"B2 GNN pretrained without {name}")
     for name in targets:
         R = regions[name]
         for rho in RHOS:
@@ -304,21 +186,16 @@ def run_b1_b2(regions: dict[str, Region], targets: list[str]):
                     base = type_hour_mean(R, s, ys)
                     preds = {"type_hour_mean": base,
                              "nearest_same_type": nearest_same_type(R, s, ys),
-                             "laplacian": laplacian_interp(R, s, ys, base),
-                             "gnn_b2": gnn_predict(pre[name], R, s, ys)}
-                    if seed == 0:   # one sensor draw for the per-region GNN (cost)
-                        net = gnn_train([R], GNN_STEPS_B1, seed, sensor_only=R,
-                                        s_fixed=s, ys_fixed=ys)
-                        preds["gnn_b1"] = gnn_predict(net, R, s, ys)
+                             "laplacian": laplacian_interp(R, s, ys, base)}
                     for method, p in preds.items():
                         rows.append({"region": name, "rho": rho, "layout": layout,
                                      "seed": seed, "method": method, "n_sensors": len(s),
                                      **score(R, s, p)})
-            log(f"B1/B2 {name} rho={rho}")
-    return pd.DataFrame(rows), pre
+            log(f"B1 {name} rho={rho}")
+    return pd.DataFrame(rows)
 
 
-def run_b_real(regions: dict[str, Region], pre: dict, targets: list[str]) -> pd.DataFrame:
+def run_b_real(regions: dict[str, Region], targets: list[str]) -> pd.DataFrame:
     """Hold out one real count site at a time."""
     rows = []
     for name in targets:
@@ -346,7 +223,6 @@ def run_b_real(regions: dict[str, Region], pre: dict, targets: list[str]) -> pd.
                 "type_hour_mean": base,
                 "nearest_same_type": nearest_same_type(R, s_nodes, ys),
                 "laplacian": laplacian_interp(R, s_nodes, ys, base),
-                "gnn_b2": gnn_predict(pre[name], R, s_nodes, ys),
                 "sim_raw": sim_all,
                 "sim_global": sim_all * f_glob,
                 "sim_residual": sim_all * np.exp(ratio_field),
@@ -376,21 +252,12 @@ def run_b_real(regions: dict[str, Region], pre: dict, targets: list[str]) -> pd.
 LABELS = {"type_hour_mean": "(1) Type--hour mean",
           "nearest_same_type": "(2) Nearest sensor, same type",
           "laplacian": "(3) Laplacian interpolation",
-          "gnn_b1": "(G1) GNN, target region only",
-          "gnn_b2": "(G2) GNN, pretrained on other regions",
           "sim_raw": "(4) Raw simulation",
           "sim_global": "(5) Simulation $\\times$ factor",
           "sim_residual": "(6) Simulation + residual"}
-# Methods shown in the paper. The GNN rows (gnn_b1, gnn_b2) are computed but
-# not shown: the quick GNN is not tuned yet and would misrepresent GNNs.
-# Add them back here once tuned.
-SHOW = ["type_hour_mean", "nearest_same_type", "laplacian",
-        "sim_raw", "sim_global", "sim_residual"]
+SHOW = list(LABELS)
 SIM_METHODS = ["sim_raw", "sim_global", "sim_residual"]
 REAL_ONLY = ["type_hour_mean", "nearest_same_type", "laplacian"]
-COLORS = {"type_hour_mean": "#999999", "nearest_same_type": "#E69F00",
-          "laplacian": "#009E73", "gnn_b1": "#56B4E9", "gnn_b2": "#0072B2",
-          "sim_raw": "#CC79A7", "sim_global": "#D55E00", "sim_residual": "#000000"}
 
 
 def real_summary(br: pd.DataFrame) -> pd.DataFrame:
@@ -526,9 +393,8 @@ def main() -> None:
     targets = tgt[0].split(",") if tgt else list(regions)
     parts.mkdir(exist_ok=True)
     for name in targets:
-        b12, pre = run_b1_b2(regions, [name])
-        b12.to_csv(parts / f"{name}_b12.csv", index=False)
-        run_b_real(regions, pre, [name]).to_csv(parts / f"{name}_real.csv", index=False)
+        run_b1(regions, [name]).to_csv(parts / f"{name}_b12.csv", index=False)
+        run_b_real(regions, [name]).to_csv(parts / f"{name}_real.csv", index=False)
         log(f"target {name} done")
     if not tgt:
         main_merge = [sys.argv[0], "--merge"]
