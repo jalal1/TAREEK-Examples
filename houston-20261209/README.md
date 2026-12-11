@@ -99,6 +99,10 @@ The MATSim output of this run is on Hugging Face, in
 files into one folder and open that folder in [TAREEK-Vis](https://github.com/jalal1/TAREEK-Vis).
 TAREEK-Vis reads the `.gz` files directly; do not unzip them.
 
+TAREEK-Vis needs only the events, the network and the transit schedule. The plans and the
+transit vehicles, with the network and the config, let you run MATSim again; the CSV files
+and the link volumes are the run's results as tables.
+
 | File | Size | Contents |
 |------|------|----------|
 | [`output_events.xml.gz`](https://huggingface.co/datasets/Jalalk1/tareek-examples-matsim/resolve/main/houston-20261209/output_events.xml.gz?download=true) | 2.8 GB | MATSim events of the last iteration |
@@ -106,6 +110,12 @@ TAREEK-Vis reads the `.gz` files directly; do not unzip them.
 | [`output_transitSchedule.xml.gz`](https://huggingface.co/datasets/Jalalk1/tareek-examples-matsim/resolve/main/houston-20261209/output_transitSchedule.xml.gz?download=true) | 3.0 MB | Transit schedule |
 | [`output_config.xml`](https://huggingface.co/datasets/Jalalk1/tareek-examples-matsim/resolve/main/houston-20261209/output_config.xml?download=true) | 55 KB | Full MATSim configuration |
 | [`counts.xml`](https://huggingface.co/datasets/Jalalk1/tareek-examples-matsim/resolve/main/houston-20261209/counts.xml?download=true) | 17 KB | Traffic counts used for the count validation |
+| [`output_plans.xml.gz`](https://huggingface.co/datasets/Jalalk1/tareek-examples-matsim/resolve/main/houston-20261209/output_plans.xml.gz?download=true) | 839.4 MB | Population and daily plans (selected plans of the last iteration) |
+| [`output_persons.csv.gz`](https://huggingface.co/datasets/Jalalk1/tareek-examples-matsim/resolve/main/houston-20261209/output_persons.csv.gz?download=true) | 14.3 MB | One row per agent (score, first activity and its location, subpopulation) |
+| [`output_trips.csv.gz`](https://huggingface.co/datasets/Jalalk1/tareek-examples-matsim/resolve/main/houston-20261209/output_trips.csv.gz?download=true) | 69.8 MB | One row per trip of the last iteration |
+| [`output_legs.csv.gz`](https://huggingface.co/datasets/Jalalk1/tareek-examples-matsim/resolve/main/houston-20261209/output_legs.csv.gz?download=true) | 61.4 MB | One row per leg of the last iteration |
+| [`output_transitVehicles.xml.gz`](https://huggingface.co/datasets/Jalalk1/tareek-examples-matsim/resolve/main/houston-20261209/output_transitVehicles.xml.gz?download=true) | 24 KB | Transit vehicles |
+| [`10.linkstats.txt.gz`](https://huggingface.co/datasets/Jalalk1/tareek-examples-matsim/resolve/main/houston-20261209/10.linkstats.txt.gz?download=true) | 58.0 MB | Hourly volume of every link, last iteration (at the sample size, not scaled up) |
 
 To download all the files of this run in one step:
 

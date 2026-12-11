@@ -1,0 +1,24 @@
+folder,region,scaling_factor,threads,heap_gb,iterations,core_match,reason,selected
+atlanta-20261202,atlanta,0.12,14,40,10,False,scaling_factor=0.12 (need 0.1); threads=14 (need 32); heap_gb=40 (need 160),False
+atlanta-20261209,atlanta,0.1,32,160,10,True,core settings match,True
+birmingham-20261209,birmingham,0.1,32,160,10,True,core settings match,True
+chicago-20261203,chicago,0.06,14,40,10,False,scaling_factor=0.06 (need 0.1); threads=14 (need 32); heap_gb=40 (need 160),False
+chicago-20261209,chicago,0.1,32,160,10,True,core settings match,True
+dallasfortworth-20261209,dallasfortworth,0.1,32,160,10,True,core settings match,True
+denver-20261209,denver,0.1,32,160,10,True,core settings match,True
+houston-20261202,houston,0.08,14,40,10,False,scaling_factor=0.08 (need 0.1); threads=14 (need 32); heap_gb=40 (need 160),False
+houston-20261209,houston,0.1,32,160,10,True,core settings match,True
+losangeles-20261202,losangeles,0.025,14,40,10,False,scaling_factor=0.025 (need 0.1); threads=14 (need 32); heap_gb=40 (need 160),False
+losangeles-20261209,losangeles,0.1,32,160,10,True,core settings match,True
+madison-20261209,madison,0.1,32,160,10,True,core settings match,True
+miami-20261210,miami,0.1,32,160,10,True,core settings match,True
+newyork-20261201,newyork,0.03,14,40,10,False,scaling_factor=0.03 (need 0.1); threads=14 (need 32); heap_gb=40 (need 160),False
+newyork-20261209,newyork,0.1,32,160,10,True,core settings match,True
+phoenix-20261204,phoenix,0.09,14,40,10,False,scaling_factor=0.09 (need 0.1); threads=14 (need 32); heap_gb=40 (need 160),False
+phoenix-20261209,phoenix,0.1,32,160,10,True,core settings match,True
+portland-20261209,portland,0.1,32,160,10,True,core settings match,True
+seattle-20261209,seattle,0.1,32,160,10,True,core settings match,True
+twincities-20261130,twincities,0.15,14,40,10,False,scaling_factor=0.15 (need 0.1); threads=14 (need 32); heap_gb=40 (need 160),False
+twincities-20261209,twincities,0.1,32,160,10,True,core settings match,True
+washingtondc-20261202,washingtondc,0.1,14,40,10,False,threads=14 (need 32); heap_gb=40 (need 160),False
+washingtondc-20261209,washingtondc,0.1,32,160,10,True,core settings match,True
