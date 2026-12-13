@@ -43,11 +43,11 @@ Run from this folder, in this order.
 | 0 | `python extract_links.py data/links region=folder ...` (and `--all-links madison=folder`) | `output_network.xml.gz` and `10.linkstats.txt.gz` of each region | `data/links/<region>.parquet`: major links with hourly volumes |
 | 1 | `python collect_runs.py` | the example folders next to `benchmark/` | `data/runs_all.csv`, `data/regions_all.csv`, `data/regions.csv`, `data/station_hours.csv`, `data/consistency.csv` |
 | 2 | `python make_tables.py` | `data/*.csv` | `tables/numbers.tex`, `tab_regions.tex`, `tab_consistency.tex`, `tab_admission.tex` |
-| 3 | `python make_figures.py` | `data/*.csv` | `figures/fig_counts.pdf` |
+| 3 | `python make_figures.py` | `data/*.csv` | `figures/fig_counts.pdf`, `figures/fig_hourly.pdf` |
 | 4 | `python make_maps.py` | `data/regions.csv`, `data/station_hours.csv`, `data/links/madison_all.parquet` | `figures/fig_scenario.pdf` |
 | 5 | `python task_a.py` (`--report` rebuilds from the saved results without refitting) | `data/station_hours.csv`, `data/regions.csv`, `data/links/` | `data/task_a_*.csv`, `tables/tab_task_a.tex`, `tables/numbers_task_a.tex` |
 | 6 | `python task_b.py` (`--report` rebuilds from the saved results) | `data/links/`, `data/regions.csv`, `data/station_hours.csv` | `data/task_b_*.csv`, `tables/tab_task_b.tex`, `tables/numbers_task_b.tex` |
-| 7 | `python make_bench_figure.py` | `data/task_a_transfer.csv`, `data/task_a_curve.csv`, `data/task_b_b12.csv` | `figures/fig_bench.pdf` (both tasks) |
+| 7 | `python make_bench_figure.py` | `data/task_a_transfer.csv`, `data/task_a_curve.csv` | `figures/fig_bench.pdf` (Task A) |
 
 Tables and figures go to `results/tables/` and `results/figures/`. To write
 them into a copy of the paper, set `TAREEK_BENCH_OUT` to the paper folder:

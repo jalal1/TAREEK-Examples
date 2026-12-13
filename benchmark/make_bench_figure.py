@@ -1,10 +1,10 @@
-"""One figure for both benchmark tasks (Figure 'fig:bench' in the paper).
+"""The Task A figure (Figure 'fig:bench' in the paper); one column wide.
 
 Reads only result files that task_a.py and task_b.py wrote, so it runs in
 seconds and needs no refit:
   data/task_a_transfer.csv  (a) Task A transfer matrix
   data/task_a_curve.csv     (b) Task A learning curve
-  data/task_b_b12.csv       (c) Task B setting B1, both sensor layouts
+The Task B results are in a table (task_b.py).
 Writes figures/fig_bench.pdf and figures/fig_bench.png.
 """
 from __future__ import annotations
@@ -27,19 +27,16 @@ mpl.rcParams.update({
 
 # Okabe-Ito colors, the same as in the other figures.
 BLUE, VERMILLION, GREY = "#0072B2", "#D55E00", "0.45"
-B_METHODS = {"type_hour_mean": ("(1) Type-hour mean", "#999999"),
-             "nearest_same_type": ("(2) Nearest sensor, same type", "#E69F00"),
-             "laplacian": ("(3) Laplacian interpolation", "#009E73")}
-B_LAYOUTS = {"random": ("at random", "-"), "counter": ("like real counters", "--")}
-
-FIG_W, FIG_H = 7.0, 2.4
-AX_BOTTOM, AX_TOP = 0.20, 0.77          # all three panels share these
-TITLE_Y = 0.985                         # panel titles, in figure coordinates
+FIG_W, FIG_H = 3.33, 3.72               # inches; one column of the paper
 
 
-def panel_title(fig, ax, text: str) -> None:
-    x0 = ax.get_position().x0
-    fig.text(x0 - 0.045, TITLE_Y, text, ha="left", va="top", fontsize=7, fontweight="bold")
+def inch_axes(fig, x: float, y: float, w: float, h: float):
+    """Axes placed in inches from the lower left corner of the figure."""
+    return fig.add_axes([x / FIG_W, y / FIG_H, w / FIG_W, h / FIG_H])
+
+
+def panel_title(fig, y: float, text: str) -> None:
+    fig.text(0.02 / FIG_W, y / FIG_H, text, ha="left", va="top", fontsize=7, fontweight="bold")
 
 
 def transfer_panel(fig, ax, tr: pd.DataFrame, order: list[str]) -> None:
@@ -71,74 +68,39 @@ def curve_panel(ax, curve: pd.DataFrame) -> None:
     c = curve.groupby(["model", "k"]).agg(geh5=("geh5", "mean"), sd=("geh5", "std")).reset_index()
     raw = curve.groupby("held_out").raw_geh5.first().mean()
     ax.axhline(raw, color=GREY, ls=":", lw=1.0)
-    style = {"gbt_all": (BLUE, "(5) with the simulated volume"),
-             "gbt_attr": (VERMILLION, "(4) road attributes only")}
+    style = {"gbt_all": (BLUE, "(5) GBT, simulation"),
+             "gbt_attr": (VERMILLION, "(4) GBT, no simulation")}
     for name, (col, _) in style.items():
         d = c[c.model == name]
         ax.fill_between(d.k, d.geh5 - d.sd, d.geh5 + d.sd, color=col, alpha=0.13, lw=0)
         ax.plot(d.k, d.geh5, color=col, marker="o", ms=3, lw=1.2)
-    ax.set_xscale("log", base=2)
     ks = sorted(curve.k.unique())
     ax.set_xticks(ks, [str(k) for k in ks])
     ax.minorticks_off()
     ax.set_xlabel("Number of training regions")
-    ax.set_ylabel("GEH$<$5 share, held-out region (%)")
+    ax.set_ylabel("GEH$<$5 share (%)")
     ax.grid(axis="y", lw=0.3, color="0.88")
     handles = [Line2D([], [], color=col, marker="o", ms=3, lw=1.2, label=lab)
                for col, lab in style.values()]
-    handles.append(Line2D([], [], color=GREY, ls=":", lw=1.0, label="(1) raw simulation"))
-    ax.legend(handles=handles, frameon=False, loc="lower left", bbox_to_anchor=(-0.02, 1.0),
-              borderaxespad=0.2, handlelength=1.8, labelspacing=0.25)
-
-
-def b1_panel(ax, b12: pd.DataFrame) -> None:
-    m = b12.groupby(["layout", "method", "rho"]).mae.mean()
-    for lay, (_, ls) in B_LAYOUTS.items():
-        for meth, (_, col) in B_METHODS.items():
-            if (lay, meth) not in m.index:
-                continue
-            v = m.loc[(lay, meth)]
-            ax.plot(100 * v.index, v.values, color=col, ls=ls, marker="o", ms=2.6, lw=1.2,
-                    mfc=col if ls == "-" else "white", mew=0.9)
-    ax.set_xscale("log")
-    ax.set_yscale("log")
-    ax.set_xticks([0.5, 1, 2, 5, 10], ["0.5", "1", "2", "5", "10"])
-    ax.set_yticks([200, 300, 500, 1000, 1500], ["200", "300", "500", "1000", "1500"])
-    ax.set_ylim(120, 1700)
-    ax.minorticks_off()
-    ax.set_xlabel("Links with a sensor (%)")
-    ax.set_ylabel("MAE on links without a sensor (veh/h)")
-    ax.grid(axis="y", lw=0.3, color="0.88")
-    meth_h = [Line2D([], [], color=col, lw=1.6, label=lab) for lab, col in B_METHODS.values()]
-    lay_h = [Line2D([], [], color="0.25", ls=ls, lw=1.2, marker="o", ms=2.6,
-                    mfc="0.25" if ls == "-" else "white", label=f"sensors {lab}")
-             for lab, ls in B_LAYOUTS.values()]
-    leg = ax.legend(handles=meth_h, frameon=False, loc="lower left", bbox_to_anchor=(-0.02, 1.0),
-                    borderaxespad=0.2, handlelength=1.6, labelspacing=0.25)
-    ax.add_artist(leg)
-    ax.legend(handles=lay_h, frameon=False, loc="lower left", borderaxespad=0.3,
-              handlelength=2.4, labelspacing=0.25)
+    handles.append(Line2D([], [], color=GREY, ls=":", lw=1.0, label="(1) Raw simulation"))
+    ax.legend(handles=handles, frameon=False, loc="center left", bbox_to_anchor=(1.02, 0.5),
+              borderaxespad=0.2, handlelength=1.8, labelspacing=0.5)
 
 
 def main() -> None:
     tr = pd.read_csv(DATA_DIR / "task_a_transfer.csv")
     curve = pd.read_csv(DATA_DIR / "task_a_curve.csv")
-    b12 = pd.read_csv(DATA_DIR / "task_b_b12.csv")
     reg = pd.read_csv(DATA_DIR / "regions.csv").sort_values("residents")
     order = [r for r in reg.region if r in set(tr.train)]
 
     fig = plt.figure(figsize=(FIG_W, FIG_H))
-    h = AX_TOP - AX_BOTTOM
-    hm_w = h * FIG_H / FIG_W              # square heatmap
-    ax_a = fig.add_axes([0.065, AX_BOTTOM, hm_w, h])
-    ax_b = fig.add_axes([0.385, AX_BOTTOM, 0.235, h])
-    ax_c = fig.add_axes([0.725, AX_BOTTOM, 0.265, h])
+    hm = 1.55                               # heatmap side, inches
+    ax_a = inch_axes(fig, 0.78, 1.98, hm, hm)
+    ax_b = inch_axes(fig, 0.42, 0.38, 1.55, 0.98)
     transfer_panel(fig, ax_a, tr, order)
     curve_panel(ax_b, curve)
-    b1_panel(ax_c, b12)
-    panel_title(fig, ax_a, "(a) Task A: transfer between regions")
-    panel_title(fig, ax_b, "(b) Task A: more training regions")
-    panel_title(fig, ax_c, "(c) Task B: sensors on few links (B1)")
+    panel_title(fig, FIG_H - 0.01, "(a) Transfer between regions")
+    panel_title(fig, 1.56, "(b) More training regions")
     fig.savefig(FIG_DIR / "fig_bench.pdf")
     fig.savefig(FIG_DIR / "fig_bench.png", dpi=220)
     plt.close(fig)

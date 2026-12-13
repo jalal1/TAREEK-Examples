@@ -24,6 +24,40 @@ The [`benchmark/`](benchmark/) folder holds the scripts of TAREEK-Bench, the dat
 benchmark built from the paper-campaign examples. They rebuild its tables, its quality report
 and its two tasks from the example folders here and the files on Hugging Face.
 
+## About the TAREEK-Bench dataset
+
+This section is the datasheet of TAREEK-Bench. The README of each example folder gives
+the details of one region: its counties, settings, files and results.
+
+- **Purpose.** To give machine learning and transportation research one set of
+  agent-based traffic simulations of many U.S. regions, built the same way and paired
+  with real hourly traffic counts.
+- **What it holds.** Version 1.0 holds 10 regions.
+  [`benchmark/data/regions.csv`](benchmark/data/regions.csv) lists their folders; the
+  other folders of this repository are older runs, or runs that did not pass the release
+  rules of the paper. Each region has a synthetic population with daily plans, the road
+  and transit network, the simulation of one average weekday, and the count stations
+  matched to the network, with their observed and simulated hourly volumes.
+- **How we made it.** The TAREEK pipeline built every region from public national data
+  (Census, LODES, ACS, NHTS, OpenStreetMap, GTFS, HPMS and FHWA traffic counts), on one
+  machine, with the same settings for all regions except the demand level. The README of
+  each example gives its settings.
+- **No real persons.** The agents are synthetic. We build them from public aggregate
+  statistics and the public-use records of the NHTS, and we draw their homes at random
+  within census blocks. The counts are public aggregate volumes.
+- **Uses.** The two benchmark tasks in [`benchmark/`](benchmark/) (correcting simulated
+  volumes with counts, and estimating volumes on every road from a few sensors), demand
+  calibration, what-if studies, and reference populations for generators of synthetic
+  mobility. These are research scenarios: do not use them as an official planning model.
+- **Known limits.** One average weekday, with no weekends or seasons. A 10% sample, which
+  adds random noise to hourly volumes. The count stations sit mostly on freeways and major
+  arterials, so the checks say little about local streets. The inputs come from different
+  years, from the 2020 Census to the 2025 maps.
+- **Maintenance.** The MATSim files are on Hugging Face, which keeps every change as a
+  version. We will add regions in later versions and list each change below. Report
+  problems in the [issue tracker](https://github.com/jalal1/TAREEK-Examples/issues).
+- **Changes.** Version 1.0 (December 2026): the 10 regions of the TAREEK-Bench paper.
+
 ## Examples
 
 "sim/obs" is the total simulated count divided by the total observed count at the count

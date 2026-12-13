@@ -1,16 +1,16 @@
 """Build the data-quality figures from data/*.csv (vector PDF).
 
 Outputs
-  figures/fig_counts.pdf   (a) region x hour sim/obs heatmap,
-                           (b) daily station volumes, simulated vs. observed
+  figures/fig_counts.pdf   volume of every station over 6 AM to 10 PM,
+                           simulated vs. observed, by road class
+  figures/fig_hourly.pdf   simulated and observed volume per hour, summed over
+                           the count stations, one panel per region
 """
 import matplotlib as mpl
 import matplotlib.pyplot as plt
-import numpy as np
 import pandas as pd
-from matplotlib.colors import Normalize
 
-from common import DATA_DIR, FIG_DIR, SHORT_NAMES
+from common import DATA_DIR, FIG_DIR
 
 # One style for every figure in the paper.
 mpl.rcParams.update({
@@ -23,6 +23,10 @@ mpl.rcParams.update({
 CLASS_COLORS = {"Interstate / freeway": "#0072B2",
                 "Principal arterial": "#E69F00",
                 "Minor arterial / collector": "#009E73"}
+# Road-class markers: open shapes and a plus, so dense points stay visible.
+CLASS_MARKERS = {"Interstate / freeway": "o",
+                 "Principal arterial": "^",
+                 "Minor arterial / collector": "+"}
 
 
 def class_group(c: float) -> str:
@@ -34,47 +38,10 @@ def class_group(c: float) -> str:
 
 
 def fig_counts(reg: pd.DataFrame, sh: pd.DataFrame) -> None:
-    order = list(reg.sort_values("residents").region)
-    hourly = (sh.groupby(["region", "hour"])[["observed", "simulated"]].sum()
-              .assign(ratio=lambda d: d.simulated / d.observed)
-              .ratio.unstack("hour").loc[order])
-
-    fig = plt.figure(figsize=(7.0, 2.55))
-
-    # (a) heatmap of sim/obs by region and hour, log scale centered on 1.
-    ax = fig.add_axes([0.075, 0.17, 0.47, 0.72])
-    hours = list(hourly.columns)
-    vals = np.log2(hourly.values)
-    norm = Normalize(vmin=-1, vmax=1)
-    im = ax.imshow(vals, aspect="auto", cmap="RdBu", norm=norm,
-                   interpolation="nearest")
-    # Print the ratio in every cell; dark cells get white text.
-    for i in range(vals.shape[0]):
-        for j in range(vals.shape[1]):
-            v = hourly.values[i, j]
-            ax.text(j, i, f"{v:.2f}".lstrip("0"), ha="center", va="center",
-                    fontsize=4.6, color="white" if abs(np.log2(v)) > 0.6 else "0.15")
-    ax.set_yticks(range(len(order)))
-    ax.set_yticklabels([SHORT_NAMES.get(r, r) for r in order])
-    ax.set_xticks(range(len(hours)))
-    ax.set_xticklabels([f"{h}" for h in hours])
-    ax.tick_params(length=0)
-    ax.set_xlabel("Hour of the day (start of the hour)")
-    ax.set_title("(a) Simulated / observed volume, by region and hour",
-                 loc="left")
-    for s in ax.spines.values():
-        s.set_visible(False)
-    cax = fig.add_axes([0.555, 0.17, 0.012, 0.72])
-    cb = fig.colorbar(im, cax=cax)
-    ticks = [0.5, 0.7, 1, 1.4, 2]
-    cb.set_ticks(np.log2(ticks))
-    cb.set_ticklabels([str(t) for t in ticks])
-    cb.outline.set_linewidth(0.4)
-    cb.ax.tick_params(length=2)
-    cb.set_label("sim / obs (log scale)", labelpad=2)
-
-    # (b) daily volume per station, simulated vs. observed.
-    ax = fig.add_axes([0.705, 0.17, 0.285, 0.72])
+    """Volume of every station over 6 AM to 10 PM, simulated vs. observed,
+    colored by road class (one column wide)."""
+    fig = plt.figure(figsize=(3.33, 2.45))
+    ax = fig.add_axes([0.17, 0.15, 0.8, 0.82])
     daily = (sh.groupby(["region", "device_id"])
              .agg(observed=("observed", "sum"), simulated=("simulated", "sum"),
                   fclass=("fclass", "first")).reset_index())
@@ -82,8 +49,11 @@ def fig_counts(reg: pd.DataFrame, sh: pd.DataFrame) -> None:
     daily = daily[(daily.observed > 0) & (daily.simulated > 0)]
     for g, col in CLASS_COLORS.items():
         d = daily[daily.group == g]
-        ax.scatter(d.observed, d.simulated, s=5, lw=0, alpha=0.75, color=col,
-                   label=f"{g} ({len(d)})")
+        m = CLASS_MARKERS[g]
+        style = (dict(color=col, lw=0.6) if m == "+" else
+                 dict(facecolor="none", edgecolor=col, lw=0.5))
+        ax.scatter(d.observed, d.simulated, s=9, marker=m, alpha=0.85,
+                   label=f"{g} ({len(d)})", **style)
     lim = [2e2, 2e5]
     ax.plot(lim, lim, color="0.2", lw=0.7)
     for f in (0.5, 2):
@@ -94,11 +64,52 @@ def fig_counts(reg: pd.DataFrame, sh: pd.DataFrame) -> None:
     ax.set_ylim(lim)
     ax.set_xlabel("Observed volume, 6 AM to 10 PM (veh)")
     ax.set_ylabel("Simulated volume, 6 AM to 10 PM (veh)")
-    ax.set_title("(b) Volume per station, 6 AM to 10 PM", loc="left")
     ax.legend(frameon=False, loc="upper left", fontsize=6, handletextpad=0.2,
-              borderaxespad=0.1, markerscale=1.6)
+              borderaxespad=0.1, markerscale=1.3)
     fig.savefig(FIG_DIR / "fig_counts.pdf")
     fig.savefig(FIG_DIR / "fig_counts.png", dpi=200)
+    plt.close(fig)
+
+
+REGION_NAMES = {
+    "madison": "Madison, WI", "birmingham": "Birmingham, AL",
+    "portland": "Portland, OR", "denver": "Denver, CO", "atlanta": "Atlanta, GA",
+    "twincities": "Twin Cities, MN", "seattle": "Seattle, WA", "miami": "Miami, FL",
+    "dallasfortworth": "Dallas\u2013Fort Worth, TX", "chicago": "Chicago, IL",
+}
+
+
+def fig_hourly(reg: pd.DataFrame, sh: pd.DataFrame) -> None:
+    """One panel per region (2 x 5, by population): observed and simulated
+    volume per hour, summed over the region's count stations."""
+    reg = reg.sort_values("residents")
+    agg = sh.groupby(["region", "hour"])[["observed", "simulated"]].sum() / 1e3
+    fig, axes = plt.subplots(2, 5, figsize=(7.0, 2.45), sharex=True)
+    for ax, (_, row) in zip(axes.flat, reg.iterrows()):
+        d = agg.loc[row.region]
+        ax.plot(d.index, d.observed, color="0.15", lw=1.0, marker="o", ms=1.6,
+                label="Observed")
+        ax.plot(d.index, d.simulated, color="#D55E00", lw=1.0, marker="s", ms=1.6,
+                label="Simulated")
+        ax.set_title(REGION_NAMES.get(row.region, row.region), loc="left", pad=2)
+        ax.text(0.03, 0.05, f"sim/obs {row.sim_obs:.2f}\n{int(row.stations)} stations",
+                transform=ax.transAxes, fontsize=5.6, color="0.35", va="bottom")
+        ax.set_ylim(bottom=0)
+        ax.set_xticks([6, 12, 18])
+        ax.grid(axis="y", lw=0.3, color="0.88")
+        ax.tick_params(length=2, pad=1.5)
+    for ax in axes[1]:
+        ax.set_xlabel("Hour of the day", labelpad=1)
+    for ax in axes[:, 0]:
+        ax.set_ylabel("k veh/h", labelpad=2)
+    handles, labels = axes[0, 0].get_legend_handles_labels()
+    fig.legend(handles, labels, frameon=False, loc="upper center", ncol=2,
+               fontsize=6.5, handlelength=1.6, bbox_to_anchor=(0.5, 1.0),
+               borderaxespad=0.1)
+    fig.subplots_adjust(left=0.06, right=0.995, bottom=0.14, top=0.86,
+                        wspace=0.32, hspace=0.5)
+    fig.savefig(FIG_DIR / "fig_hourly.pdf")
+    fig.savefig(FIG_DIR / "fig_hourly.png", dpi=250)
     plt.close(fig)
 
 
@@ -108,6 +119,8 @@ def main() -> None:
     sh = pd.read_csv(DATA_DIR / "station_hours.csv")
     fig_counts(reg, sh)
     print("wrote", FIG_DIR / "fig_counts.pdf")
+    fig_hourly(reg, sh)
+    print("wrote", FIG_DIR / "fig_hourly.pdf")
 
 
 if __name__ == "__main__":
