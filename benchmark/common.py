@@ -14,6 +14,8 @@ Run order: see README.md.
 import os
 from pathlib import Path
 
+import pandas as pd
+
 BENCH_DIR = Path(__file__).resolve().parent
 DATA_DIR = BENCH_DIR / "data"
 OUT_DIR = Path(os.environ.get("TAREEK_BENCH_OUT", BENCH_DIR / "results"))
@@ -87,6 +89,12 @@ SHORT_NAMES = {
 
 # Time blocks used in the count checks (hours of the day, inclusive).
 TIME_BLOCKS = {"morning": (6, 9), "midday": (10, 15), "evening": (16, 21)}
+
+
+def site_of(station_base: pd.Series) -> pd.Series:
+    """Site of each station. A station split over two parallel roadways gets a
+    second part named '<base>-p2'; both parts belong to the same site."""
+    return station_base.astype(str).str.replace(r"-p\d+$", "", regex=True)
 
 
 def region_key(folder_name: str) -> str:

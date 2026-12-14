@@ -55,7 +55,9 @@ CURVE_SUBSETS = 10
 SIM_FEATS = ["log_sim", "log_sim_opp", "sim_share_of_site"]
 ROAD_FEATS = ["fclass", "urban", "num_lanes"]
 TIME_FEATS = ["hour"]
-REGION_FEATS = ["log_residents", "k_demand", "transit_per_million"]
+# The demand level K is not an input: it is set with the count total of the
+# region, so in A2 it would carry information from the held-out counts.
+REGION_FEATS = ["log_residents", "transit_per_million"]
 NET_FEATS = ["log_capacity", "freespeed", "net_lanes", "log_sim_up",
              "log_sim_down", "edge_km"]
 ALL_FEATS = SIM_FEATS + ROAD_FEATS + TIME_FEATS + REGION_FEATS
@@ -242,8 +244,9 @@ def run_a1(df: pd.DataFrame) -> pd.DataFrame:
     return pd.DataFrame(out)
 
 
-def run_a2(df: pd.DataFrame) -> pd.DataFrame:
-    out = []
+def run_a2(df: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """A2 means over held-out regions, and the result of each region."""
+    out, by_region = [], []
     for seed in SEEDS:
         for name in MODELS:
             if name in DETERMINISTIC and seed > 0:
@@ -252,9 +255,10 @@ def run_a2(df: pd.DataFrame) -> pd.DataFrame:
             for region in df.region.unique():
                 tr, te = df[df.region != region], df[df.region == region]
                 per.append(metrics(te.observed.values, fit_predict(name, tr, te, seed)))
+                by_region.append({"held_out": region, "model": name, "seed": seed, **per[-1]})
             mac = pd.DataFrame(per).mean().to_dict()   # each region weighs the same
             out.append({"split": "A2", "model": name, "seed": seed, **mac})
-    return pd.DataFrame(out)
+    return pd.DataFrame(out), pd.DataFrame(by_region)
 
 
 def run_transfer(df: pd.DataFrame) -> pd.DataFrame:
@@ -305,11 +309,16 @@ def run_ablation(df: pd.DataFrame) -> pd.DataFrame:
     keep = list(ALL_FEATS)
     for gname, drop in groups.items():
         ALL_FEATS = [f for f in keep if f not in drop]
-        per = []
-        for region in df.region.unique():
-            tr, te = df[df.region != region], df[df.region == region]
-            per.append(metrics(te.observed.values, fit_predict("gbt_all", tr, te, 0)))
-        rows.append({"dropped": gname, **pd.DataFrame(per).mean().to_dict()})
+        # Mean over regions for each seed, then over the seeds, as in Table 3,
+        # so that "none" equals (5) and "simulated volume" equals (4).
+        by_seed = []
+        for seed in SEEDS:
+            per = []
+            for region in df.region.unique():
+                tr, te = df[df.region != region], df[df.region == region]
+                per.append(metrics(te.observed.values, fit_predict("gbt_all", tr, te, seed)))
+            by_seed.append(pd.DataFrame(per).mean())
+        rows.append({"dropped": gname, **pd.DataFrame(by_seed).mean().to_dict()})
     ALL_FEATS = keep
     return pd.DataFrame(rows)
 
@@ -357,9 +366,8 @@ def table(summ: pd.DataFrame) -> str:
         "\\caption{Task A results. A1 tests unseen sites in seen regions; A2 tests "
         "unseen regions (mean over held-out regions). MAE is in vehicles per hour; "
         "GEH$<$5 is the share of station-hours in percent. (1)--(3) rescale the "
-        "simulated volume; (4)--(7) are learned models (Section~\\ref{sec:task-a}): "
-        "(4) without the simulation inputs, (5) and (6) with them, and (7) with "
-        "them and the network inputs. Learned models give the mean over five "
+        "simulated volume; (4)--(7) are learned models (Section~\\ref{sec:task-a}), "
+        "with the mean over five "
         "seeds; their standard deviation is at most "
         f"{sd_mae:.0f} veh/h for MAE and {sd_geh:.1f} points for GEH$<$5{red_txt}"
         "Best in bold, second underlined.}",
@@ -418,7 +426,8 @@ def fit_all() -> None:
     log(f"loaded {len(df)} station-hours, {df.spatial_block.nunique()} spatial blocks")
     a1 = run_a1(df)
     log("A1 done")
-    a2 = run_a2(df)
+    a2, a2_regions = run_a2(df)
+    a2_regions.to_csv(DATA_DIR / "task_a_a2_regions.csv", index=False)
     log("A2 done")
     pd.concat([a1, a2]).to_csv(DATA_DIR / "task_a_results.csv", index=False)
     run_transfer(df).to_csv(DATA_DIR / "task_a_transfer.csv", index=False)
@@ -444,6 +453,8 @@ def report() -> None:
     c = curve.groupby(["model", "k"]).geh5.mean()
     kmax = curve.k.max()
     off = tr[tr.train != tr.test].groupby("train").geh5.mean()
+    g = pd.read_csv(DATA_DIR / "task_a_a2_regions.csv").groupby(
+        ["held_out", "model"]).geh5.mean().unstack()
     macros = {
         "AOneRawGEH": s.loc[("A1", "raw"), "geh5"],
         "AOneBestGEH": s.loc["A1"].geh5.max(),
@@ -475,6 +486,12 @@ def report() -> None:
         "ATwoNetGEH": s.loc[("A2", "gbt_net"), "geh5"],
         "ATwoNetMAE": s.loc[("A2", "gbt_net"), "mae"],
         "ATwoMlpMAE": s.loc[("A2", "mlp"), "mae"],
+        # Region by region (A2, mean over seeds): in how many held-out regions
+        # (5) beats (4) and the raw simulation (1) on the GEH<5 share.
+        "ATwoSimBeatsAttrN": (g.gbt_all > g.gbt_attr).sum(),
+        "ATwoSimBeatsRawN": (g.gbt_all > g.raw).sum(),
+        "ATwoNRegions": len(g),
+        "CurveTwoGEH": c.loc[("gbt_all", 2)],
     }
     txt = "% Generated by benchmark/task_a.py. Do not edit by hand.\n" + "\n".join(
         f"\\newcommand{{\\{k}}}{{{v:.0f}}}" for k, v in macros.items())

@@ -8,8 +8,10 @@ Outputs
 """
 import matplotlib as mpl
 import matplotlib.pyplot as plt
+import matplotlib.ticker  # noqa: F401  (mpl.ticker)
 import pandas as pd
 
+import common
 from common import DATA_DIR, FIG_DIR
 
 # One style for every figure in the paper.
@@ -71,12 +73,8 @@ def fig_counts(reg: pd.DataFrame, sh: pd.DataFrame) -> None:
     plt.close(fig)
 
 
-REGION_NAMES = {
-    "madison": "Madison, WI", "birmingham": "Birmingham, AL",
-    "portland": "Portland, OR", "denver": "Denver, CO", "atlanta": "Atlanta, GA",
-    "twincities": "Twin Cities, MN", "seattle": "Seattle, WA", "miami": "Miami, FL",
-    "dallasfortworth": "Dallas\u2013Fort Worth, TX", "chicago": "Chicago, IL",
-}
+# The names of the tables (common.REGION_NAMES), with a real en dash.
+REGION_NAMES = {k: v.replace("--", "\u2013") for k, v in common.REGION_NAMES.items()}
 
 
 def fig_hourly(reg: pd.DataFrame, sh: pd.DataFrame) -> None:
@@ -84,7 +82,7 @@ def fig_hourly(reg: pd.DataFrame, sh: pd.DataFrame) -> None:
     volume per hour, summed over the region's count stations."""
     reg = reg.sort_values("residents")
     agg = sh.groupby(["region", "hour"])[["observed", "simulated"]].sum() / 1e3
-    fig, axes = plt.subplots(2, 5, figsize=(7.0, 2.45), sharex=True)
+    fig, axes = plt.subplots(2, 5, figsize=(7.0, 2.25), sharex=True)
     for ax, (_, row) in zip(axes.flat, reg.iterrows()):
         d = agg.loc[row.region]
         ax.plot(d.index, d.observed, color="0.15", lw=1.0, marker="o", ms=1.6,
@@ -95,6 +93,8 @@ def fig_hourly(reg: pd.DataFrame, sh: pd.DataFrame) -> None:
         ax.text(0.03, 0.05, f"sim/obs {row.sim_obs:.2f}\n{int(row.stations)} stations",
                 transform=ax.transAxes, fontsize=5.6, color="0.35", va="bottom")
         ax.set_ylim(bottom=0)
+        # At least three labeled ticks, so each panel can be read on its own.
+        ax.yaxis.set_major_locator(mpl.ticker.MaxNLocator(nbins=3, min_n_ticks=3))
         ax.set_xticks([6, 12, 18])
         ax.grid(axis="y", lw=0.3, color="0.88")
         ax.tick_params(length=2, pad=1.5)

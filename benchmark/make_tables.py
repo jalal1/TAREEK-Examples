@@ -71,6 +71,25 @@ def numbers(reg: pd.DataFrame, sh: pd.DataFrame, con: pd.DataFrame) -> str:
                       ("st_drop_rules", "StDropRules"), ("st_drop_reversible", "StDropRev"),
                       ("st_drop_part", "StDropPart"), ("st_drop_ramp", "StDropRamp")]:
         m[name] = thousands(reg[col].sum())
+    # Stations dropped for another reason (no separate roadway for the
+    # direction), stations matched, and how matching turns them into count
+    # series: merged stations (two on one link and direction) and split parts.
+    m["StDropOther"] = thousands((reg.st_dropped - reg.st_drop_class - reg.st_drop_rules).sum())
+    m["StMatched"] = thousands(reg.st_assigned.sum())
+    m["StMerged"] = thousands(reg.st_merged.sum())
+    m["StSplitParts"] = thousands(reg.st_split_parts.sum())
+    # Agents: residents who travel, travelers from outside, and trucks.
+    res_agents = reg.agents - reg.external_agents - reg.truck_agents
+    res_pct = 100 * res_agents / (SAMPLE * reg.residents)
+    kdef = reg.k_work.round(2) == 1.15
+    m["ResAgentPctDefMin"] = f"{res_pct[kdef].min():.0f}"
+    m["ResAgentPctDefMax"] = f"{res_pct[kdef].max():.0f}"
+    kmax = reg.k_work.idxmax()
+    m["ResAgentPctMaxK"] = f"{res_pct[kmax]:.0f}"
+    m["ResAgentMaxKRegion"] = REGION_NAMES[reg.loc[kmax, "region"]]
+    ext = 100 * (reg.external_agents + reg.truck_agents) / reg.agents
+    m["OutsideAgentPctMin"] = f"{ext.min():.0f}"
+    m["OutsideAgentPctMax"] = f"{ext.max():.0f}"
     # Pooled sim/obs per time block (all stations, all regions).
     for block, (lo, hi) in TIME_BLOCKS.items():
         d = sh[(sh.hour >= lo) & (sh.hour <= hi)]
@@ -80,6 +99,18 @@ def numbers(reg: pd.DataFrame, sh: pd.DataFrame, con: pd.DataFrame) -> str:
     groups = {"Interstate": st.fclass <= 2, "Principal": st.fclass == 3, "Minor": ~(st.fclass <= 3)}  # includes one station with no class
     for name, mask in groups.items():
         m[f"NStations{name}"] = thousands(mask.sum())
+    # Why the GEH<5 share is low: GEH is strict at freeway volumes.
+    fw = sh.fclass <= 2
+    m["GEHInterstate"] = f"{100 * (sh[fw].geh < 5).mean():.0f}"
+    m["GEHOtherRoads"] = f"{100 * (sh[~fw].geh < 5).mean():.0f}"
+    v_fw = sh[fw].observed.mean()
+    m["MeanObsInterstate"] = thousands(100 * round(v_fw / 100))
+    m["GEHTolInterstatePct"] = f"{100 * 5 * math.sqrt(v_fw) / v_fw:.0f}"
+    m["ShareHoursInterstatePct"] = f"{100 * fw.mean():.0f}"
+    rel = (sh.simulated - sh.observed).abs() / sh.observed
+    m["MedianErrPct"] = f"{100 * rel.median():.0f}"
+    m["MeanObsVol"] = thousands(sh.observed.mean())
+    m["MedianErrInterstatePct"] = f"{100 * rel[fw].median():.0f}"
     # Consistency with NHTS 2022 (national; the source of the activity chains).
     m["TripsRatioMin"] = f"{con.trips_ratio.min():.2f}"
     m["TripsRatioMax"] = f"{con.trips_ratio.max():.2f}"

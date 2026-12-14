@@ -23,7 +23,7 @@ import pandas as pd
 
 from common import (CORE, CV_MAX, DATA_DIR, DAY_HOURS, EXAMPLES_DIR, EXCLUDE,
                     MIN_SITES, R_MIN, SIM_OBS_HI, SIM_OBS_LO, STUCK_MAX_PCT,
-                    TIME_BLOCKS, fsystem_class, region_key)
+                    TIME_BLOCKS, fsystem_class, region_key, site_of)
 
 
 def station_cv(sh: pd.DataFrame) -> float:
@@ -149,7 +149,8 @@ def main() -> None:
         hours.append(sh)
 
         daily = sh.groupby("device_id")[["observed", "simulated"]].sum()
-        n_sites = sh["station_base"].nunique()
+        # The two parts of a station split over parallel roadways are one site.
+        n_sites = site_of(sh["station_base"]).nunique()
         sim_obs = sh.simulated.sum() / sh.observed.sum()
         cv = station_cv(sh)
         r_hourly = sh[["simulated", "observed"]].corr().iloc[0, 1]
@@ -192,6 +193,18 @@ def main() -> None:
                 sh[(sh.hour >= lo) & (sh.hour <= hi)])
                for b, (lo, hi) in TIME_BLOCKS.items()},
             "stuck_agents": mo.get("total_stuck_agents"),
+            # Agents that are not residents: travelers from outside and trucks
+            # (one truck agent per truck trip).
+            "external_agents": get(json.loads((folder / "external_summary.json").read_text(
+                encoding="utf-8")), "n_agents"),
+            "truck_agents": get(json.loads((folder / "freight_summary.json").read_text(
+                encoding="utf-8")), "n_trips"),
+            # Count series after matching: a split station adds a second part
+            # ('-p2'); two stations bound to one link and direction are merged ('+').
+            "st_split_parts": int(sh.device_id.astype(str).str.contains("-p").groupby(
+                sh.device_id).first().sum()),
+            "st_merged": int(sh.device_id.astype(str).str.contains(r"\+").groupby(
+                sh.device_id).first().sum()),
             "stuck_pct": stuck_pct,
             "runtime_min": get(s, "runtime", "total_min"),
             "matsim_min": get(s, "runtime", "matsim_min"),
